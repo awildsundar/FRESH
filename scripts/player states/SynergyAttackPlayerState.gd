@@ -11,7 +11,7 @@ func enter(player: ArenaCharacter) -> void:
 ##Runs a frame before update is called, allows for transitions
 func transition(player: ArenaCharacter) -> void:
 	await player.anim_player.animation_finished
-	player.change_state_to(States.player_states["idle"])
+	player.change_state_to(States.player_states["idle_arena"])
 
 ##Runs during a state
 func update(player: ArenaCharacter, delta: float) -> void:

@@ -8,8 +8,10 @@ func _ready() -> void:
 	text = "$" + str(item.price)
 	icon = item.icon
 	DataManager.cash_updated.connect(disable_stock)
+	self.focus_entered.connect(item_hovered)
+	self.mouse_entered.connect(item_hovered)
 
-func _on_mouse_entered() -> void:
+func item_hovered() -> void:
 	shop_manager.item_icon.texture = item.icon
 	shop_manager.item_name.text = item.item_name
 	shop_manager.item_description.text = item.description
@@ -46,3 +48,5 @@ func _on_pressed() -> void:
 	DEF: %d
 	SPEED: %d
 	OWNED: x%d" % [item.atk, item.def, item.speed, find_item_instances(item)]
+	
+	self.grab_focus()

@@ -10,10 +10,10 @@ enum MAIN_TARGET {
 
 ## Determines who the special attack affects, single == one enemy, area == circle surrounding player, rest self explanatory
 @export var main_target: MAIN_TARGET = MAIN_TARGET.SINGLE
-@export var status_effect: StatusEffect
+@export var status_effects: Array[StatusEffect]
 @export var state: String = ""
 @export_enum("None", "Archita", "Minnie", "Tom") var character_target: String = "None"
-@export var character_status_effect: StatusEffect
+@export var character_status_effects: Array[StatusEffect]
 ## Cost in shards
 @export var cost: int = 0
 @export var animation_name: String

@@ -21,9 +21,9 @@ func transition(player: ArenaCharacter) -> void:
 	await player.anim_player.animation_finished
 	player.state_switchable = true
 	if player.move_dir == Vector3.ZERO:
-		player.change_state_to(States.player_states["idle"])
+		player.change_state_to(States.player_states["idle_arena"])
 	else:
-		player.change_state_to(States.player_states["move"])
+		player.change_state_to(States.player_states["move_arena"])
 
 ##Runs during a state
 func update(player: ArenaCharacter, delta: float) -> void:

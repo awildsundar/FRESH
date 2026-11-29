@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c2futblaeoa7p" path="res://scripts/managers/OverWorldManager.gd" id="1_h8dyv"]
 [ext_resource type="Resource" uid="uid://bjt8py1pivakp" path="res://resources/quests/TestQuest.tres" id="2_to1ki"]
+[ext_resource type="AudioStream" uid="uid://djpwl5ks1qms1" path="res://assets/audio/music/grumpynora-fast-funky-bass-and-drums-293763.mp3" id="3_c4lx6"]
 [ext_resource type="PackedScene" uid="uid://dehe3vrgd3mg8" path="res://scenes/entities/OverworldPlayer.tscn" id="5_la3fc"]
 [ext_resource type="PackedScene" uid="uid://can1ee6omou7j" path="res://scenes/UI/MinimapIcon.tscn" id="6_h8dyv"]
 [ext_resource type="Script" uid="uid://bbmolr22abo0a" path="res://scripts/interactable classes/DialogueInteractable.gd" id="6_njygy"]
@@ -626,6 +627,7 @@ size = Vector2(0.845, 2)
 [node name="Node3D" type="Node3D" unique_id=36840124]
 script = ExtResource("1_h8dyv")
 quest = ExtResource("2_to1ki")
+music = ExtResource("3_c4lx6")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=854229242]
 environment = SubResource("Environment_xb0qy")

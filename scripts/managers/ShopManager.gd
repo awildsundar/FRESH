@@ -38,6 +38,8 @@ func _ready() -> void:
 	DataManager.cash_updated.connect(cash_changed)
 	stock_up()
 	cash_changed(DataManager.cash)
+	
+	stock.get_children()[0].grab_focus()
 
 func stock_up() -> void:
 	for item in stock.get_children():

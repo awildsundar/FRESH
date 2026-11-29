@@ -47,7 +47,6 @@ var target: Node3D = null
 var target_list: Array[ArenaCharacter]
 
 var knockback_dir: Vector3
-var knockback_strength: float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -61,7 +60,6 @@ func _ready() -> void:
 	min_circle_time = enemy.base_min_circle_time
 	max_circle_time = enemy.base_max_circle_time
 	attack_chance = enemy.base_attack_chance
-	knockback_strength = enemy.knockback_strength
 	
 	counter_indicator.hide()
 	synergy_visual.hide()
@@ -120,7 +118,6 @@ func calculate_status_effects() -> void:
 	speed = enemy.base_speed
 	atk = enemy.base_atk
 	def = enemy.base_def
-	hp = enemy.base_hp
 	min_circle_time = enemy.base_min_circle_time
 	max_circle_time = enemy.base_max_circle_time
 	attack_chance = enemy.base_attack_chance
@@ -180,7 +177,7 @@ func perfect_block_dodge(value: bool) -> void:
 
 func hurt(attacker: ArenaCharacter, damage: float) -> void:
 	if hp > 0.0:
-		hp -= damage
+		hp -= (damage * (def / 2.0) / 100.0)
 		arena_manager.score_manager.damage_inflicted += damage
 		arena_manager.score_manager.character_attacks_count[attacker.character] += 1
 		current_attacker = attacker

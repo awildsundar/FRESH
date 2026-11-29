@@ -36,3 +36,6 @@ func interact() -> void:
 
 func anim_play(s_mark: String = "", e_mark: String = "") -> void:
 	anim_player.play_section_with_markers(animation_name, s_mark, e_mark)
+
+func emote(emotion: String) -> void:
+	anim_player.play(emotion)

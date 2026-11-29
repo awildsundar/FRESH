@@ -43,6 +43,8 @@ var min_circle_time: float
 var max_circle_time: float
 var attack_chance: float
 
+var knockback_dir: Vector3
+
 var can_move: bool = true
 var input_dir: Vector2
 var move_dir: Vector3
@@ -86,7 +88,7 @@ func _ready() -> void:
 	add_child(animation_cancel_timer)
 	
 	if in_control == true:
-		state = States.player_states["idle"]
+		state = States.player_states["idle_arena"]
 	else:
 		state = States.cpu_states["idle"]
 	
@@ -145,7 +147,7 @@ func change_state_to(next_state: BaseState) -> void:
 		if state is BasePlayerState && next_state is BasePlayerState:
 			state = next_state
 		else:
-			state = States.player_states["idle"]
+			state = States.player_states["idle_arena"]
 	else:
 		if state is BaseCPUState && next_state is BaseCPUState:
 			state = next_state
@@ -197,13 +199,14 @@ func invincible(value: bool) -> void:
 	is_invincible = value
 	invincible_toggled.emit(value)
 	
-	# Checks if it was a perfect block/dodge
-	if value == true:
-		var enemy: Enemy = find_nearest_candidate(0, character.attack_distance)
-		if enemy != null:
-			if enemy.perfect_bd == true:
-				state_switchable = true
-				change_state_to(States.player_states["counter"])
+	if in_control == true:
+		# Checks if it was a perfect block/dodge
+		if value == true:
+			var enemy: Enemy = find_nearest_candidate(0, character.attack_distance)
+			if enemy != null:
+				if enemy.perfect_bd == true:
+					state_switchable = true
+					change_state_to(States.player_states["counter"])
 
 func calculate_status_effects() -> void:
 	speed = character.base_speed
@@ -232,11 +235,14 @@ func erase_status_effect(effect: StatusEffect) -> void:
 	status_effects.erase(effect)
 	calculate_status_effects()
 
-func hurt(damage: float) -> void:
+func hurt(attacker: Enemy, damage: float) -> void:
 	if is_invincible == false:
 		if state is BasePlayerState:
 			change_state_to(States.player_states["hurt"])
 		elif state is BaseCPUState:
 			change_state_to(States.cpu_states["hurt"])
-		arena_manager.player_hp -= damage
+		arena_manager.player_hp -= (damage * (def / 2.0) / 100.0)
 		arena_manager.score_manager.damage_taken += damage
+		knockback_dir = attacker.global_position.direction_to(self.global_position).normalized()
+		if Input.has_joy_vibration(0):
+			Input.start_joy_vibration(0, 0.5, 0.0, 0.25)

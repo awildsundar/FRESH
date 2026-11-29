@@ -10,6 +10,7 @@ signal animation_cancelled
 @export var mesh_main: Node3D
 @export var interact_ray: RayCast3D
 @export var anim_player: AnimationPlayer
+@export var anim_tree: AnimationTree
 @export var scan_shader: MeshInstance3D
 
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
@@ -26,7 +27,7 @@ var move_dir: Vector3
 
 var last_target: Object = null
 
-var state: BaseState = States.player_states["idle"]
+var state: BaseState = States.player_states["idle_overworld"]
 
 var overworld_manager: OverWorldManager
 
@@ -48,7 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if interact_ray.is_colliding():
 			var current_target: Object = interact_ray.get_collider()
 			if current_target is BaseInteractable:
-				if event.is_action_pressed("interact"):
+				if event.is_action_pressed("interact") && can_move == true:
 					current_target.interact()
 	
 	interact_ray.rotation_degrees.x = -camera_rig.rotation_degrees.x
@@ -58,10 +59,12 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("main_menu"):
 		if main_menu.visible == false && overworld_manager.current_menu == null:
 			main_menu.show()
+			can_move = false
 			if QuestManager.get_active_quest_current_step() == 3:
 				QuestManager.update_quest()
 		else:
 			main_menu.hide()
+			can_move = true
 
 func _physics_process(delta: float) -> void:
 	minimap_camera.global_position = Vector3(global_position.x, minimap_camera_distance, global_position.z)

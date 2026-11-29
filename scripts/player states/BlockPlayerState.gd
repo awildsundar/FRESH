@@ -10,10 +10,10 @@ func transition(player: ArenaCharacter) -> void:
 	if player.animation_cancel_timer.time_left > 0.0:
 		if Input.is_anything_pressed():
 			if Input.is_action_pressed("block") == false:
-				player.change_state_to(States.player_states["idle"])
+				player.change_state_to(States.player_states["idle_arena"])
 	
 	await player.anim_player.animation_finished
-	player.change_state_to(States.player_states["idle"])
+	player.change_state_to(States.player_states["idle_arena"])
 
 ##Runs during a state
 func update(player: ArenaCharacter, delta: float) -> void:

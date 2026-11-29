@@ -132,7 +132,7 @@ func change_control_to(character: ArenaCharacter) -> void:
 			ch.rig.camera.make_current()
 			active_character = ch
 			active_camera = ch.rig.camera
-			ch.change_state_to(States.player_states["idle"])
+			ch.change_state_to(States.player_states["idle_arena"])
 		else:
 			ch.in_control = false
 			ch.rig.camera.clear_current()

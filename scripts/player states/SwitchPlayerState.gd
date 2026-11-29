@@ -14,10 +14,10 @@ func transition(player: ArenaCharacter) -> void:
 		if closest_character != null:
 			player.arena_manager.change_control_to(closest_character)
 		else:
-			player.change_state_to(States.player_states["idle"])
+			player.change_state_to(States.player_states["idle_arena"])
 	
 	await player.get_tree().create_timer(0.5).timeout
-	player.change_state_to(States.player_states["idle"])
+	player.change_state_to(States.player_states["idle_arena"])
 
 ##Runs during a state
 func update(player: ArenaCharacter, delta: float) -> void:

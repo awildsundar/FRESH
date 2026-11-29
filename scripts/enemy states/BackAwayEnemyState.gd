@@ -28,8 +28,8 @@ func update(enemy: Enemy, delta: float) -> void:
 	var retreat_dir: Vector3 = -to_player
 	retreat_dir.y = 0
 	
-	enemy.velocity.x = retreat_dir.x * (enemy.speed * enemy.back_away_speed_mult)
-	enemy.velocity.z = retreat_dir.z * (enemy.speed * enemy.back_away_speed_mult)
+	enemy.velocity.x = retreat_dir.x * (enemy.speed * enemy.enemy.back_away_speed_mult)
+	enemy.velocity.z = retreat_dir.z * (enemy.speed * enemy.enemy.back_away_speed_mult)
 
 	
 	var look_target: Vector2 = Vector2(enemy.target.global_position.x, enemy.target.global_position.z)

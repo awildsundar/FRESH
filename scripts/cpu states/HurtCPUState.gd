@@ -1,8 +1,11 @@
 extends BaseCPUState
 class_name HurtCPUState
 
+var desired_velocity: Vector3
+
 ##Runs when state is entered
 func enter(cpu: ArenaCharacter) -> void:
+	desired_velocity = cpu.knockback_dir * cpu.character.knockback_strength
 	cpu.anim_player.play("hurt")
 
 ##Runs a frame before update is called, allows for transitions
@@ -14,7 +17,11 @@ func transition(cpu: ArenaCharacter) -> void:
 
 ##Runs during a state
 func update(cpu: ArenaCharacter, delta: float) -> void:
-	pass
+	desired_velocity = desired_velocity.lerp(Vector3.ZERO, 8.0 * delta)
+	
+	cpu.velocity = desired_velocity
+	
+	cpu.move_and_slide()
 
 ##Runs when state is exited
 func exit(cpu: ArenaCharacter) -> void:

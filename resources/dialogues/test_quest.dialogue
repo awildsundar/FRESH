@@ -13,7 +13,11 @@ Danny: Happy testing :)/
 => END
 
 ~ quest_got
-Danny: You already got my quest!
+Danny: Do you like apples or bananas?
+- I like apples.
+	Danny: okay jason
+- I like bananas.
+	Danny: me too bro me too
 => END
 
 ~ quest_completed

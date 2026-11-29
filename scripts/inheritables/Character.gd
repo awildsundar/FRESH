@@ -16,6 +16,7 @@ class_name CharacterResource
 @export var projectile_speed: float = 40.0
 @export var special_attack: SpecialAttack
 @export var attack_distance: float = 50.0
+@export var knockback_strength: float = 5.0
 
 #cpu vars
 @export_category("CPU")

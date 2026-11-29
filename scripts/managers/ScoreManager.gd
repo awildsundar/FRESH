@@ -29,7 +29,13 @@ func battle_ended() -> void:
 	print("Synergy Activations: " + str(synergy_activations))
 	print("Synergy Combos: " + str(synergy_combos))
 	print("Synergy Max Multiplier Activations: " + str(synergy_multipler_activations))
-	print("Time Elapsed (in msec): " + str(elapsed_time))
+	
+	var ms: int = int(elapsed_time) % 1000
+	var total_seconds: int = int(elapsed_time / 1000.0)
+	var seconds: int = total_seconds % 60
+	var minutes: int = int(total_seconds / 60.0)
+
+	print("Time Taken: " + ("%02d:%02d.%03d" % [minutes, seconds, ms]))
 	
 	var mvp: CharacterResource = character_attacks_count.find_key(character_attacks_count.values().max())
 	print("Most Valuable Player: " + mvp.character_name)

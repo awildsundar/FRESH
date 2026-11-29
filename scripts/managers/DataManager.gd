@@ -15,7 +15,7 @@ var cash: int:
 	set(value):
 		cash = value
 		cash_updated.emit(value)
-var shards: int = 10000:
+var shards: int:
 	set(value):
 		shards = value
 		shards_updated.emit(value)

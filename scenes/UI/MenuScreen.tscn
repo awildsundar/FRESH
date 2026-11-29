@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://mj5ublpd6cr8" path="res://scripts/managers/MainMenuManager.gd" id="1_wxmjq"]
 [ext_resource type="Script" uid="uid://b2pxkvge1rux5" path="res://scripts/GUI/QuestListDisplay.gd" id="4_3s8xc"]
 [ext_resource type="PackedScene" uid="uid://dek6kb50hbxbh" path="res://scenes/UI/SaveSlot.tscn" id="4_x4hyh"]
+[ext_resource type="Script" uid="uid://qgth2tchvwnm" path="res://scripts/GUI/SettingsDisplay.gd" id="6_md7gb"]
+[ext_resource type="PackedScene" uid="uid://c35byrckpfmoh" path="res://scenes/UI/SettingsSlider.tscn" id="7_hh4u3"]
+[ext_resource type="PackedScene" uid="uid://dffdpn5gwile8" path="res://scenes/UI/FastTravelButton.tscn" id="7_wthc8"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1992576013]
 layer = 3
@@ -26,12 +29,17 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 40
 tab_alignment = 1
-current_tab = 3
+current_tab = 4
+switch_on_drag_hover = false
+tab_focus_mode = 1
 tab_3/title = "Save/Load"
 
 [node name="Inventory" type="Control" parent="Control/TabContainer" unique_id=1414568234]
 visible = false
 layout_mode = 2
+focus_neighbor_bottom = NodePath("Panel/MarginContainer/VBoxContainer/CharacterDisplay")
+focus_mode = 2
+focus_behavior_recursive = 2
 script = ExtResource("1_grs2b")
 metadata/_tab_index = 0
 
@@ -63,9 +71,22 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "Shards: 0 Cash: 0"
 
+[node name="CharacterDisplay" type="HBoxContainer" parent="Control/TabContainer/Inventory/Panel/MarginContainer/VBoxContainer" unique_id=2087779367]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../../../..")
+focus_neighbor_bottom = NodePath("../ScrollContainer/InventoryDisplay")
+theme_override_constants/separation = 50
+
+[node name="Button" type="Button" parent="Control/TabContainer/Inventory/Panel/MarginContainer/VBoxContainer/CharacterDisplay" unique_id=718856790]
+layout_mode = 2
+focus_behavior_recursive = 2
+
 [node name="ScrollContainer" type="ScrollContainer" parent="Control/TabContainer/Inventory/Panel/MarginContainer/VBoxContainer" unique_id=379520192]
 layout_mode = 2
 size_flags_vertical = 3
+follow_focus = true
+draw_focus_border = true
 
 [node name="InventoryDisplay" type="VBoxContainer" parent="Control/TabContainer/Inventory/Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=841573849]
 layout_mode = 2
@@ -76,6 +97,7 @@ theme_override_constants/separation = 20
 [node name="Quests" type="Control" parent="Control/TabContainer" unique_id=1843980516]
 visible = false
 layout_mode = 2
+focus_neighbor_bottom = NodePath("MarginContainer/VBoxContainer/CurrentQuests")
 script = ExtResource("4_3s8xc")
 metadata/_tab_index = 1
 
@@ -97,21 +119,60 @@ theme_override_constants/separation = 30
 
 [node name="CurrentQuests" type="FoldableContainer" parent="Control/TabContainer/Quests/MarginContainer/VBoxContainer" unique_id=1756992758]
 layout_mode = 2
+focus_neighbor_top = NodePath("../../..")
+focus_behavior_recursive = 2
 theme_override_font_sizes/font_size = 50
 title = "Current Quests"
 
 [node name="CompletedQuests" type="FoldableContainer" parent="Control/TabContainer/Quests/MarginContainer/VBoxContainer" unique_id=1582496143]
 layout_mode = 2
+focus_neighbor_top = NodePath("../CurrentQuests")
+focus_behavior_recursive = 2
 theme_override_font_sizes/font_size = 50
 title = "Completed Quests"
 
 [node name="Map" type="Control" parent="Control/TabContainer" unique_id=111865815]
 visible = false
 layout_mode = 2
+focus_neighbor_bottom = NodePath("MarginContainer/FastTravelDisplay/Button")
+focus_mode = 2
+focus_behavior_recursive = 2
 metadata/_tab_index = 2
 
-[node name="Save_Load" type="Control" parent="Control/TabContainer" unique_id=908098971]
+[node name="MarginContainer" type="MarginContainer" parent="Control/TabContainer/Map" unique_id=699564390]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 250
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 250
+
+[node name="FastTravelDisplay" type="HBoxContainer" parent="Control/TabContainer/Map/MarginContainer" unique_id=687238311]
 layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Button" parent="Control/TabContainer/Map/MarginContainer/FastTravelDisplay" unique_id=863956995 instance=ExtResource("7_wthc8")]
+layout_mode = 2
+focus_neighbor_right = NodePath("../Button2")
+focus_behavior_recursive = 2
+location = "uid://db02wftp23qin"
+
+[node name="Button2" parent="Control/TabContainer/Map/MarginContainer/FastTravelDisplay" unique_id=1147678207 instance=ExtResource("7_wthc8")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../Button")
+focus_behavior_recursive = 2
+location = "uid://blq5h3bovmvqp"
+
+[node name="Save_Load" type="Control" parent="Control/TabContainer" unique_id=908098971]
+visible = false
+layout_mode = 2
+focus_neighbor_bottom = NodePath("MarginContainer/VBoxContainer/Slot")
+focus_mode = 2
+focus_behavior_recursive = 2
 metadata/_tab_index = 3
 metadata/_tab_name = "Save/Load"
 
@@ -133,16 +194,75 @@ theme_override_constants/separation = 20
 
 [node name="Slot" parent="Control/TabContainer/Save_Load/MarginContainer/VBoxContainer" unique_id=1511384746 instance=ExtResource("4_x4hyh")]
 layout_mode = 2
+focus_neighbor_top = NodePath("../../..")
+focus_neighbor_bottom = NodePath("../Slot2")
+focus_mode = 2
+focus_behavior_recursive = 2
 
 [node name="Slot2" parent="Control/TabContainer/Save_Load/MarginContainer/VBoxContainer" unique_id=1256817235 instance=ExtResource("4_x4hyh")]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Slot")
+focus_neighbor_bottom = NodePath("../Slot3")
+focus_mode = 2
+focus_behavior_recursive = 2
 slot_number = 2
 
 [node name="Slot3" parent="Control/TabContainer/Save_Load/MarginContainer/VBoxContainer" unique_id=1190176145 instance=ExtResource("4_x4hyh")]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Slot2")
+focus_mode = 2
+focus_behavior_recursive = 2
 slot_number = 3
 
 [node name="Settings" type="Control" parent="Control/TabContainer" unique_id=2001099947]
-visible = false
 layout_mode = 2
+focus_neighbor_bottom = NodePath("MarginContainer/SettingsList/MouseSensitivity/MouseSensitivitySlider")
+script = ExtResource("6_md7gb")
 metadata/_tab_index = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/TabContainer/Settings" unique_id=179404853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="SettingsList" type="VBoxContainer" parent="Control/TabContainer/Settings/MarginContainer" unique_id=76428894]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="SettingsSlider" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=302540048 instance=ExtResource("7_hh4u3")]
+layout_mode = 2
+setting_name = &"mouse_sensitivity"
+
+[node name="SettingsSlider2" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=1034233958 instance=ExtResource("7_hh4u3")]
+layout_mode = 2
+setting_name = &"joypad_sensitivity"
+min_value = 2.0
+max_value = 4.0
+
+[node name="SettingsSlider3" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=1617199516 instance=ExtResource("7_hh4u3")]
+layout_mode = 2
+setting_name = &"audio_volume"
+
+[node name="SettingsSlider4" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=1298610138 instance=ExtResource("7_hh4u3")]
+layout_mode = 2
+setting_name = &"music_volume"
+
+[node name="SettingsSlider5" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=509927774 instance=ExtResource("7_hh4u3")]
+layout_mode = 2
+setting_name = &"sfx_volume"
+
+[node name="ResetSettings" type="Button" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=866548084]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_behavior_recursive = 2
+theme_override_font_sizes/font_size = 40
+text = "RESET SETTINGS"
+
+[connection signal="pressed" from="Control/TabContainer/Settings/MarginContainer/SettingsList/ResetSettings" to="Control/TabContainer/Settings" method="_on_reset_settings_pressed"]

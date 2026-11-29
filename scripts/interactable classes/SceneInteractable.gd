@@ -20,5 +20,6 @@ func interact() -> void:
 			await anim_player.animation_finished
 		else:
 			printerr("SceneInteractable: No animation found!")	
-
+	
+	get_player().enable_movement(null, false)
 	TransitionManager.load_scene(scene, scene_type)

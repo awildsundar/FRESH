@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dqj0vn07dhbkm"]
+
+[ext_resource type="Script" uid="uid://b1l3liptceu5l" path="res://scripts/managers/AudioManager.gd" id="1_hux41"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_4o3pv"]
+
+[node name="AudioManager" type="Node" unique_id=1855845732]
+script = ExtResource("1_hux41")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=864932832]
+bus = &"Music"
+
+[node name="UI_SFX" type="AudioStreamPlayer" parent="." unique_id=534071490]
+stream = SubResource("AudioStreamPolyphonic_4o3pv")
+bus = &"UI SFX"

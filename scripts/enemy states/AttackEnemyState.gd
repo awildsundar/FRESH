@@ -24,7 +24,7 @@ func update(enemy: Enemy, delta: float) -> void:
 		if enemy.hitbox.is_colliding():
 			var body: Object = enemy.hitbox.get_collider(0)
 			if body is ArenaCharacter:
-				body.hurt(enemy.atk)
+				body.hurt(enemy, enemy.atk)
 				if enemy.combo >= enemy.enemy.max_combo - 1:
 					enemy.enemy.status_effect.inflict_status_effect(body)
 				enemy.hitbox.enabled = false

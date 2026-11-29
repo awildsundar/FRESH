@@ -5,7 +5,7 @@ var enemy: Enemy
 
 ##Runs when state is entered
 func enter(player: ArenaCharacter) -> void:
-	enemy = player.find_nearest_candidate(0, player.attack_distance)
+	enemy = player.find_nearest_candidate(0, player.character.attack_distance)
 	player.anim_player.play_section("punch1", 0.45)
 	enemy.hurt(player, player.atk * 2.0)
 	player.arena_manager.score_manager.counters_performed += 1
@@ -13,7 +13,7 @@ func enter(player: ArenaCharacter) -> void:
 ##Runs a frame before update is called, allows for transitions
 func transition(player: ArenaCharacter) -> void:
 	await player.anim_player.animation_finished
-	player.change_state_to(States.player_states["idle"])
+	player.change_state_to(States.player_states["idle_arena"])
 
 ##Runs during a state
 func update(player: ArenaCharacter, delta: float) -> void:

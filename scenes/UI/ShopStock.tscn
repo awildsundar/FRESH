@@ -11,5 +11,4 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 script = ExtResource("2_tu7uc")
 
-[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,8 +1,10 @@
 extends Node
 
 var player_states: Dictionary[String, BasePlayerState] = {
-	"idle": IdlePlayerState.new(),
-	"move": MovePlayerState.new(),
+	"idle_arena": IdleArenaPlayerState.new(),
+	"idle_overworld": IdleOverworldPlayerState.new(),
+	"move_arena": MoveArenaPlayerState.new(),
+	"move_overworld": MoveOverworldPlayerState.new(),
 	"attack": AttackPlayerState.new(),
 	"special_attack": SpecialAttackPlayerState.new(),
 	"synergy_attack": SynergyAttackPlayerState.new(),

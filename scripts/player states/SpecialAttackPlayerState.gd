@@ -9,7 +9,7 @@ func enter(player: ArenaCharacter) -> void:
 ##Runs a frame before update is called, allows for transitions
 func transition(player: ArenaCharacter) -> void:
 	await player.anim_player.animation_finished
-	player.change_state_to(States.player_states["idle"])
+	player.change_state_to(States.player_states["idle_arena"])
 
 ##Runs during a state
 func update(player: ArenaCharacter, delta: float) -> void:
@@ -19,14 +19,16 @@ func update(player: ArenaCharacter, delta: float) -> void:
 			
 			if body is ArenaCharacter:
 				if player.character.special_attack.character_target == body.character.character_name:
-					player.character.special_attack.character_status_effect.inflict_status_effect(body)
+					for effect: StatusEffect in player.character.special_attack.character_status_effects:
+						effect.inflict_status_effect(body)
 					player.hitbox.enabled = false
 			
 			match player.character.special_attack.main_target:
 				SpecialAttack.MAIN_TARGET.SINGLE:
 					if body is Enemy:
 						body.hurt(player, player.character.special_attack.damage)
-						player.character.special_attack.status_effect.inflict_status_effect(body)
+						for effect: StatusEffect in player.character.special_attack.status_effects:
+							effect.inflict_status_effect(body)
 						player.arena_manager.score_manager.statuses_inflicted += 1
 						body.start_synergy_combo()
 						player.hitbox.enabled = false

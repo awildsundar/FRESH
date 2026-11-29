@@ -6,7 +6,6 @@ var desired_velocity: Vector3
 ##Runs when state is entered
 func enter(enemy: Enemy) -> void:
 	desired_velocity = enemy.knockback_dir * enemy.enemy.knockback_strength
-	print(desired_velocity)
 	enemy.anim_player.play("hurt")
 
 ##Runs a frame before update is called, allows for transitions

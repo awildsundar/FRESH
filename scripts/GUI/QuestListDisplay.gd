@@ -20,6 +20,9 @@ func current_quests_updated() -> void:
 		var quest_display: QuestList = quest_list_display.instantiate()
 		quest_display.quest = quest
 		current_quests.add_child(quest_display)
+	
+	if QuestManager.current_quests != []:
+		focus_neighbor_bottom = current_quests.get_children()[0].get_path()
 
 func completed_quests_updated() -> void:
 	for child in completed_quests.get_children():
@@ -29,3 +32,6 @@ func completed_quests_updated() -> void:
 		var quest_display: QuestList = quest_list_display.instantiate()
 		quest_display.quest = quest
 		completed_quests.add_child(quest_display)
+	
+	if QuestManager.completed_quests != []:
+		focus_neighbor_bottom = completed_quests.get_children()[0].get_path()

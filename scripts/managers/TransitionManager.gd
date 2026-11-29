@@ -12,7 +12,9 @@ enum LOADING_SCREEN_TYPE {
 
 var loading_screen_options: Dictionary = {
 	LOADING_SCREEN_TYPE.DEFAULT: preload("uid://ck72488dlnhf0"),
-	LOADING_SCREEN_TYPE.BATTLE: preload("uid://bwr7n8yxx3lta")
+	LOADING_SCREEN_TYPE.BATTLE: preload("uid://bwr7n8yxx3lta"),
+	LOADING_SCREEN_TYPE.TRAVERSAL: preload("uid://ck72488dlnhf0"),
+	LOADING_SCREEN_TYPE.ACT_END: preload("uid://ck72488dlnhf0"),
 }
 
 var loading_screen: PackedScene = null

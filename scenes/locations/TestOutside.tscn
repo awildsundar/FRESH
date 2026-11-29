@@ -9,16 +9,14 @@
 [ext_resource type="Script" uid="uid://de5np50q6i020" path="res://scripts/interactable classes/SceneInteractable.gd" id="6_3hfi5"]
 [ext_resource type="Resource" uid="uid://dd56lbqux7ufa" path="res://resources/entities/enemies/Test.tres" id="6_cx5uy"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qf7qf"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_un6qt"]
 
-[sub_resource type="Sky" id="Sky_cx5uy"]
-sky_material = SubResource("ProceduralSkyMaterial_qf7qf")
+[sub_resource type="Sky" id="Sky_qf7qf"]
+sky_material = SubResource("ProceduralSkyMaterial_un6qt")
 
 [sub_resource type="Environment" id="Environment_e31c4"]
 background_mode = 2
-sky = SubResource("Sky_cx5uy")
+sky = SubResource("Sky_qf7qf")
 tonemap_mode = 2
 glow_enabled = true
 
@@ -623,7 +621,7 @@ quest = ExtResource("2_qf7qf")
 environment = SubResource("Environment_e31c4")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=183838601]
-transform = Transform3D(0.99061936, 0.11834246, -0.06832507, 2.780595e-08, 0.49999994, 0.86602545, 0.13665012, -0.8579016, 0.4953096, 0, 0, 0)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.38268343, 0.92387944, 0, -0.9238795, 0.3826834, 0, 0, 0)
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=432533020 instance=ExtResource("2_ij08b")]

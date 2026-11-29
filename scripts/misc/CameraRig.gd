@@ -9,8 +9,6 @@ class_name CameraRigManager
 @onready var camera: Camera3D = $Camera3D
 @onready var camera_pos: Node3D = $"../CameraPos"
 
-var sensitivity: float
-
 var player
 var locked_on: bool = false
 var current_target: Node3D
@@ -18,11 +16,18 @@ var initial_global_position: Vector3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	sensitivity = SettingsManager.mouse_sensitivity
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	player = get_parent()
 	add_excluded_object(player)
 	initial_global_position = self.global_position
+
+func _process(delta: float) -> void:
+	if locked_on == false:
+		var h_look: float = Input.get_axis("look_left", "look_right")
+		rotation_degrees.y -= h_look * SettingsManager.joypad_sensitivity
+	var v_look: float = Input.get_axis("look_up", "look_down")
+	rotation_degrees.x -= v_look * SettingsManager.joypad_sensitivity
+	rotation_degrees.x = clampf(rotation_degrees.x, min_angle, max_angle)
 
 func _physics_process(delta: float) -> void:
 	self.global_position = lerp(global_position, camera_pos.global_position, 0.25)
@@ -61,7 +66,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				enemy.lock_on_indicator.hide()
 		
 	if event is InputEventMouseMotion:
-		rotation_degrees.x -= event.relative.y * sensitivity
 		if locked_on == false:
 			_free_cam(event)
 
@@ -129,8 +133,8 @@ func _set_target(target: Node3D) -> void:
 				enemy.lock_on_indicator.hide()
 
 func _free_cam(event: InputEvent) -> void:
-	rotation_degrees.y -= event.relative.x * sensitivity
-	
+	rotation_degrees.x -= event.relative.y * SettingsManager.mouse_sensitivity
+	rotation_degrees.y -= event.relative.x * SettingsManager.mouse_sensitivity
 	rotation_degrees.x = clampf(rotation_degrees.x, min_angle, max_angle)
 
 func _locked_cam() -> void:
