@@ -33,16 +33,22 @@ func _physics_process(delta: float) -> void:
 	self.global_position = lerp(global_position, camera_pos.global_position, 0.25)
 	
 	if player.state == States.player_states["switch"] or player.state == States.player_states["counter"]:
-		spring_length = lerp(spring_length, 1.0, 0.5)
+		zoom_cam(true)
 	else:
-		spring_length = lerp(spring_length, spring_distance, 0.5)
+		zoom_cam(false)
 	
 	if locked_on == true && is_instance_valid(current_target):
 		_locked_cam()
 	else:
-		spring_length = lerp(spring_length, spring_distance, 0.5)
+		zoom_cam(false)
 		locked_on = false
-	
+
+func zoom_cam(value: bool) -> void:
+	if value == true:
+		spring_length = lerp(spring_length, 1.0, 0.5)
+	else:
+		spring_length = lerp(spring_length, spring_distance, 0.5)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
 		get_tree().quit()
@@ -66,8 +72,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				enemy.lock_on_indicator.hide()
 		
 	if event is InputEventMouseMotion:
-		if locked_on == false:
-			_free_cam(event)
+		if player is OverworldCharacter:
+			if player.overworld_manager.current_menu is DialogueDisplay:
+				if player.overworld_manager.current_menu.responses_menu.visible == false:
+					_free_cam(event)
+			else:
+				_free_cam(event)
+		else:
+			if locked_on == false:
+				_free_cam(event)
 
 func find_nearest_candidate() -> Node3D:
 	var candidates: Array = player.arena_manager.enemies

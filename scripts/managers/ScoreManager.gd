@@ -1,6 +1,10 @@
 extends Node
 class_name ScoreManager
 
+@onready var arena_manager: ArenaManager = $".."
+@onready var score_display: CanvasLayer = $"../ScoreDisplay"
+@onready var score_stats: RichTextLabel = $"../ScoreDisplay/Control/Panel/MarginContainer/VBoxContainer/ScoreStats"
+
 var start_time: float = 0.0
 var elapsed_time: float = 0.0
 var end_time: float = 0.0
@@ -16,26 +20,36 @@ var synergy_multipler_activations: int = 0
 var character_attacks_count: Dictionary[CharacterResource, int]
 
 func _ready() -> void:
+	score_display.hide()
 	start_time = Time.get_ticks_msec()
 
 func _process(delta: float) -> void:
 	elapsed_time = (Time.get_ticks_msec() - start_time)
 
 func battle_ended() -> void:
-	print("Damage Taken: " + str(damage_taken))
-	print("Damage Inflicted: " + str(damage_inflicted))
-	print("Counters Performed: " + str(counters_performed))
-	print("Statuses Inflicted: " + str(statuses_inflicted))
-	print("Synergy Activations: " + str(synergy_activations))
-	print("Synergy Combos: " + str(synergy_combos))
-	print("Synergy Max Multiplier Activations: " + str(synergy_multipler_activations))
+	score_display.show()
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
+	
+	var mvp: CharacterResource = character_attacks_count.find_key(character_attacks_count.values().max())
 	
 	var ms: int = int(elapsed_time) % 1000
 	var total_seconds: int = int(elapsed_time / 1000.0)
 	var seconds: int = total_seconds % 60
 	var minutes: int = int(total_seconds / 60.0)
-
-	print("Time Taken: " + ("%02d:%02d.%03d" % [minutes, seconds, ms]))
 	
-	var mvp: CharacterResource = character_attacks_count.find_key(character_attacks_count.values().max())
-	print("Most Valuable Player: " + mvp.character_name)
+	score_stats.text = """Damage Taken: %d
+	Damage Inflicted: %d
+	Counters Performed: %d
+	Statuses Inflicted: %d
+	Synergy Activations: %d
+	Synergy Combos: %d
+	Synergy Max Multiplier Activations: %d
+	Most Valuable Player: %s
+	
+	Time Taken: %02d:%02d.%03d
+	Cash Earned: %d
+	Shards Earned: %d
+	""" % [damage_taken, damage_inflicted, counters_performed, statuses_inflicted, synergy_activations, synergy_combos, synergy_multipler_activations, mvp.character_name, minutes, seconds, ms, arena_manager.enemy_cash, arena_manager.enemy_shards]
+	
+func _on_leave_pressed() -> void:
+	TransitionManager.load_scene(arena_manager.last_location[DataManager.last_location], TransitionManager.LOADING_SCREEN_TYPE.DEFAULT)

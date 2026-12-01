@@ -664,7 +664,6 @@ func static_id_to_line_ids(resource: DialogueResource, static_id: String) -> Pac
 
 # Call "start" on the given balloon.
 func _start_balloon(balloon: Node, resource: DialogueResource, cue: String, cutscene_enabled: bool, extra_game_states: Array) -> void:
-	dialogue_started.emit(resource)
 
 	assert(get_current_scene.is_valid())
 
@@ -680,7 +679,8 @@ func _start_balloon(balloon: Node, resource: DialogueResource, cue: String, cuts
 		balloon.Start(resource, cue, cutscene_enabled, extra_game_states)
 	else:
 		assert(false, DMConstants.translate(&"runtime.dialogue_balloon_missing_start_method"))
-
+	
+	dialogue_started.emit(resource)
 
 # Get the path to the example balloon
 func _get_example_balloon_path() -> String:

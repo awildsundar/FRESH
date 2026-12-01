@@ -16,9 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://cjebkb3xcfacm" path="res://assets/models/main characters/ARCHITA_shoes Color.png" id="13_b46d3"]
 [ext_resource type="Texture2D" uid="uid://bdvg0t16q5jxs" path="res://assets/models/main characters/ARCHITA_shorts Color.png" id="14_ei8ak"]
 [ext_resource type="Texture2D" uid="uid://navex76sv0de" path="res://assets/models/main characters/ARCHITA_top Color.png" id="15_3ncsu"]
-[ext_resource type="Animation" uid="uid://ce8stdpxq3gd4" path="res://assets/animations/archita/blink.anim" id="16_nkuqp"]
+[ext_resource type="Animation" uid="uid://cel3leikkxda3" path="res://assets/animations/archita/blink.anim" id="16_nkuqp"]
 [ext_resource type="Animation" uid="uid://2h3otcqol0vm" path="res://assets/animations/archita/idle.anim" id="17_1s5p0"]
-[ext_resource type="Animation" uid="uid://dsoymb8st5bsp" path="res://assets/animations/archita/walk.anim" id="18_a74bf"]
+[ext_resource type="Animation" uid="uid://boyfjhov6anes" path="res://assets/animations/archita/walk.anim" id="18_a74bf"]
+[ext_resource type="Animation" uid="uid://bqdwukdpbg4j" path="res://assets/animations/global/talk.anim" id="19_ppmkd"]
 [ext_resource type="AudioStream" uid="uid://bo04dgffgplgx" path="res://assets/audio/sfx/eaglaxle-generic-footstep-3-530777.mp3" id="20_suv17"]
 [ext_resource type="AudioStream" uid="uid://bx82dvkj6wmrg" path="res://assets/audio/sfx/eaglaxle-generic-footstep-4-530778.mp3" id="21_nap2o"]
 
@@ -2493,12 +2494,13 @@ _data = {
 &"RESET": SubResource("Animation_yxag4"),
 &"blink": ExtResource("16_nkuqp"),
 &"idle": ExtResource("17_1s5p0"),
+&"talk": ExtResource("19_ppmkd"),
 &"walk": ExtResource("18_a74bf")
 }
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_jddpk"]
 filter_enabled = true
-filters = ["%GeneralSkeleton:Leftc_eyelid_bot_01", "%GeneralSkeleton:Leftc_eyelid_bot_02", "%GeneralSkeleton:Leftc_eyelid_bot_03", "%GeneralSkeleton:Leftc_eyelid_top_01", "%GeneralSkeleton:Leftc_eyelid_top_02", "%GeneralSkeleton:Leftc_eyelid_top_03", "%GeneralSkeleton:Rightc_eyelid_bot_01", "%GeneralSkeleton:Rightc_eyelid_bot_02", "%GeneralSkeleton:Rightc_eyelid_bot_03", "%GeneralSkeleton:Rightc_eyelid_top_01", "%GeneralSkeleton:Rightc_eyelid_top_02", "%GeneralSkeleton:Rightc_eyelid_top_03"]
+filters = ["%GeneralSkeleton:Jaw", "%GeneralSkeleton:Leftc_eyelid_bot_01", "%GeneralSkeleton:Leftc_eyelid_bot_02", "%GeneralSkeleton:Leftc_eyelid_bot_03", "%GeneralSkeleton:Leftc_eyelid_top_01", "%GeneralSkeleton:Leftc_eyelid_top_02", "%GeneralSkeleton:Leftc_eyelid_top_03", "%GeneralSkeleton:Leftc_lips_bot", "%GeneralSkeleton:Leftc_lips_bot_01", "%GeneralSkeleton:Leftc_lips_corner_mini", "%GeneralSkeleton:Leftc_lips_top", "%GeneralSkeleton:Leftc_lips_top_01", "%GeneralSkeleton:Leftc_teeth_bot", "%GeneralSkeleton:Leftc_teeth_top", "%GeneralSkeleton:Rightc_eyelid_bot_01", "%GeneralSkeleton:Rightc_eyelid_bot_02", "%GeneralSkeleton:Rightc_eyelid_bot_03", "%GeneralSkeleton:Rightc_eyelid_top_01", "%GeneralSkeleton:Rightc_eyelid_top_02", "%GeneralSkeleton:Rightc_eyelid_top_03", "%GeneralSkeleton:Rightc_lips_bot", "%GeneralSkeleton:Rightc_lips_bot_01", "%GeneralSkeleton:Rightc_lips_corner_mini", "%GeneralSkeleton:Rightc_lips_top", "%GeneralSkeleton:Rightc_lips_top_01", "%GeneralSkeleton:Rightc_teeth_bot", "%GeneralSkeleton:Rightc_teeth_top", "%GeneralSkeleton:c_lips_bot", "%GeneralSkeleton:c_lips_top", "%GeneralSkeleton:c_teeth_bot", "%GeneralSkeleton:c_teeth_top", "%GeneralSkeleton:tong_01", "%GeneralSkeleton:tong_03"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jr6jx"]
 animation = &"blink"
@@ -2518,15 +2520,29 @@ blend_point_1/node = SubResource("AnimationNodeAnimation_suv17")
 blend_point_1/pos = 1.0
 blend_point_1/name = &"walk"
 
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_ppmkd"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hryrv"]
+animation = &"talk"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ppmkd"]
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gvnpp"]
+graph_offset = Vector2(-570.3233, 55.03432)
 nodes/output/position = Vector2(213.33333, 146.66667)
+nodes/locomotion/node = SubResource("AnimationNodeBlendSpace1D_nap2o")
+nodes/locomotion/position = Vector2(-373.33334, 120)
+nodes/blinking/node = SubResource("AnimationNodeAnimation_jr6jx")
+nodes/blinking/position = Vector2(-666.6667, 280)
 "nodes/blink + motion/node" = SubResource("AnimationNodeBlend2_jddpk")
 "nodes/blink + motion/position" = Vector2(-26.666666, 146.66667)
-nodes/blinking/node = SubResource("AnimationNodeAnimation_jr6jx")
-nodes/blinking/position = Vector2(-240, 293.33334)
-nodes/locomotion/node = SubResource("AnimationNodeBlendSpace1D_nap2o")
-nodes/locomotion/position = Vector2(-253.33333, 93.333336)
-node_connections = [&"output", 0, &"blink + motion", &"blink + motion", 0, &"locomotion", &"blink + motion", 1, &"blinking"]
+nodes/talking/node = SubResource("AnimationNodeAnimation_hryrv")
+nodes/talking/position = Vector2(-920, 493.33334)
+nodes/talk/node = SubResource("AnimationNodeAdd2_ppmkd")
+nodes/talk/position = Vector2(-364.10745, 325.69363)
+nodes/talking_speed/node = SubResource("AnimationNodeTimeScale_ppmkd")
+nodes/talking_speed/position = Vector2(-626.6667, 480)
+node_connections = [&"output", 0, &"blink + motion", &"blink + motion", 0, &"locomotion", &"blink + motion", 1, &"talk", &"talk", 0, &"blinking", &"talk", 1, &"talking_speed", &"talking_speed", 0, &"talking"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ydjvy"]
 playback_mode = 2
@@ -2624,7 +2640,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 shape = SubResource("CapsuleShape3D_3vyb7")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=759930845]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 top_level = true
 shape = SubResource("SphereShape3D_5q5h1")
 script = ExtResource("2_g8x7f")
@@ -4743,10 +4758,12 @@ libraries/ = SubResource("AnimationLibrary_nues6")
 root_node = NodePath("../ARCHITA")
 tree_root = SubResource("AnimationNodeBlendTree_gvnpp")
 anim_player = NodePath("../ARCHITA/AnimationPlayer")
-"parameters/blink + motion/blend_amount" = 1.0
 parameters/locomotion/blend_position = 0.0
+"parameters/blink + motion/blend_amount" = 1.0
+parameters/talk/add_amount = 0.0
+parameters/talking_speed/scale = 2.0
 
-[node name="CharacterSFX" type="AudioStreamPlayer" parent="." unique_id=49039390]
+[node name="FootstepSFX" type="AudioStreamPlayer" parent="." unique_id=49039390]
 stream = SubResource("AudioStreamRandomizer_ydjvy")
 volume_db = 24.0
 bus = &"SFX"

@@ -59,6 +59,7 @@ func on_player_entered(body: Node3D) -> void:
 		overworld_manager.enemy_chain_timer.start(teleport_time)
 		self.hide()
 		await overworld_manager.enemy_chain_timer.timeout
+		AudioManager.toggle_muffle(false)
 		TransitionManager.load_scene(overworld_manager.arena_scene.resource_path, TransitionManager.LOADING_SCREEN_TYPE.BATTLE)
 
 func hover_up() -> void:

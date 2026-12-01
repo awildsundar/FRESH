@@ -18,6 +18,8 @@ signal started_typing()
 ## Emitted when typing finishes.
 signal finished_typing()
 
+## Emitted when is_typing changes.
+signal is_typing_changed(value: bool)
 
 ## The action to press to skip typing.
 @export var skip_action: StringName = &"ui_cancel"
@@ -57,6 +59,7 @@ var is_typing: bool = false:
 	set(value):
 		var did_just_finish: bool = _is_typing != value and value == false and visible_characters == get_total_character_count()
 		_is_typing = value
+		is_typing_changed.emit(value)
 		if did_just_finish:
 			finished_typing.emit()
 	get:
@@ -105,11 +108,11 @@ func type_out() -> void:
 	_last_mutation_index = -1
 	_already_mutated_indices.clear()
 
-	is_typing = true
-	started_typing.emit()
-
 	# Allow typing listeners a chance to connect
 	await get_tree().process_frame
+
+	is_typing = true
+	started_typing.emit()
 
 	if get_total_character_count() == 0:
 		is_typing = false

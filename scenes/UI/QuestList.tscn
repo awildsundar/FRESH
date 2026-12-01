@@ -15,9 +15,3 @@ layout_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "asdfdsaaaaaaa"
-
-[node name="Steps" type="Label" parent="VBoxContainer" unique_id=25020468]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "QUEST_STEP 1
-QUEST_STEP 2"

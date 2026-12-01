@@ -31,6 +31,59 @@ enemy_spawn = NodePath("Enemies")
 [node name="ScoreManager" type="Node" parent="." unique_id=1324795221]
 script = ExtResource("3_od0ih")
 
+[node name="ScoreDisplay" type="CanvasLayer" parent="." unique_id=937244343]
+layer = 3
+
+[node name="Control" type="Control" parent="ScoreDisplay" unique_id=870249204]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="ScoreDisplay/Control" unique_id=2082337197]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScoreDisplay/Control/Panel" unique_id=874838973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScoreDisplay/Control/Panel/MarginContainer" unique_id=1964334753]
+layout_mode = 2
+
+[node name="ScoreTitle" type="Label" parent="ScoreDisplay/Control/Panel/MarginContainer/VBoxContainer" unique_id=694541949]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Battle Stats"
+horizontal_alignment = 1
+
+[node name="ScoreStats" type="RichTextLabel" parent="ScoreDisplay/Control/Panel/MarginContainer/VBoxContainer" unique_id=839410937]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeaveButton" type="Button" parent="ScoreDisplay/Control/Panel/MarginContainer/VBoxContainer" unique_id=596862735]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "Leave Arena"
+
 [node name="EscapeArenaUI" type="CanvasLayer" parent="." unique_id=1904956859]
 layer = 2
 visible = false
@@ -141,5 +194,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(30, 0.5, 30)
 
+[connection signal="pressed" from="ScoreDisplay/Control/Panel/MarginContainer/VBoxContainer/LeaveButton" to="ScoreManager" method="_on_leave_pressed"]
 [connection signal="pressed" from="EscapeArenaUI/Escape Menu/Panel/MarginContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="EscapeArenaUI/Escape Menu/Panel/MarginContainer/VBoxContainer/Escape" to="." method="_on_escape_pressed"]

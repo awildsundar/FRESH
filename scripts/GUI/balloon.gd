@@ -2,7 +2,6 @@ extends Menu
 class_name DialogueDisplay
 ## A basic dialogue balloon for use with Dialogue Manager.
 
-
 ## The dialogue resource
 @export var dialogue_resource: DialogueResource
 
@@ -22,7 +21,7 @@ class_name DialogueDisplay
 @export var skip_action: StringName = &"ui_cancel"
 
 ## A sound player for voice lines (if they exist).
-@onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
+@onready var voiceline_player: AudioStreamPlayer = %VoicelinePlayer
 
 ## Check if dialogue is used for a cutscene
 var cutscene: bool = false
@@ -83,6 +82,7 @@ func _ready() -> void:
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
 	overworld_manager = self.get_tree().current_scene
+	overworld_manager.current_menu = self
 
 	# If the responses menu doesn't have a next action set, use this one
 	if responses_menu.next_action.is_empty():
@@ -129,7 +129,6 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", cu
 	if not cue.is_empty():
 		start_from_cue = cue
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(start_from_cue, temporary_game_states)
-	overworld_manager.current_menu = self
 	show()
 
 
@@ -162,13 +161,14 @@ func apply_dialogue_line() -> void:
 
 	# Wait for next line
 	if dialogue_line.has_tag("voice"):
-		audio_stream_player.stream = load(dialogue_line.get_tag_value("voice"))
-		audio_stream_player.play()
-		await audio_stream_player.finished
+		voiceline_player.stream = load(dialogue_line.get_tag_value("voice"))
+		voiceline_player.play()
+		await voiceline_player.finished
 		next(dialogue_line.next_id)
 	elif dialogue_line.responses.size() > 0:
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
+		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	elif dialogue_line.time != "":
 		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
 		await get_tree().create_timer(time).timeout
@@ -185,7 +185,6 @@ func next(next_id: String) -> void:
 
 
 #region Signals
-
 
 func _on_mutation_cooldown_timeout() -> void:
 	if will_hide_balloon:
@@ -213,17 +212,13 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	if not is_waiting_for_input: return
 	if dialogue_line.responses.size() > 0: return
 
-	# When there are no response options the balloon itself is the clickable thing
-	get_viewport().set_input_as_handled()
-
-	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		next(dialogue_line.next_id)
-	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
+	if event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
 		next(dialogue_line.next_id)
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 	next(response.next_id)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 #endregion

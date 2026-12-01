@@ -44,7 +44,7 @@ _subresources={
 "blink": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/animations/archita/blink.anim",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://cel3leikkxda3",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -2100,7 +2100,7 @@ _subresources={
 "idle": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/animations/archita/idle.anim",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://c1xvnmjokc8oy",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -4156,7 +4156,7 @@ _subresources={
 "walk": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/animations/archita/walk.anim",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://boyfjhov6anes",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,

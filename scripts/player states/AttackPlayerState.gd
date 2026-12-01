@@ -46,7 +46,6 @@ func update(player: ArenaCharacter, delta: float) -> void:
 					body.hurt(player, player.atk * player.arena_manager.synergy_combo_mult)
 					if atk_count >= player.max_buffer_size:
 						body.start_synergy_combo()
-						body.previous_attacker = player
 						atk_count = 0
 					player.hitbox.enabled = false
 	
@@ -70,11 +69,11 @@ func play_attack_animation(player: ArenaCharacter) -> void:
 			player.anim_player.play("punch1")
 	
 	if player.character.ranged_character == true:
-		var instanced_projectile: ProjectileManager = player.projectile.instantiate()
-		instanced_projectile.attacker = player
-		player.add_child(instanced_projectile)
-		instanced_projectile.global_position = player.projectile_pos.global_position
-		instanced_projectile.global_basis = player.projectile_pos.global_basis
+		player.instanced_projectile = player.projectile.instantiate()
+		player.instanced_projectile.attacker = player
+		player.add_child(player.instanced_projectile)
+		player.instanced_projectile.global_position = player.projectile_pos.global_position
+		player.instanced_projectile.global_basis = player.projectile_pos.global_basis
 
 ##Runs when state is exited
 func exit(player: ArenaCharacter) -> void:

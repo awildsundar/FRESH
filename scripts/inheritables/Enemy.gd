@@ -22,6 +22,7 @@ class_name EnemyResource
 @export var base_max_circle_time: float = 3.0
 @export_range(0.1, 0.9) var base_attack_chance: float = 0.3
 @export_subgroup("Misc")
+@export var ranged_enemy: bool = false
 @export var max_combo: int = 3
 @export var rest_time: float = 0.5
 @export var shards: int = 5

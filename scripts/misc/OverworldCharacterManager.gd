@@ -1,8 +1,6 @@
 extends CharacterBody3D
 class_name OverworldCharacter
 
-signal animation_cancelled
-
 #config vars
 @export_category("Config")
 @export var character: CharacterResource
@@ -56,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	interact_ray.global_rotation_degrees.y = camera_rig.global_rotation_degrees.y - 180.0
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("main_menu"):
+	if event.is_action_pressed("main_menu"):
 		if main_menu.visible == false && overworld_manager.current_menu == null:
 			main_menu.show()
 			can_move = false
@@ -108,6 +106,25 @@ func turn_to(dir: Vector3) -> void:
 
 func enable_movement(_resource: DialogueResource, allowed: bool) -> void:
 	can_move = allowed
+	
+	if allowed == false && overworld_manager.current_menu is DialogueDisplay:
+		overworld_manager.current_menu.dialogue_label.spoke.connect(talk)
 
-func cancel() -> void:
-	emit_signal("animation_cancelled")
+func talk(letter: String, letter_index: int, speed: float) -> void:
+	var dialogue_label: DialogueLabel = overworld_manager.current_menu.dialogue_label
+	var talk_blend: float = 0.0
+	
+	if dialogue_label.dialogue_line.character == character.character_name:
+		if letter in dialogue_label.pause_at_characters:
+			talk_blend = 0.0
+		else:
+			anim_tree.set("parameters/talking_speed/scale", speed + 1.0)
+			if dialogue_label.dialogue_line.has_tag("mouth_size"):
+				talk_blend = float(dialogue_label.dialogue_line.get_tag_value("mouth_size"))
+			else:
+				talk_blend = 1.0
+	else:
+		talk_blend = 0.0
+	
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(anim_tree, "parameters/talk/add_amount", talk_blend, 0.25)

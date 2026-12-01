@@ -7,10 +7,12 @@ class_name SettingsSlider
 @export var setting_name: StringName
 @export var min_value: float = 0.0
 @export var max_value: float = 1.0
+@export var step: float = 0.1
 
 func _ready() -> void:
 	slider.value = SettingsManager.get(setting_name)
 	
+	slider.step = step
 	slider.min_value = min_value
 	slider.max_value = max_value
 

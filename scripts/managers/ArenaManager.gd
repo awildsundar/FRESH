@@ -66,6 +66,8 @@ var synergy_combo_mult: float = 1.0:
 		if value != 1.0:
 			synergy_combo_timer.start(synergy_combo_time)
 
+var in_battle: bool = true
+
 func _ready() -> void:
 	escape_arena_ui.hide()
 	
@@ -120,7 +122,8 @@ func _process(delta: float) -> void:
 	var seconds: int = total_seconds % 60
 	var minutes: int = int(total_seconds / 60.0)
 	
-	elapsed_time_display.text = "%02d:%02d.%03d" % [minutes, seconds, ms]
+	if in_battle == true:
+		elapsed_time_display.text = "%02d:%02d.%03d" % [minutes, seconds, ms]
 
 func reset_synergy_combo_mult() -> void:
 	synergy_combo_mult = 1.0
@@ -144,12 +147,12 @@ func battle_won() -> void:
 	await get_tree().create_timer(wait_time).timeout
 	
 	if wave_number == enemy_count.keys().back():
+		in_battle = false
 		DataManager.arena_enemy_count = {}
 		wave_number = 1
 		DataManager.shards += enemy_shards
 		DataManager.cash += enemy_cash
 		score_manager.battle_ended()
-		TransitionManager.load_scene(last_location[DataManager.last_location], TransitionManager.LOADING_SCREEN_TYPE.DEFAULT)
 	else:
 		wave_number += 1
 		for i in enemy_count.get(wave_number):

@@ -23,6 +23,10 @@ signal perfect_block_dodge_possible(value: bool)
 @onready var melee_snap_area: Area3D = $MeleeSnapArea
 @onready var ranged_snap_area: Area3D = $RangedSnapArea
 @onready var hurtbox: CollisionShape3D = $CollisionShape3D
+@onready var projectile_pos: Node3D = $ProjectilePos
+
+var projectile: PackedScene = preload("res://scenes/projectile.tscn")
+var instanced_projectile: ProjectileManager
 
 var speed: float
 var atk: float
@@ -40,7 +44,6 @@ var perfect_bd: bool = false
 
 var status_effects: Array[StatusEffect] = []
 
-var previous_attacker: ArenaCharacter
 var current_attacker: ArenaCharacter
 
 var target: Node3D = null
@@ -147,24 +150,21 @@ func start_synergy_combo() -> void:
 		synergy_visual.show()
 		synergy_timer.start(arena_manager.synergy_timer)
 
-func check_synergy_combo() -> void:
+func check_synergy_combo(attacker: ArenaCharacter) -> void:
 	if synergy_visual.is_visible_in_tree() == false:
 		return
 	else:
-		if current_attacker != null && previous_attacker != null:
-			if current_attacker != previous_attacker:
+		if current_attacker != null:
+			if attacker != current_attacker:
 				("attacker changed")
-				synergy_visual.hide()
 				arena_manager.synergy += 25.0
 				arena_manager.synergy_combo_mult += 1.0
 				arena_manager.score_manager.synergy_combos += 1
-				current_attacker = null
-				previous_attacker = null
+				end_synergy_combo()
 
 func end_synergy_combo() -> void:
 	synergy_visual.hide()
 	current_attacker = null
-	previous_attacker = null
 
 func perfect_block_dodge(value: bool) -> void:
 	perfect_bd = value
@@ -178,6 +178,7 @@ func perfect_block_dodge(value: bool) -> void:
 func hurt(attacker: ArenaCharacter, damage: float) -> void:
 	if hp > 0.0:
 		hp -= (damage * (def / 2.0) / 100.0)
+		check_synergy_combo(attacker)
 		arena_manager.score_manager.damage_inflicted += damage
 		arena_manager.score_manager.character_attacks_count[attacker.character] += 1
 		current_attacker = attacker

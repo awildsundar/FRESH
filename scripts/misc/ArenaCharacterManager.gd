@@ -34,6 +34,7 @@ signal invincible_toggled(value: bool)
 @onready var projectile_pos: Node3D = $female_body/ProjectilePos
 
 var projectile: PackedScene = preload("res://scenes/projectile.tscn")
+var instanced_projectile: ProjectileManager
 
 var speed: float
 var atk: float
@@ -205,8 +206,14 @@ func invincible(value: bool) -> void:
 			var enemy: Enemy = find_nearest_candidate(0, character.attack_distance)
 			if enemy != null:
 				if enemy.perfect_bd == true:
-					state_switchable = true
-					change_state_to(States.player_states["counter"])
+					if enemy.enemy.ranged_enemy == false:
+						if enemy.melee_snap_area.overlaps_body(self):
+							state_switchable = true
+							change_state_to(States.player_states["counter"])
+					else:
+						if enemy.instanced_projectile.counter_box.overlaps_body(self):
+							state_switchable = true
+							change_state_to(States.player_states["counter"])
 
 func calculate_status_effects() -> void:
 	speed = character.base_speed
