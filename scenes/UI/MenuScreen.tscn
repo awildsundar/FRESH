@@ -27,11 +27,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 1
+focus_behavior_recursive = 2
 theme_override_font_sizes/font_size = 40
 tab_alignment = 1
 current_tab = 4
 switch_on_drag_hover = false
-tab_focus_mode = 1
 tab_3/title = "Save/Load"
 
 [node name="Inventory" type="Control" parent="Control/TabContainer" unique_id=1414568234]
@@ -243,7 +244,7 @@ setting_name = &"mouse_sensitivity"
 [node name="SettingsSlider2" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=1034233958 instance=ExtResource("7_hh4u3")]
 layout_mode = 2
 setting_name = &"joypad_sensitivity"
-min_value = 2.0
+min_value = 3.0
 max_value = 4.0
 
 [node name="SettingsSlider3" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=1617199516 instance=ExtResource("7_hh4u3")]

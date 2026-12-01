@@ -19,20 +19,20 @@ var audio_volume: float = 1.0:
 var default_music_volume: float = 1.0
 var music_volume: float = 1.0:
 	set(value):
-		audio_volume = value
-		AudioManager.change_bus_volume(2, audio_volume)
+		music_volume = value
+		AudioManager.change_bus_volume(2, music_volume)
 
 var default_sfx_volume: float = 1.0
 var sfx_volume: float = 1.0:
 	set(value):
-		audio_volume = value
-		AudioManager.change_bus_volume(3, audio_volume)
+		sfx_volume = value
+		AudioManager.change_bus_volume(3, sfx_volume)
 
 var default_ui_volume: float = 1.0
 var ui_volume: float = 1.0:
 	set(value):
-		audio_volume = value
-		AudioManager.change_bus_volume(4, audio_volume)
+		ui_volume = value
+		AudioManager.change_bus_volume(4, ui_volume)
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
