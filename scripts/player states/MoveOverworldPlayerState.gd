@@ -3,7 +3,7 @@ class_name MoveOverworldPlayerState
 
 ##Runs when state is entered
 func enter(player: OverworldCharacter) -> void:
-	pass
+	player.anim_tree.set("parameters/locomotion speed/scale", 1.5)
 
 ##Runs a frame before update is called, allows for transitions
 func transition(player: OverworldCharacter) -> void:
@@ -18,8 +18,8 @@ func update(player: OverworldCharacter, delta: float) -> void:
 	
 	player.anim_tree.set("parameters/locomotion/blend_position", target_blend)
 	
-	player.velocity.x = player.move_dir.x * 2.5
-	player.velocity.z = player.move_dir.z * 2.5
+	player.velocity.x = player.move_dir.x * 4.0
+	player.velocity.z = player.move_dir.z * 4.0
 	
 	player.move_and_slide()
 	player.turn_to(player.move_dir)

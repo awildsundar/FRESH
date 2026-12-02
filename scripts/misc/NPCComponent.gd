@@ -1,22 +1,71 @@
-extends CharacterBody3D
+extends Node3D
 class_name NPCComponent
 
 @export var npc_name: String
+@export var anim_tree: AnimationTree
 
-var anim_player: AnimationPlayer
+var overworld_manager: OverWorldManager
+
+var look_modifiers: Array[LookAtModifier3D]
+var look_marker: Marker3D = Marker3D.new()
 
 func _ready() -> void:
-	if npc_name == "":
-		npc_name = self.name
+	overworld_manager = self.get_tree().current_scene
 	
-	for child in get_children():
-		if child is AnimationPlayer:
-			anim_player = child
+	if npc_name == "":
+		var parent: Variant = self.get_parent()
+		if parent is OverworldCharacter:
+			npc_name = parent.character.character_name
+			look_modifiers = parent.look_modifiers
+		elif parent is DialogueInteractable:
+			npc_name = parent.npc_name
+			anim_tree = parent.anim_tree
+		else:
+			printerr("NPCComponent: Unable to set name! " + str(self.get_path()))
 	
 	var dialogue_state_context: DialogueStateContext = DialogueStateContext.new()
 	dialogue_state_context.alias = npc_name
 	dialogue_state_context.target = self
 	add_child(dialogue_state_context)
+	
+	add_child(look_marker)
+	
+	DialogueManager.dialogue_started.connect(_connect_signals)
+
+func _connect_signals(_resource: DialogueResource) -> void:
+	overworld_manager.current_menu.dialogue_label.spoke.connect(talk)
 
 func emote(emotion: String) -> void:
-	anim_player.play(emotion)
+	print(emotion)
+
+func look_at_object(object: Node3D) -> void:
+	for mod in look_modifiers:
+		mod.target_node = object.get_path()
+
+func look_at_position(look_position: Vector3) -> void:
+	look_marker.global_position = look_position
+	for mod in look_modifiers:
+		mod.target_node = look_marker.get_path()
+
+func reset_look() -> void:
+	for mod in look_modifiers:
+		mod.target_node = NodePath("")
+
+func talk(letter: String, letter_index: int, speed: float) -> void:
+	var dialogue_label: DialogueLabel = overworld_manager.current_menu.dialogue_label
+	var talk_blend: float = 0.0
+	
+	if dialogue_label.dialogue_line.character == npc_name:
+		if letter in dialogue_label.pause_at_characters + " ":
+			talk_blend = 0.0
+		else:
+			anim_tree.set("parameters/talking_speed/scale", speed + 1.0)
+			if dialogue_label.dialogue_line.has_tag("mouth_size"):
+				talk_blend = float(dialogue_label.dialogue_line.get_tag_value("mouth_size"))
+			else:
+				talk_blend = 1.0
+	else:
+		talk_blend = 0.0
+
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(anim_tree, "parameters/talk/add_amount", talk_blend, 0.1)

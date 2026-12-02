@@ -10,8 +10,10 @@ class_name OverworldCharacter
 @export var anim_player: AnimationPlayer
 @export var anim_tree: AnimationTree
 @export var scan_shader: MeshInstance3D
+@export var look_modifiers: Array[LookAtModifier3D]
 
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
+@onready var camera_pos: Node3D = $CameraPos
 @onready var camera_rig: SpringArm3D = $SpringArm3D
 @onready var main_menu: MainMenuManager = $"Main Menu"
 @onready var minimap_camera: Camera3D = $"Base GUI/Control/MarginContainer/SubViewport/MinimapCamera"
@@ -47,18 +49,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		if interact_ray.is_colliding():
 			var current_target: Object = interact_ray.get_collider()
 			if current_target is BaseInteractable:
+				look_at_interactable(current_target)
 				if event.is_action_pressed("interact") && can_move == true:
 					current_target.interact()
-	
-	interact_ray.rotation_degrees.x = -camera_rig.rotation_degrees.x
-	interact_ray.global_rotation_degrees.y = camera_rig.global_rotation_degrees.y - 180.0
+		
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("main_menu"):
 		if main_menu.visible == false && overworld_manager.current_menu == null:
 			main_menu.show()
 			can_move = false
-			if QuestManager.get_active_quest_current_step() == 3:
+			if QuestManager.get_quest_progression(QuestManager.active_quest) == 3:
 				QuestManager.update_quest()
 		else:
 			main_menu.hide()
@@ -68,20 +69,26 @@ func _physics_process(delta: float) -> void:
 	minimap_camera.global_position = Vector3(global_position.x, minimap_camera_distance, global_position.z)
 	minimap_camera.rotation.y = camera_rig.rotation.y
 	
+	interact_ray.global_position = camera_pos.global_position
+	interact_ray.rotation_degrees = camera_rig.rotation_degrees
+	
 	if interact_ray.is_colliding():
 		var current_target: Object = interact_ray.get_collider()
 		if current_target is BaseInteractable:
+			look_at_interactable(current_target)
 			if current_target != last_target:
 				current_target.toggle_icon_visibility(true)
 				last_target = current_target
 		else:
+			reset_look()
 			if last_target != null:
 				last_target.toggle_icon_visibility(false)
 				last_target = null
 	else:
-			if last_target != null:
-				last_target.toggle_icon_visibility(false)
-				last_target = null
+		reset_look()
+		if last_target != null:
+			last_target.toggle_icon_visibility(false)
+			last_target = null
 	
 	
 	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -106,25 +113,14 @@ func turn_to(dir: Vector3) -> void:
 
 func enable_movement(_resource: DialogueResource, allowed: bool) -> void:
 	can_move = allowed
-	
-	if allowed == false && overworld_manager.current_menu is DialogueDisplay:
-		overworld_manager.current_menu.dialogue_label.spoke.connect(talk)
 
-func talk(letter: String, letter_index: int, speed: float) -> void:
-	var dialogue_label: DialogueLabel = overworld_manager.current_menu.dialogue_label
-	var talk_blend: float = 0.0
-	
-	if dialogue_label.dialogue_line.character == character.character_name:
-		if letter in dialogue_label.pause_at_characters:
-			talk_blend = 0.0
+func look_at_interactable(object: BaseInteractable) -> void:
+	for mod in look_modifiers:
+		if object.look_marker == null:
+			mod.target_node = object.get_path()
 		else:
-			anim_tree.set("parameters/talking_speed/scale", speed + 1.0)
-			if dialogue_label.dialogue_line.has_tag("mouth_size"):
-				talk_blend = float(dialogue_label.dialogue_line.get_tag_value("mouth_size"))
-			else:
-				talk_blend = 1.0
-	else:
-		talk_blend = 0.0
-	
-	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(anim_tree, "parameters/talk/add_amount", talk_blend, 0.25)
+			mod.target_node = object.look_marker.get_path()
+
+func reset_look() -> void:
+	for mod in look_modifiers:
+		mod.target_node = NodePath("")

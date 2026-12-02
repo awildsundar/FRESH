@@ -10,6 +10,7 @@ const map_icon_textures: Dictionary[String, Texture2D] = {
 }
 
 @onready var minimap_icon: MinimapIcon = self.get_minimap_icon_display()
+@onready var look_marker: Marker3D = self.get_look_marker()
 
 var icon: Texture2D = preload("res://icon.svg")
 
@@ -41,6 +42,12 @@ func get_minimap_icon_display() -> MinimapIcon:
 			return child
 	return null
 
+func get_look_marker() -> Marker3D:
+	for child in get_children():
+		if child is Marker3D:
+			return child
+	return null
+
 ##Returns the collision shape of the interactable
 func get_collision_shape() -> CollisionShape3D:
 	for child in get_children():
@@ -67,6 +74,12 @@ func get_player() -> OverworldCharacter:
 func get_animation_player() -> AnimationPlayer:
 	for child in get_children():
 		if child is AnimationPlayer:
+			return child
+	return null
+
+func get_animation_tree() -> AnimationTree:
+	for child in get_children():
+		if child is AnimationTree:
 			return child
 	return null
 

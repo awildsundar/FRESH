@@ -2,10 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ba3gixo6wbefw" path="res://scripts/misc/OverworldCharacterManager.gd" id="1_rvioi"]
 [ext_resource type="Resource" uid="uid://cx2u8o6txigjw" path="res://resources/entities/characters/Archita.tres" id="2_brlib"]
-[ext_resource type="Script" uid="uid://csx0gg56jykap" path="res://scripts/misc/CameraRig.gd" id="2_g8x7f"]
 [ext_resource type="PackedScene" uid="uid://qu54y2revsmk" path="res://scenes/UI/MenuScreen.tscn" id="3_fdjfy"]
 [ext_resource type="Script" uid="uid://c35xeiqhimogk" path="res://scripts/GUI/QuestDisplay.gd" id="4_8w516"]
-[ext_resource type="Shader" uid="uid://b7iw8yf13x6ba" path="res://scripts/shaders/scan_shader.gdshader" id="5_8w516"]
 [ext_resource type="Texture2D" uid="uid://df0r2vc3tpknc" path="res://assets/models/main characters/archita_casual_summer_belt_albedo.png" id="7_jr6jx"]
 [ext_resource type="Shader" uid="uid://bbwd56amyl35p" path="res://assets/shaders/character_shader.gdshader" id="9_jr6jx"]
 [ext_resource type="Texture2D" uid="uid://b3nysoxe0asmr" path="res://assets/models/main characters/ARCHITA_eyes Color.png" id="9_suv17"]
@@ -17,11 +15,14 @@
 [ext_resource type="Texture2D" uid="uid://bdvg0t16q5jxs" path="res://assets/models/main characters/ARCHITA_shorts Color.png" id="14_ei8ak"]
 [ext_resource type="Texture2D" uid="uid://navex76sv0de" path="res://assets/models/main characters/ARCHITA_top Color.png" id="15_3ncsu"]
 [ext_resource type="Animation" uid="uid://cel3leikkxda3" path="res://assets/animations/archita/blink.anim" id="16_nkuqp"]
-[ext_resource type="Animation" uid="uid://2h3otcqol0vm" path="res://assets/animations/archita/idle.anim" id="17_1s5p0"]
+[ext_resource type="Animation" uid="uid://c1xvnmjokc8oy" path="res://assets/animations/archita/idle.anim" id="17_1s5p0"]
 [ext_resource type="Animation" uid="uid://boyfjhov6anes" path="res://assets/animations/archita/walk.anim" id="18_a74bf"]
 [ext_resource type="Animation" uid="uid://bqdwukdpbg4j" path="res://assets/animations/global/talk.anim" id="19_ppmkd"]
 [ext_resource type="AudioStream" uid="uid://bo04dgffgplgx" path="res://assets/audio/sfx/eaglaxle-generic-footstep-3-530777.mp3" id="20_suv17"]
 [ext_resource type="AudioStream" uid="uid://bx82dvkj6wmrg" path="res://assets/audio/sfx/eaglaxle-generic-footstep-4-530778.mp3" id="21_nap2o"]
+[ext_resource type="Script" uid="uid://csx0gg56jykap" path="res://scripts/misc/CameraRig.gd" id="22_ppmkd"]
+[ext_resource type="Shader" uid="uid://b7iw8yf13x6ba" path="res://scripts/shaders/scan_shader.gdshader" id="23_b46d3"]
+[ext_resource type="Script" uid="uid://oeysidl5f8tu" path="res://scripts/misc/NPCComponent.gd" id="23_hryrv"]
 
 [sub_resource type="Gradient" id="Gradient_fdjfy"]
 interpolation_mode = 1
@@ -41,19 +42,6 @@ viewport_path = NodePath("Base GUI/Control/MarginContainer/SubViewport")
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
 radius = 0.25
 height = 1.75
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_5q5h1"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8w516"]
-render_priority = -2
-shader = ExtResource("5_8w516")
-shader_parameter/tint_color = Color(0.11691236, 0.49459362, 0.70915586, 1)
-shader_parameter/tint_strength = 0.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_d7enn"]
-material = SubResource("ShaderMaterial_8w516")
-flip_faces = true
-size = Vector2(2, 2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jr6jx"]
 render_priority = 0
@@ -2505,6 +2493,8 @@ filters = ["%GeneralSkeleton:Jaw", "%GeneralSkeleton:Leftc_eyelid_bot_01", "%Gen
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jr6jx"]
 animation = &"blink"
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hryrv"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jddpk"]
 animation = &"idle"
 
@@ -2528,12 +2518,12 @@ animation = &"talk"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ppmkd"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gvnpp"]
-graph_offset = Vector2(-570.3233, 55.03432)
+graph_offset = Vector2(-592, 73.333336)
 nodes/output/position = Vector2(213.33333, 146.66667)
 nodes/locomotion/node = SubResource("AnimationNodeBlendSpace1D_nap2o")
-nodes/locomotion/position = Vector2(-373.33334, 120)
+nodes/locomotion/position = Vector2(-600, 93.333336)
 nodes/blinking/node = SubResource("AnimationNodeAnimation_jr6jx")
-nodes/blinking/position = Vector2(-666.6667, 280)
+nodes/blinking/position = Vector2(-626.6667, 293.33334)
 "nodes/blink + motion/node" = SubResource("AnimationNodeBlend2_jddpk")
 "nodes/blink + motion/position" = Vector2(-26.666666, 146.66667)
 nodes/talking/node = SubResource("AnimationNodeAnimation_hryrv")
@@ -2542,7 +2532,9 @@ nodes/talk/node = SubResource("AnimationNodeAdd2_ppmkd")
 nodes/talk/position = Vector2(-364.10745, 325.69363)
 nodes/talking_speed/node = SubResource("AnimationNodeTimeScale_ppmkd")
 nodes/talking_speed/position = Vector2(-626.6667, 480)
-node_connections = [&"output", 0, &"blink + motion", &"blink + motion", 0, &"locomotion", &"blink + motion", 1, &"talk", &"talk", 0, &"blinking", &"talk", 1, &"talking_speed", &"talking_speed", 0, &"talking"]
+"nodes/locomotion speed/node" = SubResource("AnimationNodeTimeScale_hryrv")
+"nodes/locomotion speed/position" = Vector2(-320, 146.66667)
+node_connections = [&"output", 0, &"blink + motion", &"blink + motion", 0, &"locomotion speed", &"blink + motion", 1, &"talk", &"talk", 0, &"blinking", &"talk", 1, &"talking_speed", &"talking_speed", 0, &"talking", &"locomotion speed", 0, &"locomotion"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ydjvy"]
 playback_mode = 2
@@ -2550,15 +2542,29 @@ streams_count = 2
 stream_0/stream = ExtResource("20_suv17")
 stream_1/stream = ExtResource("21_nap2o")
 
-[node name="Player" type="CharacterBody3D" unique_id=432533020 node_paths=PackedStringArray("mesh_main", "interact_ray", "anim_player", "anim_tree", "scan_shader")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_ppmkd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwfe4"]
+render_priority = -2
+shader = ExtResource("23_b46d3")
+shader_parameter/tint_color = Color(0.3336934, 0.5247767, 0.7833776, 1)
+shader_parameter/tint_strength = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_i1w3v"]
+material = SubResource("ShaderMaterial_uwfe4")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="Player" type="CharacterBody3D" unique_id=432533020 node_paths=PackedStringArray("mesh_main", "interact_ray", "anim_player", "anim_tree", "scan_shader", "look_modifiers")]
 collision_mask = 3
 script = ExtResource("1_rvioi")
 character = ExtResource("2_brlib")
 mesh_main = NodePath("ARCHITA")
-interact_ray = NodePath("RayCast3D")
+interact_ray = NodePath("InteractRay")
 anim_player = NodePath("ARCHITA/AnimationPlayer")
 anim_tree = NodePath("AnimationTree")
-scan_shader = NodePath("SpringArm3D/Camera3D/ScanShader")
+scan_shader = NodePath("SpringArm3D/Camera3D/MeshInstance3D")
+look_modifiers = [NodePath("ARCHITA/root/GeneralSkeleton/HeadLookModifier"), NodePath("ARCHITA/root/GeneralSkeleton/RightEyeLookModifier"), NodePath("ARCHITA/root/GeneralSkeleton/LeftEyeLookModifier")]
 
 [node name="Main Menu" parent="." unique_id=1992576013 instance=ExtResource("3_fdjfy")]
 process_mode = 3
@@ -2639,28 +2645,8 @@ texture = SubResource("ViewportTexture_fdjfy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 shape = SubResource("CapsuleShape3D_3vyb7")
 
-[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=759930845]
-top_level = true
-shape = SubResource("SphereShape3D_5q5h1")
-script = ExtResource("2_g8x7f")
-spring_distance = 2.0
-min_angle = -80.0
-
-[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1214149717]
-cull_mask = 524287
-
-[node name="ScanShader" type="MeshInstance3D" parent="SpringArm3D/Camera3D" unique_id=2093417733]
-layers = 2
-extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_d7enn")
-
 [node name="CameraPos" type="Node3D" parent="." unique_id=506595259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-
-[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1889738087]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-target_position = Vector3(0, 0, 3)
-collision_mask = 3
 
 [node name="ARCHITA" type="Node3D" parent="." unique_id=401892329]
 
@@ -4751,6 +4737,49 @@ metadata/extras = {
 "yp_decal": {}
 }
 
+[node name="HeadLookModifier" type="LookAtModifier3D" parent="ARCHITA/root/GeneralSkeleton" unique_id=1776898590]
+bone_name = "Head"
+bone = 17
+duration = 0.25
+transition_type = 7
+ease_type = 1
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 1.7453293
+primary_damp_threshold = 1.0
+secondary_limit_angle = 1.0471976
+secondary_damp_threshold = 1.0
+
+[node name="RightEyeLookModifier" type="LookAtModifier3D" parent="ARCHITA/root/GeneralSkeleton" unique_id=694462497]
+bone_name = "RightEye"
+bone = 44
+forward_axis = 2
+primary_rotation_axis = 0
+duration = 0.25
+transition_type = 7
+ease_type = 1
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 1.0471976
+primary_damp_threshold = 1.0
+secondary_limit_angle = 1.7453293
+secondary_damp_threshold = 1.0
+
+[node name="LeftEyeLookModifier" type="LookAtModifier3D" parent="ARCHITA/root/GeneralSkeleton" unique_id=976680706]
+bone_name = "LeftEye"
+bone = 33
+forward_axis = 2
+primary_rotation_axis = 0
+duration = 0.25
+transition_type = 7
+ease_type = 1
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 1.0471976
+primary_damp_threshold = 1.0
+secondary_limit_angle = 1.7453293
+secondary_damp_threshold = 1.0
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ARCHITA" unique_id=369865383]
 libraries/ = SubResource("AnimationLibrary_nues6")
 
@@ -4762,8 +4791,33 @@ parameters/locomotion/blend_position = 0.0
 "parameters/blink + motion/blend_amount" = 1.0
 parameters/talk/add_amount = 0.0
 parameters/talking_speed/scale = 2.0
+"parameters/locomotion speed/scale" = 1.0
 
 [node name="FootstepSFX" type="AudioStreamPlayer" parent="." unique_id=49039390]
 stream = SubResource("AudioStreamRandomizer_ydjvy")
 volume_db = 24.0
 bus = &"SFX"
+
+[node name="NPCComponent" type="Node3D" parent="." unique_id=273806855 node_paths=PackedStringArray("anim_tree")]
+script = ExtResource("23_hryrv")
+anim_tree = NodePath("../AnimationTree")
+metadata/_custom_type_script = "uid://oeysidl5f8tu"
+
+[node name="InteractRay" type="RayCast3D" parent="." unique_id=1889738087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+top_level = true
+target_position = Vector3(0, 0, -3)
+collision_mask = 3
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=956592049]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+top_level = true
+shape = SubResource("SphereShape3D_ppmkd")
+spring_length = 4.0
+script = ExtResource("22_ppmkd")
+spring_distance = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1196335787]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpringArm3D/Camera3D" unique_id=1772696789]
+mesh = SubResource("QuadMesh_i1w3v")

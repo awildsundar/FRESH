@@ -8,8 +8,9 @@ class_name SaveData
 
 @export var inventory: Dictionary[Item, int] = {}
 
-@export var story_flags: Dictionary = {}
 @export var story_act: int = 0
+@export var main_story_flags: Dictionary[String, bool] = {}
+@export var side_story_flags: Dictionary[String, bool] = {}
 
 @export var unlocked_characters: Array[CharacterResource]
 @export var synergy_attack: SynergyAttack

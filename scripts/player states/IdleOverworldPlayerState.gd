@@ -3,7 +3,7 @@ class_name IdleOverworldPlayerState
 
 ##Runs when state is entered
 func enter(player: OverworldCharacter) -> void:
-	pass
+	player.anim_tree.set("parameters/locomotion speed/scale", 1.0)
 
 ##Runs a frame before update is called, allows for transitions
 func transition(player: OverworldCharacter) -> void:

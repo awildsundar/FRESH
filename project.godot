@@ -48,7 +48,7 @@ gdscript/warnings/untyped_declaration=1
 runtime/balloon_path="res://scenes/dialogue balloon/balloon.tscn"
 runtime/state_autoload_shortcuts=["DataManager"]
 editor/advanced/insert_macros="Mouth Size||||[mouth_size=1.0]
-Emote||||"
+Emote||||[$> Character.emote(\"emotion\")]"
 
 [display]
 

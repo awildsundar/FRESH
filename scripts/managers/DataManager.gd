@@ -22,8 +22,9 @@ var shards: int:
 
 var inventory: Dictionary[Item, int]
 
-var story_flags: Dictionary = {}
 var story_act: int = 0
+var main_story_flags: Dictionary[String, bool] = {}
+var side_story_flags: Dictionary[String, bool] = {}
 
 var unlocked_characters: Array[CharacterResource] = [
 	preload("res://resources/entities/characters/Archita.tres"),
@@ -38,11 +39,17 @@ var last_location: LOCATION
 
 var save_data: SaveData = SaveData.new()
 
-func set_flag(flag: String, value: bool = true) -> void:
-	story_flags[flag] = value
+func set_main_flag(flag: String, value: bool = true) -> void:
+	main_story_flags.set(flag, value)
 
-func get_flag(flag: String) -> bool:
-	return story_flags.get(flag, false)
+func set_side_flag(flag: String, value: bool = true) -> void:
+	side_story_flags.set(flag, value)
+
+func get_main_flag(flag: String) -> bool:
+	return main_story_flags.get(flag, false)
+
+func get_side_flag(flag: String) -> bool:
+	return side_story_flags.get(flag, false)
 
 func store_data_to_resource() -> SaveData:
 	save_data.CURRENT_SAVE_VERSION = CURRENT_SAVE_VERSION
@@ -53,7 +60,8 @@ func store_data_to_resource() -> SaveData:
 	save_data.active_quest_progression = QuestManager.active_quest.quest_progression
 	save_data.current_quests = QuestManager.current_quests
 	save_data.completed_quests = QuestManager.completed_quests
-	save_data.story_flags = story_flags
+	save_data.main_story_flags = main_story_flags
+	save_data.side_story_flags = side_story_flags
 	save_data.story_act = story_act
 	save_data.unlocked_characters = unlocked_characters
 	save_data.synergy_attack = synergy_attack
@@ -68,7 +76,8 @@ func load_data_from_resource(data: SaveData) -> void:
 	cash = data.cash
 	shards = data.shards
 	inventory = data.inventory
-	story_flags = data.story_flags
+	main_story_flags = data.main_story_flags
+	side_story_flags = data.side_story_flags
 	story_act = data.story_act
 	unlocked_characters = data.unlocked_characters
 	synergy_attack = data.synergy_attack

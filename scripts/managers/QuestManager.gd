@@ -20,9 +20,9 @@ func start_quest(quest: Quest) -> void:
 		current_quests_updated.emit()
 	quest_started.emit(active_quest)
 
-func get_active_quest_current_step() -> int:
-	if active_quest != null:
-		return active_quest.quest_progression
+func get_quest_progression(quest: Quest) -> int:
+	if quest != null:
+		return quest.quest_progression
 	else:
 		return -1
 
