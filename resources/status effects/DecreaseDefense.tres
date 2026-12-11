@@ -7,4 +7,5 @@ script = ExtResource("1_b3yj0")
 effect_name = "Decrease Defense"
 affects = 2
 value = 0.5
+affect_time = 5.0
 metadata/_custom_type_script = "uid://dfyynt16eoa1a"

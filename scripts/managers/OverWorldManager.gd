@@ -2,6 +2,7 @@ extends Node3D
 class_name OverWorldManager
 
 @export var location: DataManager.LOCATION
+@export var enemy_class: EnemyResource.ENEMY_CLASS
 @export var quest: Quest
 @export var music: AudioStream
 

@@ -47,8 +47,15 @@ gdscript/warnings/untyped_declaration=1
 
 runtime/balloon_path="res://scenes/dialogue balloon/balloon.tscn"
 runtime/state_autoload_shortcuts=["DataManager"]
-editor/advanced/insert_macros="Mouth Size||||[mouth_size=1.0]
-Emote||||[$> Character.emote(\"emotion\")]"
+editor/advanced/insert_macros="Mouth Size||||[#mouth_size=1.0]
+Emote||||[$> Character.emote(\"emotion\")]
+Look At Object||||[$> Character.look_at_object(object: Node3D)]
+Look At Position||||[$> Character.look_at_position(look_position: Vector3)]
+Reset Look||||[$> Character.reset_look()]
+Disable Cutscene||||[$> disable_cutscene()]
+Disable Interaction||||[$> disable_interaction()]
+Change Dialogue||||[$> change_dialogue(new_dialogue, new_cue, cutscene)]
+Play Cutscene||||[$> anim_play(s_mark, e_mark)]"
 
 [display]
 

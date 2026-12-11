@@ -1,25 +1,49 @@
 extends Area3D
 class_name Arena
 
-@export var enemies: Array[EnemyResource]
-@export var teleport_time: float = 3.0
+@export var enemy_type: EnemyResource.ENEMY_TYPE = EnemyResource.ENEMY_TYPE.BASIC
 
 @onready var detection_area: Area3D = $DetectionArea
 @onready var detection_collision: CollisionShape3D = $DetectionArea/CollisionShape3D
 @onready var icon: Sprite3D = $Sprite3D
 @onready var overworld_manager: OverWorldManager = self.get_tree().current_scene
 
+var enemies: Array[EnemyResource]
+var teleport_time: float
 var default_position: Vector3
 
 func _ready() -> void:
-	var manager: OverWorldManager = get_manager()
-	manager.enemy_locations.append(self)
+	overworld_manager.enemy_locations.append(self)
 	enable_interaction(false)
 	default_position = global_position
 	icon.modulate.a = 0.0
 	detection_area.body_entered.connect(on_player_detected)
 	detection_area.body_exited.connect(on_player_exited)
 	body_entered.connect(on_player_entered)
+	
+	match enemy_type:
+		EnemyResource.ENEMY_TYPE.BOSS:
+			teleport_time = 0.1
+		_:
+			teleport_time = 3.0
+			populate_enemy_array("res://resources/entities/enemies/" + str(EnemyResource.ENEMY_CLASS.find_key(overworld_manager.enemy_class)).to_lower())
+
+func populate_enemy_array(folder_path: String) -> void:
+	var resource_directory: PackedStringArray = ResourceLoader.list_directory(folder_path)
+	
+	var valid_resources: Array[String] = []
+	for resource in resource_directory:
+		if not resource.ends_with("/"):
+			valid_resources.append(resource)
+	
+	if valid_resources.is_empty():
+		return
+	
+	for i in randi_range(4, 8):
+		var random_enemy: String = valid_resources.pick_random()
+		var enemy: EnemyResource = load(folder_path.path_join(random_enemy))
+		
+		enemies.append(enemy)
 
 func enable_interaction(toggle: bool) -> void:
 	if toggle == true:
@@ -71,11 +95,6 @@ func hover_down() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(icon, "position", icon.position + Vector3(0, -0.5, 0), 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tween.tween_callback(hover_up)
-
-func get_manager() -> OverWorldManager:
-	if self.get_tree().current_scene is OverWorldManager:
-		return self.get_tree().current_scene
-	return null
 
 func get_collision_shape() -> CollisionShape3D:
 	for child in get_children():

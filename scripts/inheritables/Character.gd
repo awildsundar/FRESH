@@ -4,6 +4,8 @@ class_name CharacterResource
 #gameplay vars
 @export var character_name: String = ""
 @export_color_no_alpha var albedo_color: Color
+@export var current_food: Item = null
+@export var enemy_kill_counter: int = 0
 @export_category("Player")
 @export_group("Basics")
 @export var base_speed: float = 10.0

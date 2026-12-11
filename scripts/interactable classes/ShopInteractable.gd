@@ -26,5 +26,5 @@ func interact() -> void:
 				printerr("ShopInteractable: No animation found!")
 		
 		self.add_child(ui)
-		if QuestManager.get_active_quest_current_step() == 4:
+		if QuestManager.get_quest_progression(QuestManager.active_quest) == 4:
 			QuestManager.update_quest()

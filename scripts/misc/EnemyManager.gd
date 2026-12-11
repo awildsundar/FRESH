@@ -156,7 +156,6 @@ func check_synergy_combo(attacker: ArenaCharacter) -> void:
 	else:
 		if current_attacker != null:
 			if attacker != current_attacker:
-				("attacker changed")
 				arena_manager.synergy += 25.0
 				arena_manager.synergy_combo_mult += 1.0
 				arena_manager.score_manager.synergy_combos += 1
@@ -181,6 +180,7 @@ func hurt(attacker: ArenaCharacter, damage: float) -> void:
 		check_synergy_combo(attacker)
 		arena_manager.score_manager.damage_inflicted += damage
 		arena_manager.score_manager.character_attacks_count[attacker.character] += 1
+		attacker.character.enemy_kill_counter += 1
 		current_attacker = attacker
 		knockback_dir = current_attacker.global_position.direction_to(self.global_position).normalized()
 		change_state_to(States.enemy_states["hurt"])

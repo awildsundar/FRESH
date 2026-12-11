@@ -30,13 +30,25 @@ func _ready() -> void:
 	
 	add_child(look_marker)
 	
-	DialogueManager.dialogue_started.connect(_connect_signals)
+	DialogueManager.dialogue_started.connect(_start_setup)
+	DialogueManager.dialogue_ended.connect(_end_setup)
 
-func _connect_signals(_resource: DialogueResource) -> void:
+func _start_setup(_resource: DialogueResource) -> void:
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 1.0, 0.1)
+	
 	overworld_manager.current_menu.dialogue_label.spoke.connect(talk)
 
+func _end_setup(_resource: DialogueResource) -> void:
+	anim_tree.set("parameters/emote/transition_request", "idle")
+	
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 0.0, 0.1)
+	
+	overworld_manager.current_menu.dialogue_label.spoke.disconnect(talk)
+
 func emote(emotion: String) -> void:
-	print(emotion)
+	anim_tree.set("parameters/emote/transition_request", emotion)
 
 func look_at_object(object: Node3D) -> void:
 	for mod in look_modifiers:
@@ -56,10 +68,10 @@ func talk(letter: String, letter_index: int, speed: float) -> void:
 	var talk_blend: float = 0.0
 	
 	if dialogue_label.dialogue_line.character == npc_name:
-		if letter in dialogue_label.pause_at_characters + " ":
+		if letter in dialogue_label.pause_at_characters + " ():~[]/":
 			talk_blend = 0.0
 		else:
-			anim_tree.set("parameters/talking_speed/scale", speed + 1.0)
+			anim_tree.set("parameters/talking_speed/scale", speed)
 			if dialogue_label.dialogue_line.has_tag("mouth_size"):
 				talk_blend = float(dialogue_label.dialogue_line.get_tag_value("mouth_size"))
 			else:

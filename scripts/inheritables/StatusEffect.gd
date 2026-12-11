@@ -15,7 +15,7 @@ enum Affects {
 @export var affects: Affects
 ## value expressed as a decimal from 0 to 3, this is a multiplier
 @export_range(0.0, 3.0, 0.01) var value: float = 0.0
-@export var affect_time: float = 5.0
+@export var affect_time: float = INF
 @export var state: String = ""
 
 func inflict_status_effect(body: Variant) -> void:
@@ -23,8 +23,9 @@ func inflict_status_effect(body: Variant) -> void:
 		return
 	
 	body.status_effects.append(self)
-	var timer: SceneTreeTimer = body.get_tree().create_timer(affect_time)
-	timer.connect("timeout", body.erase_status_effect.bind(self))
+	if affect_time != INF:
+		var timer: SceneTreeTimer = body.get_tree().create_timer(affect_time)
+		timer.connect("timeout", body.erase_status_effect.bind(self))
 
 	if state != "":
 		if body is Enemy:

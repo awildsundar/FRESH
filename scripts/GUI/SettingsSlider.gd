@@ -18,6 +18,8 @@ func _ready() -> void:
 	slider.max_value = max_value
 	
 	SettingsManager.settings_loaded.connect(_on_settings_loaded)
+	SettingsManager.load_settings_failed.connect(_on_settings_load_failed)
+	
 
 func _on_slider_value_changed(value: float) -> void:
 	SettingsManager.set(setting_name, value)
@@ -26,3 +28,7 @@ func _on_slider_value_changed(value: float) -> void:
 func _on_settings_loaded() -> void:
 	slider.value = SettingsManager.get(setting_name)
 	display.text = setting_name.capitalize() + ": " + str(remap(SettingsManager.get(setting_name), min_value, max_value, 0.0, 1.0))
+
+func _on_settings_load_failed() -> void:
+	SettingsManager.set(setting_name, SettingsManager.get("default_" + setting_name))
+	SettingsManager.save_settings()

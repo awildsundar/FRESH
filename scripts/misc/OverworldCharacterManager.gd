@@ -72,23 +72,24 @@ func _physics_process(delta: float) -> void:
 	interact_ray.global_position = camera_pos.global_position
 	interact_ray.rotation_degrees = camera_rig.rotation_degrees
 	
-	if interact_ray.is_colliding():
-		var current_target: Object = interact_ray.get_collider()
-		if current_target is BaseInteractable:
-			look_at_interactable(current_target)
-			if current_target != last_target:
-				current_target.toggle_icon_visibility(true)
-				last_target = current_target
+	if can_move == true:
+		if interact_ray.is_colliding():
+			var current_target: Object = interact_ray.get_collider()
+			if current_target is BaseInteractable:
+				look_at_interactable(current_target)
+				if current_target != last_target:
+						current_target.toggle_icon_visibility(true)
+						last_target = current_target
+			else:
+				reset_look()
+				if last_target != null:
+					last_target.toggle_icon_visibility(false)
+					last_target = null
 		else:
 			reset_look()
 			if last_target != null:
 				last_target.toggle_icon_visibility(false)
 				last_target = null
-	else:
-		reset_look()
-		if last_target != null:
-			last_target.toggle_icon_visibility(false)
-			last_target = null
 	
 	
 	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")

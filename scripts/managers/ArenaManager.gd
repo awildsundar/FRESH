@@ -87,9 +87,9 @@ func _ready() -> void:
 	
 	if DataManager.arena_enemy_count == {}:
 		enemy_count = {
-			1: [preload("res://resources/entities/enemies/Test.tres")]}
+			1: [preload("res://resources/entities/enemies/default/Test.tres")]}
 	
-	for i in enemy_count.get(wave_number):
+	for i: EnemyResource in enemy_count.get(wave_number):
 		var enemy: Enemy = enemy_scene.instantiate()
 		enemy.enemy = i
 		enemy_spawn.add_child(enemy)
@@ -116,7 +116,7 @@ func _ready() -> void:
 	
 	change_control_to(control_ch)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var ms: int = int(score_manager.elapsed_time) % 1000
 	var total_seconds: int = int(score_manager.elapsed_time / 1000.0)
 	var seconds: int = total_seconds % 60
@@ -155,7 +155,7 @@ func battle_won() -> void:
 		score_manager.battle_ended()
 	else:
 		wave_number += 1
-		for i in enemy_count.get(wave_number):
+		for i: EnemyResource in enemy_count.get(wave_number):
 			var enemy: Enemy = enemy_scene.instantiate()
 			enemy.enemy = i
 			enemy_spawn.add_child(enemy)

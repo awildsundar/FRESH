@@ -9,33 +9,33 @@ const SETTINGS_PATH: String = "user://settings.cfg"
 
 #region CONTROLS
 var default_mouse_sensitivity: float = 0.3
-var mouse_sensitivity: float
+var mouse_sensitivity: float = 0.3
 
 var default_joypad_sensitivity: float = 3.0
-var joypad_sensitivity: float
+var joypad_sensitivity: float = 3.0
 #endregion
 
 #region AUDIO
 var default_audio_volume: float = 1.0
-var audio_volume: float:
+var audio_volume: float = 1.0:
 	set(value):
 		audio_volume = value
 		AudioManager.change_bus_volume(0, audio_volume)
 
 var default_music_volume: float = 1.0
-var music_volume: float:
+var music_volume: float = 1.0:
 	set(value):
 		music_volume = value
 		AudioManager.change_bus_volume(2, music_volume)
 
 var default_sfx_volume: float = 1.0
-var sfx_volume: float:
+var sfx_volume: float = 1.0:
 	set(value):
 		sfx_volume = value
 		AudioManager.change_bus_volume(3, sfx_volume)
 
 var default_ui_volume: float = 1.0
-var ui_volume: float:
+var ui_volume: float = 1.0:
 	set(value):
 		ui_volume = value
 		AudioManager.change_bus_volume(4, ui_volume)

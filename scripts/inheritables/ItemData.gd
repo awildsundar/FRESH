@@ -15,6 +15,15 @@ enum ITEM_TYPE {
 
 @export_category("Purchasables")
 @export var price: int
+@export var hp: int
 @export var atk: int
 @export var def: int
 @export var speed: int
+
+@export_category("Food Settings")
+@export var digestion_time: int = 1
+
+@export_category("Clothes Settings")
+@export var brand: String
+@export var clothing_set: String
+@export var status_effect: StatusEffect

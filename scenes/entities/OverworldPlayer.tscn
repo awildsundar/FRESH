@@ -17,7 +17,9 @@
 [ext_resource type="Animation" uid="uid://cel3leikkxda3" path="res://assets/animations/archita/blink.anim" id="16_nkuqp"]
 [ext_resource type="Animation" uid="uid://c1xvnmjokc8oy" path="res://assets/animations/archita/idle.anim" id="17_1s5p0"]
 [ext_resource type="Animation" uid="uid://boyfjhov6anes" path="res://assets/animations/archita/walk.anim" id="18_a74bf"]
+[ext_resource type="Animation" uid="uid://bx4cncg27m2qm" path="res://assets/animations/archita/confused.anim" id="19_ei8ak"]
 [ext_resource type="Animation" uid="uid://bqdwukdpbg4j" path="res://assets/animations/global/talk.anim" id="19_ppmkd"]
+[ext_resource type="Animation" uid="uid://d2uqpe44yrh6y" path="res://assets/animations/archita/shocked.anim" id="20_3ncsu"]
 [ext_resource type="AudioStream" uid="uid://bo04dgffgplgx" path="res://assets/audio/sfx/eaglaxle-generic-footstep-3-530777.mp3" id="20_suv17"]
 [ext_resource type="AudioStream" uid="uid://bx82dvkj6wmrg" path="res://assets/audio/sfx/eaglaxle-generic-footstep-4-530778.mp3" id="21_nap2o"]
 [ext_resource type="Script" uid="uid://csx0gg56jykap" path="res://scripts/misc/CameraRig.gd" id="22_ppmkd"]
@@ -2486,14 +2488,51 @@ _data = {
 &"walk": ExtResource("18_a74bf")
 }
 
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nkuqp"]
+_data = {
+&"confused": ExtResource("19_ei8ak"),
+&"shocked": ExtResource("20_3ncsu")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ei8ak"]
+animation = &"emotes/confused"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3ncsu"]
+animation = &"emotes/shocked"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nkuqp"]
+animation = &"idle"
+
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_jddpk"]
 filter_enabled = true
-filters = ["%GeneralSkeleton:Jaw", "%GeneralSkeleton:Leftc_eyelid_bot_01", "%GeneralSkeleton:Leftc_eyelid_bot_02", "%GeneralSkeleton:Leftc_eyelid_bot_03", "%GeneralSkeleton:Leftc_eyelid_top_01", "%GeneralSkeleton:Leftc_eyelid_top_02", "%GeneralSkeleton:Leftc_eyelid_top_03", "%GeneralSkeleton:Leftc_lips_bot", "%GeneralSkeleton:Leftc_lips_bot_01", "%GeneralSkeleton:Leftc_lips_corner_mini", "%GeneralSkeleton:Leftc_lips_top", "%GeneralSkeleton:Leftc_lips_top_01", "%GeneralSkeleton:Leftc_teeth_bot", "%GeneralSkeleton:Leftc_teeth_top", "%GeneralSkeleton:Rightc_eyelid_bot_01", "%GeneralSkeleton:Rightc_eyelid_bot_02", "%GeneralSkeleton:Rightc_eyelid_bot_03", "%GeneralSkeleton:Rightc_eyelid_top_01", "%GeneralSkeleton:Rightc_eyelid_top_02", "%GeneralSkeleton:Rightc_eyelid_top_03", "%GeneralSkeleton:Rightc_lips_bot", "%GeneralSkeleton:Rightc_lips_bot_01", "%GeneralSkeleton:Rightc_lips_corner_mini", "%GeneralSkeleton:Rightc_lips_top", "%GeneralSkeleton:Rightc_lips_top_01", "%GeneralSkeleton:Rightc_teeth_bot", "%GeneralSkeleton:Rightc_teeth_top", "%GeneralSkeleton:c_lips_bot", "%GeneralSkeleton:c_lips_top", "%GeneralSkeleton:c_teeth_bot", "%GeneralSkeleton:c_teeth_top", "%GeneralSkeleton:tong_01", "%GeneralSkeleton:tong_03"]
+filters = ["%GeneralSkeleton:Jaw", "%GeneralSkeleton:Leftc_eyelid_top_01", "%GeneralSkeleton:Leftc_eyelid_top_02", "%GeneralSkeleton:Leftc_eyelid_top_03", "%GeneralSkeleton:Leftc_lips_bot", "%GeneralSkeleton:Leftc_lips_bot_01", "%GeneralSkeleton:Leftc_lips_corner_mini", "%GeneralSkeleton:Leftc_lips_top", "%GeneralSkeleton:Leftc_lips_top_01", "%GeneralSkeleton:Leftc_teeth_bot", "%GeneralSkeleton:Leftc_teeth_top", "%GeneralSkeleton:Rightc_eyelid_top_01", "%GeneralSkeleton:Rightc_eyelid_top_02", "%GeneralSkeleton:Rightc_eyelid_top_03", "%GeneralSkeleton:Rightc_lips_bot", "%GeneralSkeleton:Rightc_lips_bot_01", "%GeneralSkeleton:Rightc_lips_corner_mini", "%GeneralSkeleton:Rightc_lips_top", "%GeneralSkeleton:Rightc_lips_top_01", "%GeneralSkeleton:Rightc_teeth_bot", "%GeneralSkeleton:Rightc_teeth_top", "%GeneralSkeleton:c_lips_bot", "%GeneralSkeleton:c_lips_top", "%GeneralSkeleton:c_teeth_bot", "%GeneralSkeleton:c_teeth_top", "%GeneralSkeleton:tong_01", "%GeneralSkeleton:tong_03"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jr6jx"]
 animation = &"blink"
 
+[sub_resource type="Curve" id="Curve_ei8ak"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 3.1893911, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_1s5p0"]
+xfade_time = 0.5
+xfade_curve = SubResource("Curve_ei8ak")
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "confused"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = false
+input_2/name = "shocked"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = false
+
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hryrv"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_3ncsu"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jddpk"]
 animation = &"idle"
@@ -2515,26 +2554,40 @@ blend_point_1/name = &"walk"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hryrv"]
 animation = &"talk"
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ei8ak"]
+
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ppmkd"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gvnpp"]
-graph_offset = Vector2(-592, 73.333336)
+graph_offset = Vector2(-1290.4708, 161.16675)
 nodes/output/position = Vector2(213.33333, 146.66667)
 nodes/locomotion/node = SubResource("AnimationNodeBlendSpace1D_nap2o")
-nodes/locomotion/position = Vector2(-600, 93.333336)
+nodes/locomotion/position = Vector2(-946.6667, -13.333333)
 nodes/blinking/node = SubResource("AnimationNodeAnimation_jr6jx")
-nodes/blinking/position = Vector2(-626.6667, 293.33334)
+nodes/blinking/position = Vector2(-640, 413.33334)
 "nodes/blink + motion/node" = SubResource("AnimationNodeBlend2_jddpk")
 "nodes/blink + motion/position" = Vector2(-26.666666, 146.66667)
 nodes/talking/node = SubResource("AnimationNodeAnimation_hryrv")
-nodes/talking/position = Vector2(-920, 493.33334)
+nodes/talking/position = Vector2(-1146.6666, 613.3333)
 nodes/talk/node = SubResource("AnimationNodeAdd2_ppmkd")
-nodes/talk/position = Vector2(-364.10745, 325.69363)
+nodes/talk/position = Vector2(-373.33334, 440)
 nodes/talking_speed/node = SubResource("AnimationNodeTimeScale_ppmkd")
-nodes/talking_speed/position = Vector2(-626.6667, 480)
+nodes/talking_speed/position = Vector2(-640, 600)
 "nodes/locomotion speed/node" = SubResource("AnimationNodeTimeScale_hryrv")
-"nodes/locomotion speed/position" = Vector2(-320, 146.66667)
-node_connections = [&"output", 0, &"blink + motion", &"blink + motion", 0, &"locomotion speed", &"blink + motion", 1, &"talk", &"talk", 0, &"blinking", &"talk", 1, &"talking_speed", &"talking_speed", 0, &"talking", &"locomotion speed", 0, &"locomotion"]
+"nodes/locomotion speed/position" = Vector2(-720, -13.333333)
+"nodes/locomotion to emote/node" = SubResource("AnimationNodeBlend2_3ncsu")
+"nodes/locomotion to emote/position" = Vector2(-416.98938, 89.742134)
+nodes/talking_corrective_speed/node = SubResource("AnimationNodeTimeScale_ei8ak")
+nodes/talking_corrective_speed/position = Vector2(-946.6667, 613.3333)
+nodes/emote/node = SubResource("AnimationNodeTransition_1s5p0")
+nodes/emote/position = Vector2(-1133.3334, 266.66666)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_nkuqp")
+nodes/Animation/position = Vector2(-1546.6666, 53.333332)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_ei8ak")
+"nodes/Animation 2/position" = Vector2(-1546.6666, 240)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_3ncsu")
+"nodes/Animation 3/position" = Vector2(-1533.3334, 426.66666)
+node_connections = [&"output", 0, &"blink + motion", &"blink + motion", 0, &"locomotion to emote", &"blink + motion", 1, &"talk", &"talk", 0, &"blinking", &"talk", 1, &"talking_speed", &"talking_speed", 0, &"talking_corrective_speed", &"locomotion speed", 0, &"locomotion", &"locomotion to emote", 0, &"locomotion speed", &"locomotion to emote", 1, &"emote", &"talking_corrective_speed", 0, &"talking", &"emote", 0, &"Animation", &"emote", 1, &"Animation 2", &"emote", 2, &"Animation 3"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ydjvy"]
 playback_mode = 2
@@ -4782,6 +4835,7 @@ secondary_damp_threshold = 1.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ARCHITA" unique_id=369865383]
 libraries/ = SubResource("AnimationLibrary_nues6")
+libraries/emotes = SubResource("AnimationLibrary_nkuqp")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1552417100]
 root_node = NodePath("../ARCHITA")
@@ -4790,8 +4844,13 @@ anim_player = NodePath("../ARCHITA/AnimationPlayer")
 parameters/locomotion/blend_position = 0.0
 "parameters/blink + motion/blend_amount" = 1.0
 parameters/talk/add_amount = 0.0
-parameters/talking_speed/scale = 2.0
+parameters/talking_speed/scale = 1.0
 "parameters/locomotion speed/scale" = 1.0
+"parameters/locomotion to emote/blend_amount" = 0.0
+parameters/talking_corrective_speed/scale = 2.0
+parameters/emote/current_state = "idle"
+parameters/emote/transition_request = ""
+parameters/emote/current_index = 0
 
 [node name="FootstepSFX" type="AudioStreamPlayer" parent="." unique_id=49039390]
 stream = SubResource("AudioStreamRandomizer_ydjvy")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyResource" format=3 uid="uid://bl2l5a6aa68ae"]
+
+[ext_resource type="Script" uid="uid://xgsq4oqq8klk" path="res://scripts/inheritables/Enemy.gd" id="1_r3aid"]
+[ext_resource type="Resource" uid="uid://ckcspk1ftptx6" path="res://resources/status effects/DecreaseDefense.tres" id="2_hg76x"]
+
+[resource]
+script = ExtResource("1_r3aid")
+status_effect = ExtResource("2_hg76x")
+base_hp = 200.0
+ranged_enemy = true
+metadata/_custom_type_script = "uid://xgsq4oqq8klk"

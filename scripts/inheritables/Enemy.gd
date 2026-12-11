@@ -1,6 +1,19 @@
 extends Resource
 class_name EnemyResource
 
+enum ENEMY_TYPE {
+	BASIC,
+	FRACTURE,
+	BOSS
+}
+
+enum ENEMY_CLASS {
+	DEFAULT,
+	RANGED
+}
+
+@export var enemy_type: ENEMY_TYPE = ENEMY_TYPE.BASIC
+@export var enemy_class: ENEMY_CLASS = ENEMY_CLASS.DEFAULT
 #gameplay vars
 @export_category("Gameplay")
 @export var status_effect: StatusEffect
