@@ -7,7 +7,7 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3t
 
 [resource]
 script = ExtResource("1_dilek")
-item_type = 1
+item_type = 2
 item_name = "Soft Drink"
 icon = SubResource("CompressedTexture2D_0chwt")
 description = "Just a regular... soft drink."

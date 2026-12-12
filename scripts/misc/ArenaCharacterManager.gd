@@ -54,6 +54,7 @@ var animation_cancel_time: float = 0.2
 var atk_buffer := []
 var is_attacking: bool = false
 var buffer_input: bool = true
+var atk_count: int = 0
 
 var combo: int = 0
 

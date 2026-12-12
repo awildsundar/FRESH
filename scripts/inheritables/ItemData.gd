@@ -3,6 +3,7 @@ class_name Item
 
 enum ITEM_TYPE {
 	STORY,
+	DROP,
 	FOOD,
 	CLOTHING
 }
@@ -12,9 +13,9 @@ enum ITEM_TYPE {
 @export var item_name: String
 @export var icon: Texture2D
 @export_multiline var description: String
-
-@export_category("Purchasables")
 @export var price: int
+
+@export_category("Stats")
 @export var hp: int
 @export var atk: int
 @export var def: int

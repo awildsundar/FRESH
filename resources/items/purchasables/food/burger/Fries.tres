@@ -5,10 +5,11 @@
 
 [resource]
 script = ExtResource("2_yo56h")
-item_type = 1
+item_type = 2
 item_name = "Fries"
 icon = ExtResource("1_c8dkf")
 description = "just put the fries in the bag"
 price = 5
 def = 10
+digestion_time = 3
 metadata/_custom_type_script = "uid://b5kq3qdns8qcp"

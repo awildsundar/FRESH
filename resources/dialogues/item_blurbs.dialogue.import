@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b44br07qm6if1"
+path="res://.godot/imported/item_blurbs.dialogue-df4e0ec1e4a178fdbaaf690ccfedc1c5.tres"
+
+[deps]
+
+source_file="res://resources/dialogues/item_blurbs.dialogue"
+dest_files=["res://.godot/imported/item_blurbs.dialogue-df4e0ec1e4a178fdbaaf690ccfedc1c5.tres"]
+
+[params]
+
+defaults=true

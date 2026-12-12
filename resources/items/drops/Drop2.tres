@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://yyd3xx31yv3k"]
+
+[ext_resource type="Texture2D" uid="uid://jodgw1h4ytrf" path="res://icon.svg" id="1_q06kh"]
+[ext_resource type="Script" uid="uid://b5kq3qdns8qcp" path="res://scripts/inheritables/ItemData.gd" id="2_wrrm0"]
+
+[resource]
+script = ExtResource("2_wrrm0")
+item_type = 1
+item_name = "Drop2"
+icon = ExtResource("1_q06kh")
+description = "test drop 2 from ranged enemies"
+price = 10
+digestion_time = 0
+metadata/_custom_type_script = "uid://b5kq3qdns8qcp"

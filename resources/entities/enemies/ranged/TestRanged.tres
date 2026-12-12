@@ -1,11 +1,16 @@
 [gd_resource type="Resource" script_class="EnemyResource" format=3 uid="uid://bl2l5a6aa68ae"]
 
+[ext_resource type="Resource" uid="uid://yyd3xx31yv3k" path="res://resources/items/drops/Drop2.tres" id="1_hg76x"]
 [ext_resource type="Script" uid="uid://xgsq4oqq8klk" path="res://scripts/inheritables/Enemy.gd" id="1_r3aid"]
-[ext_resource type="Resource" uid="uid://ckcspk1ftptx6" path="res://resources/status effects/DecreaseDefense.tres" id="2_hg76x"]
 
 [resource]
 script = ExtResource("1_r3aid")
-status_effect = ExtResource("2_hg76x")
-base_hp = 200.0
-ranged_enemy = true
+enemy_name = "TestRanged"
+enemy_description = "A ranged enemy."
+enemy_class = 1
+drop = ExtResource("1_hg76x")
+base_hp = 50.0
+attack_distance = 30.0
+back_away_distance = 25.0
+circle_distance = 25.0
 metadata/_custom_type_script = "uid://xgsq4oqq8klk"

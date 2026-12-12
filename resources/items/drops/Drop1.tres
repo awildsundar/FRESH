@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://2mv2kifbnyn7"]
+
+[ext_resource type="Texture2D" uid="uid://jodgw1h4ytrf" path="res://icon.svg" id="1_20uut"]
+[ext_resource type="Script" uid="uid://b5kq3qdns8qcp" path="res://scripts/inheritables/ItemData.gd" id="1_lqygd"]
+
+[resource]
+script = ExtResource("1_lqygd")
+item_type = 1
+item_name = "Drop1"
+icon = ExtResource("1_20uut")
+description = "test drop 1 from melee enemies"
+price = 5
+digestion_time = 0
+metadata/_custom_type_script = "uid://b5kq3qdns8qcp"

@@ -1,7 +1,6 @@
 extends Node
 
 signal inventory_updated
-signal shards_updated(value: int)
 signal cash_updated(value: int)
 
 enum LOCATION {
@@ -15,12 +14,11 @@ var cash: int:
 	set(value):
 		cash = value
 		cash_updated.emit(value)
-var shards: int:
-	set(value):
-		shards = value
-		shards_updated.emit(value)
 
-var inventory: Dictionary[Item, int]
+var inventory: Dictionary[Item, int] = {
+	preload("uid://2mv2kifbnyn7"): 5,
+	preload("uid://yyd3xx31yv3k"): 5,
+}
 
 var story_act: int = 0
 var main_story_flags: Dictionary[String, bool] = {}
@@ -37,6 +35,8 @@ var chain_limit: int = 4
 var arena_enemy_count: Dictionary[int, Array] = {}
 var last_location: LOCATION
 
+var seen_enemies: Array[EnemyResource]
+
 var save_data: SaveData = SaveData.new()
 
 func set_main_flag(flag: String, value: bool = true) -> void:
@@ -51,10 +51,15 @@ func get_main_flag(flag: String) -> bool:
 func get_side_flag(flag: String) -> bool:
 	return side_story_flags.get(flag, false)
 
+func has_item(item_name: String) -> bool:
+	for item: Item in inventory.keys():
+		if item.item_name == item_name:
+			return true
+	return false
+
 func store_data_to_resource() -> SaveData:
 	save_data.CURRENT_SAVE_VERSION = CURRENT_SAVE_VERSION
 	save_data.cash = cash
-	save_data.shards = shards
 	save_data.inventory = inventory
 	save_data.active_quest = QuestManager.active_quest
 	save_data.active_quest_progression = QuestManager.active_quest.quest_progression
@@ -64,6 +69,7 @@ func store_data_to_resource() -> SaveData:
 	save_data.side_story_flags = side_story_flags
 	save_data.story_act = story_act
 	save_data.unlocked_characters = unlocked_characters
+	save_data.seen_enemies = seen_enemies
 	save_data.synergy_attack = synergy_attack
 	save_data.starting_buff = starting_buff
 	save_data.chain_limit = chain_limit
@@ -74,7 +80,6 @@ func store_data_to_resource() -> SaveData:
 func load_data_from_resource(data: SaveData) -> void:
 	data.CURRENT_SAVE_VERSION = CURRENT_SAVE_VERSION
 	cash = data.cash
-	shards = data.shards
 	inventory = data.inventory
 	main_story_flags = data.main_story_flags
 	side_story_flags = data.side_story_flags
@@ -84,6 +89,7 @@ func load_data_from_resource(data: SaveData) -> void:
 	starting_buff = data.starting_buff
 	chain_limit = data.chain_limit
 	last_location = data.last_location
+	seen_enemies = data.seen_enemies
 	QuestManager.active_quest = data.active_quest
 	QuestManager.active_quest.quest_progression = data.active_quest_progression
 	QuestManager.current_quests = data.current_quests

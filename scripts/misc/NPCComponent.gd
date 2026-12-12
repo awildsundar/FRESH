@@ -35,17 +35,19 @@ func _ready() -> void:
 
 func _start_setup(_resource: DialogueResource) -> void:
 	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 1.0, 0.1)
+	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 1.0, 0.25)
 	
-	overworld_manager.current_menu.dialogue_label.spoke.connect(talk)
+	overworld_manager.current_menu.dialogue_label.spoke.connect(_talk)
+	overworld_manager.current_menu.dialogue_label.is_typing_changed.connect(_is_typing_changed)
 
 func _end_setup(_resource: DialogueResource) -> void:
 	anim_tree.set("parameters/emote/transition_request", "idle")
 	
 	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 0.0, 0.1)
+	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 0.0, 0.25)
 	
-	overworld_manager.current_menu.dialogue_label.spoke.disconnect(talk)
+	overworld_manager.current_menu.dialogue_label.spoke.disconnect(_talk)
+	overworld_manager.current_menu.dialogue_label.is_typing_changed.disconnect(_is_typing_changed)
 
 func emote(emotion: String) -> void:
 	anim_tree.set("parameters/emote/transition_request", emotion)
@@ -63,7 +65,7 @@ func reset_look() -> void:
 	for mod in look_modifiers:
 		mod.target_node = NodePath("")
 
-func talk(letter: String, letter_index: int, speed: float) -> void:
+func _talk(letter: String, letter_index: int, speed: float) -> void:
 	var dialogue_label: DialogueLabel = overworld_manager.current_menu.dialogue_label
 	var talk_blend: float = 0.0
 	
@@ -80,4 +82,9 @@ func talk(letter: String, letter_index: int, speed: float) -> void:
 		talk_blend = 0.0
 
 	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(anim_tree, "parameters/talk/add_amount", talk_blend, 0.1)
+	tween.tween_property(anim_tree, "parameters/talking/add_amount", talk_blend, 0.1)
+
+func _is_typing_changed(value: bool) -> void:
+	if value == false:
+		var tween: Tween = get_tree().create_tween()
+		tween.tween_property(anim_tree, "parameters/talking/add_amount", 0.0, 0.1)

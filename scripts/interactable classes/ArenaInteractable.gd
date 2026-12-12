@@ -1,32 +1,31 @@
 extends Area3D
 class_name Arena
 
-@export var enemy_type: EnemyResource.ENEMY_TYPE = EnemyResource.ENEMY_TYPE.BASIC
-
 @onready var detection_area: Area3D = $DetectionArea
 @onready var detection_collision: CollisionShape3D = $DetectionArea/CollisionShape3D
 @onready var icon: Sprite3D = $Sprite3D
 @onready var overworld_manager: OverWorldManager = self.get_tree().current_scene
 
+var icon_textures: Dictionary = {
+	EnemyResource.ENEMY_CLASS.DEFAULT: preload("uid://bboyibqn8w5ka"),
+	EnemyResource.ENEMY_CLASS.RANGED: preload("uid://bboyibqn8w5ka"),
+}
+
 var enemies: Array[EnemyResource]
-var teleport_time: float
+var teleport_time: float = 1.0
 var default_position: Vector3
 
 func _ready() -> void:
 	overworld_manager.enemy_locations.append(self)
 	enable_interaction(false)
 	default_position = global_position
+	icon.texture = icon_textures.get(overworld_manager.enemy_class)
 	icon.modulate.a = 0.0
 	detection_area.body_entered.connect(on_player_detected)
 	detection_area.body_exited.connect(on_player_exited)
 	body_entered.connect(on_player_entered)
 	
-	match enemy_type:
-		EnemyResource.ENEMY_TYPE.BOSS:
-			teleport_time = 0.1
-		_:
-			teleport_time = 3.0
-			populate_enemy_array("res://resources/entities/enemies/" + str(EnemyResource.ENEMY_CLASS.find_key(overworld_manager.enemy_class)).to_lower())
+	populate_enemy_array("res://resources/entities/enemies/%s/" % str(EnemyResource.ENEMY_CLASS.find_key(overworld_manager.enemy_class)).to_lower())
 
 func populate_enemy_array(folder_path: String) -> void:
 	var resource_directory: PackedStringArray = ResourceLoader.list_directory(folder_path)
@@ -39,7 +38,8 @@ func populate_enemy_array(folder_path: String) -> void:
 	if valid_resources.is_empty():
 		return
 	
-	for i in randi_range(4, 8):
+	var random_enemy_count: int = randi_range(1, 3)
+	for i in random_enemy_count:
 		var random_enemy: String = valid_resources.pick_random()
 		var enemy: EnemyResource = load(folder_path.path_join(random_enemy))
 		

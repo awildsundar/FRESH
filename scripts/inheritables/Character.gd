@@ -1,13 +1,22 @@
 extends Resource
 class_name CharacterResource
 
+signal food_eaten(food: Item)
+
 #gameplay vars
 @export var character_name: String = ""
 @export_color_no_alpha var albedo_color: Color
 @export var current_food: Item = null
-@export var enemy_kill_counter: int = 0
+@export var enemy_kill_counter: int = 0:
+	set(value):
+		if current_food != null:
+			if value >= current_food.digestion_time:
+				_food_eaten()
+				enemy_kill_counter = 0
+		else:
+			enemy_kill_counter = value
 @export_category("Player")
-@export_group("Basics")
+@export_group("Stats")
 @export var base_speed: float = 10.0
 @export var dash_time: float = 0.25
 @export var base_atk: float = 50.0
@@ -34,3 +43,11 @@ class_name CharacterResource
 @export_subgroup("Misc")
 @export var max_combo: int = 3
 @export var rest_time: float = 0.2
+
+func _food_eaten() -> void:
+	food_eaten.emit(current_food)
+	base_hp += current_food.hp
+	base_atk += current_food.atk
+	base_def += current_food.def
+	base_speed += current_food.speed
+	current_food = null

@@ -10,10 +10,11 @@ class_name SettingsSlider
 @export var step: float = 0.1
 
 func _ready() -> void:
+	slider.step = step
+	
 	slider.value = SettingsManager.get(setting_name)
 	display.text = setting_name.capitalize() + ": " + str(remap(SettingsManager.get(setting_name), min_value, max_value, 0.0, 1.0))
 	
-	slider.step = step
 	slider.min_value = min_value
 	slider.max_value = max_value
 	

@@ -1,0 +1,16 @@
+~ pink_box
+Archita: Ooh, a pink box! My favourite colour!
+Archita: [$> Archita.emote("confused")][speed=0.75]I wonder why it's pink and not like, blue, or green, or yellow...
+Archita: ...[speed=1][$> Archita.emote("idle")]Eh, a box is a box.
+=> END
+
+~ blue_sphere
+Archita: [$> Archita.emote("shocked")]It's [shake]floating[/shake]!
+Archita: [$> Archita.emote("confused")]There's no support beams or anything...
+Archita: [$> Archita.emote("idle")]It kinda looks like a bubble! blub blub blub.
+=> END
+
+~ orange_prism
+Archita: [$> Archita.emote("confused")]Where does the triangle go...?
+Archita: That's right, the [$> Archita.emote("idle")][wave]square[/wave] hole!
+=> END

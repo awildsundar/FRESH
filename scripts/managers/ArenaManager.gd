@@ -42,7 +42,7 @@ var synergy_attack: SynergyAttack
 var enemies: Array[Enemy]
 
 var player_hp: float = 0.0
-var enemy_shards: int = 0
+var enemy_drops: Dictionary[Item, int]
 var enemy_cash: int = 0
 
 var active_camera: Camera3D
@@ -93,7 +93,13 @@ func _ready() -> void:
 		var enemy: Enemy = enemy_scene.instantiate()
 		enemy.enemy = i
 		enemy_spawn.add_child(enemy)
+		
 		enemy.global_position = Vector3(randf_range(-arena_floor.size.x / 2, arena_floor.size.x / 2), 0.0, randf_range(-arena_floor.size.z / 2, arena_floor.size.z / 2))
+	
+	for enemy in enemies:
+		var drop_chance: float = randf_range(0.01, 1.0)
+		if drop_chance <= enemy.enemy.drop_rate:
+			enemy_drops[enemy.enemy.drop] = enemy_drops.get(enemy.enemy.drop, 0) + 1
 	
 	for player in characters:
 		player_hp += player.hp
@@ -103,10 +109,6 @@ func _ready() -> void:
 	synergy_combo_timer.one_shot = true
 	synergy_combo_timer.timeout.connect(reset_synergy_combo_mult)
 	add_child(synergy_combo_timer)
-	
-	for enemy in enemies:
-		enemy_shards += enemy.enemy.shards
-		enemy_cash += enemy.enemy.cash
 	
 	var control_ch: ArenaCharacter
 	for ch in characters:
@@ -150,8 +152,13 @@ func battle_won() -> void:
 		in_battle = false
 		DataManager.arena_enemy_count = {}
 		wave_number = 1
-		DataManager.shards += enemy_shards
 		DataManager.cash += enemy_cash
+		
+		for drop: Item in enemy_drops.keys():
+			DataManager.inventory.set(drop, DataManager.inventory.get(drop, 0) + 1)
+		
+		DataManager.inventory_updated.emit()
+		
 		score_manager.battle_ended()
 	else:
 		wave_number += 1
@@ -160,9 +167,13 @@ func battle_won() -> void:
 			enemy.enemy = i
 			enemy_spawn.add_child(enemy)
 			enemies.append(enemy)
-			enemy_shards += enemy.enemy.shards
 			enemy_cash += enemy.enemy.cash
 			enemy.global_position = Vector3(randf_range(-arena_floor.size.x / 2, arena_floor.size.x / 2), 0.0, randf_range(-arena_floor.size.z / 2, arena_floor.size.z / 2))
+		
+		for enemy in enemies:
+			var drop_chance: float = randf_range(0.01, 1.0)
+			if drop_chance <= enemy.enemy.drop_rate:
+				enemy_drops.set(enemy.enemy.drop, enemy_drops.get(enemy.enemy.drop, 0) + 1)
 
 func battle_lost() -> void:
 	await get_tree().create_timer(wait_time).timeout

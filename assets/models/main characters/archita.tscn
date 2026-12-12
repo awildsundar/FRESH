@@ -134,14 +134,14 @@ blend_shape_mode = 0
 
 [node name="ARCHITA" unique_id=401892329 instance=ExtResource("1_2omrd")]
 
-[node name="belt" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(224640032) index="0" unique_id=53698906]
+[node name="belt" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(754285259) index="0" unique_id=25966355]
 mesh = SubResource("ArrayMesh_forst")
 
-[node name="eyebrows_001" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(224640032) index="1" unique_id=268561765]
+[node name="eyebrows_001" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(754285259) index="1" unique_id=723658773]
 mesh = SubResource("ArrayMesh_uk06j")
 
-[node name="eyelashes" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(224640032) index="2" unique_id=1497032478]
+[node name="eyelashes" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(754285259) index="2" unique_id=67331840]
 mesh = SubResource("ArrayMesh_2omrd")
 
-[node name="hair mesh" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(224640032) index="5" unique_id=1650020195]
+[node name="hair mesh" parent="root/GeneralSkeleton" parent_id_path=PackedInt32Array(754285259) index="5" unique_id=1535186684]
 mesh = SubResource("ArrayMesh_n3pyi")

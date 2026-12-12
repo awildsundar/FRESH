@@ -48,8 +48,8 @@ func battle_ended() -> void:
 	
 	Time Taken: %02d:%02d.%03d
 	Cash Earned: %d
-	Shards Earned: %d
-	""" % [damage_taken, damage_inflicted, counters_performed, statuses_inflicted, synergy_activations, synergy_combos, synergy_multipler_activations, mvp.character_name, minutes, seconds, ms, arena_manager.enemy_cash, arena_manager.enemy_shards]
+	Drops Earned: %s
+	""" % [damage_taken, damage_inflicted, counters_performed, statuses_inflicted, synergy_activations, synergy_combos, synergy_multipler_activations, mvp.character_name, minutes, seconds, ms, arena_manager.enemy_cash, str(arena_manager.enemy_drops)]
 	
 func _on_leave_pressed() -> void:
 	TransitionManager.load_scene(arena_manager.last_location[DataManager.last_location], TransitionManager.LOADING_SCREEN_TYPE.DEFAULT)

@@ -7,15 +7,18 @@ func enter(enemy: Enemy) -> void:
 
 ##Runs a frame before update is called, allows for transitions
 func transition(enemy: Enemy) -> void:
-	if enemy.limit_area.is_inside_tree():
-		var current_target: Node3D = enemy.find_nearest_candidate()
-		var body: Array[Node3D] = enemy.limit_area.get_overlapping_bodies()
-		if current_target == null:
-			enemy.change_state_to(States.enemy_states["idle"])
-		for node in body:
-			if node is ArenaCharacter:
-				if node.hp > 0.0:
-					enemy.change_state_to(States.enemy_states["attack"])
+	var current_target: Node3D = enemy.find_nearest_candidate()
+	if current_target == null or is_instance_valid(current_target) == false:
+		enemy.change_state_to(States.enemy_states["idle"])
+		
+	if enemy.enemy.ranged_enemy == false:
+		if current_target != null && is_instance_valid(current_target):
+			if enemy.limit_area.overlaps_body(current_target):
+				enemy.change_state_to(States.enemy_states["attack"])
+	else:
+		if current_target != null && is_instance_valid(current_target):
+			if enemy.ranged_limit_area.overlaps_body(current_target):
+				enemy.change_state_to(States.enemy_states["attack"])
 
 ##Runs during a state
 func update(enemy: Enemy, delta: float) -> void:

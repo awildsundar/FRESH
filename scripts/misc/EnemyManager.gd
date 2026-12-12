@@ -9,19 +9,18 @@ signal perfect_block_dodge_possible(value: bool)
 @export var anim_player: AnimationPlayer
 @export var hitbox: ShapeCast3D
 @export var limit_area: Area3D
+@export var ranged_limit_area: Area3D
 @export var mesh: Node3D
 @export var nav_agent: NavigationAgent3D
 @export var lock_on_indicator: Sprite3D
 @export var counter_indicator: Sprite3D
 
-
-
+@onready var melee_snap_area: Area3D = $MeleeSnapArea
+@onready var ranged_snap_area: Area3D = $RangedSnapArea
 @onready var state_indicator: Label3D = $StateIndicator
 @onready var synergy_timer: Timer = Timer.new()
 @onready var synergy_visual: ColorRect = $SynergyVisual
 @onready var synergy_visual_position: Marker3D = $SynergyVisualPosition
-@onready var melee_snap_area: Area3D = $MeleeSnapArea
-@onready var ranged_snap_area: Area3D = $RangedSnapArea
 @onready var hurtbox: CollisionShape3D = $CollisionShape3D
 @onready var projectile_pos: Node3D = $ProjectilePos
 
@@ -55,6 +54,9 @@ var knockback_dir: Vector3
 func _ready() -> void:
 	arena_manager = self.get_tree().current_scene
 	arena_manager.enemies.append(self)
+	
+	if DataManager.seen_enemies.has(enemy) == false:
+		DataManager.seen_enemies.append(enemy)
 	
 	speed = enemy.base_speed
 	atk = enemy.base_atk

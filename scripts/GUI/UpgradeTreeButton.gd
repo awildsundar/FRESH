@@ -8,6 +8,7 @@ enum UPGRADE_TYPE {
 
 @export var upgrade_type: UPGRADE_TYPE = UPGRADE_TYPE.SPECIAL
 @export var character: CharacterResource
+@export var recipe: Dictionary[Item, int]
 @export var special_attack: SpecialAttack
 @export var synergy_attack: SynergyAttack
 
@@ -36,6 +37,8 @@ func _ready() -> void:
 		branch2.add_point(self.global_position + self.size / 2)
 		branch2.add_point(shared_parent.global_position + shared_parent.size / 2)
 		disabled = !is_parent_unlocked(shared_parent)
+	
+	_show_lock_status()
 
 func is_parent_unlocked(p: Node = parent) -> bool:
 	if p is SkillButton:
@@ -53,25 +56,23 @@ func is_parent_unlocked(p: Node = parent) -> bool:
 
 func _on_pressed() -> void:
 	if skill.unlocked == false:
-		if DataManager.shards >= skill.cost:
-			DataManager.shards -= skill.cost
-			self.self_modulate = Color.WHITE
+		if _check_recipe() == true:
 			skill.unlocked = true
+			_show_lock_status()
 			
-			if is_parent_unlocked():
-				branch.default_color = Color.GREEN
-			if shared_parent != null:
-				if is_parent_unlocked(shared_parent):
-					branch2.default_color = Color.GREEN
-			
-			for button in self.get_children():
-				if button is SkillButton:
-					button.disabled = false
+			for drop: Item in recipe.keys():
+				if DataManager.inventory.get(drop) == 1:
+					DataManager.inventory.erase(drop)
+				else:
+					DataManager.inventory[drop] -= 1
+				DataManager.inventory_updated.emit()
 			
 			if skill is SpecialAttack:
 				character.special_attack = skill
 			else:
 				DataManager.synergy_attack = skill
+		else:
+			return
 	else:
 		if skill is SpecialAttack:
 			character.special_attack = skill
@@ -85,3 +86,25 @@ func _on_pressed() -> void:
 	for s: Node in skills:
 		if s is SkillButton:
 			s.disabled = false
+
+func _check_recipe() -> bool:
+	if DataManager.inventory.has_all(recipe.keys()):
+		for drop: Item in recipe.keys():
+			if DataManager.inventory.get(drop) < recipe.get(drop):
+				return false
+		return true
+	else:
+		return false
+
+func _show_lock_status() -> void:
+	if skill.unlocked == true:
+		self.self_modulate = Color.WHITE
+		if is_parent_unlocked():
+			branch.default_color = Color.GREEN
+		if shared_parent != null:
+			if is_parent_unlocked(shared_parent):
+				branch2.default_color = Color.GREEN
+		
+		for button in self.get_children():
+			if button is SkillButton:
+				button.disabled = false

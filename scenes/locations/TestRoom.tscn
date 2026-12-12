@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dy2y2vr35um2d" path="res://scripts/interactable classes/UpgradeInteractable.gd" id="9_to1ki"]
 [ext_resource type="Resource" uid="uid://bhjn8am4xbq8h" path="res://resources/shops/burger.tres" id="9_v7oe8"]
 [ext_resource type="Script" uid="uid://de5np50q6i020" path="res://scripts/interactable classes/SceneInteractable.gd" id="10_c4lx6"]
+[ext_resource type="Resource" uid="uid://b44br07qm6if1" path="res://resources/dialogues/item_blurbs.dialogue" id="12_kv56v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lugn5"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -624,6 +625,30 @@ albedo_color = Color(0, 0, 0, 1)
 material = SubResource("StandardMaterial3D_i1w3v")
 size = Vector2(0.845, 2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_kv56v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_njygy"]
+albedo_color = Color(0.87890446, 0.6039824, 0.7668596, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kv56v"]
+material = SubResource("StandardMaterial3D_njygy")
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_se5ys"]
+albedo_color = Color(0.43454722, 0.6649475, 0.6764674, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8k62o"]
+material = SubResource("StandardMaterial3D_se5ys")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_la3fc"]
+albedo_color = Color(0.87451124, 0.66802454, 0.5945475, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_kv56v"]
+material = SubResource("StandardMaterial3D_la3fc")
+size = Vector3(0.5, 0.5, 0.5)
+
 [node name="Node3D" type="Node3D" unique_id=36840124]
 script = ExtResource("1_h8dyv")
 quest = ExtResource("2_to1ki")
@@ -733,49 +758,40 @@ speed_scale = 2.0
 [node name="Cube" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door" unique_id=196300786]
 transform = Transform3D(0.002396544, 0, 0, 0, 0.09601572, 0, 0, 0, 0.07555901, 0.40969393, 1.0156261, 0.03887888)
 mesh = SubResource("ArrayMesh_h28qd")
-skeleton = NodePath("")
 
 [node name="Door" type="Node3D" parent="StaticBody3D2/upload/Animated Interior Door" unique_id=787502756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40699312, 1.0539544, 0.06056018)
 
 [node name="Door_001" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door/Door" unique_id=2013894993]
 mesh = SubResource("ArrayMesh_lnnyu")
-skeleton = NodePath("")
 
 [node name="Handle" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door/Door" unique_id=413194082]
 transform = Transform3D(0.1043247, 0, 0, 0, -4.5601776e-09, -0.1043247, 0, 0.1043247, -4.5601776e-09, 0.7676649, -0.03795445, -0.021681301)
 mesh = SubResource("ArrayMesh_hiqna")
-skeleton = NodePath("")
 
 [node name="Handle Base" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door/Door" unique_id=278933313]
 transform = Transform3D(0.1043247, 0, 0, 0, 0, -0.1043247, 0, 0.1043247, 0, 0, 0, 0)
 mesh = SubResource("ArrayMesh_sn6wf")
-skeleton = NodePath("")
 
 [node name="Hinge Door Side_002" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door/Door" unique_id=438408819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.86758816, 0)
 mesh = SubResource("ArrayMesh_vi7et")
-skeleton = NodePath("")
 
 [node name="Latch" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door/Door" unique_id=1217372306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40699312, -0.03795445, -0.021681301)
 mesh = SubResource("ArrayMesh_d48wj")
-skeleton = NodePath("")
 
 [node name="Latch_001" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door/Door" unique_id=968037455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40699312, -0.03795445, -0.021681301)
 mesh = SubResource("ArrayMesh_ef5wq")
-skeleton = NodePath("")
 
 [node name="Door Frame" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door" unique_id=1235228486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0159999, 0.03887888)
 mesh = SubResource("ArrayMesh_2axbn")
-skeleton = NodePath("")
 
 [node name="Hinge Pin_002" type="MeshInstance3D" parent="StaticBody3D2/upload/Animated Interior Door" unique_id=171391677]
 transform = Transform3D(0.010052907, 0, 0, 0, 0.010052907, 0, 0, 0, 0.010052907, -0.40699312, 0.189565, 0.06056018)
 mesh = SubResource("ArrayMesh_y5g4n")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=672238991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -791,3 +807,52 @@ layers = 2
 
 [node name="Marker3D" type="Marker3D" parent="StaticBody3D2" unique_id=826283907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="." unique_id=2061965890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.25, -2.75)
+script = ExtResource("6_njygy")
+dialogue = ExtResource("12_kv56v")
+cue = "pink_box"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D5" unique_id=1193820354]
+shape = SubResource("BoxShape3D_kv56v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D5" unique_id=1348677275]
+mesh = SubResource("BoxMesh_kv56v")
+
+[node name="Sprite3D" type="Sprite3D" parent="StaticBody3D5" unique_id=580323987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="." unique_id=220281483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, -1.75)
+script = ExtResource("6_njygy")
+dialogue = ExtResource("12_kv56v")
+cue = "blue_sphere"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D6" unique_id=175653173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_kv56v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D6" unique_id=724463103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.25, 0)
+mesh = SubResource("SphereMesh_8k62o")
+
+[node name="Sprite3D" type="Sprite3D" parent="StaticBody3D6" unique_id=1389491740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="." unique_id=386114602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 3.25)
+script = ExtResource("6_njygy")
+dialogue = ExtResource("12_kv56v")
+cue = "orange_prism"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D7" unique_id=421806449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.25, 0)
+shape = SubResource("BoxShape3D_kv56v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7" unique_id=874568871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.25, 0)
+mesh = SubResource("PrismMesh_kv56v")
+
+[node name="Sprite3D" type="Sprite3D" parent="StaticBody3D7" unique_id=2089458958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

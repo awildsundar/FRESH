@@ -78,34 +78,34 @@ group_uniforms settings;
 	}
 	float val_coord( int seed, int x_primed, int y_primed )
 	{
-	    int hash = hash( seed, x_primed, y_primed );
-	    hash *= hash;
-	    hash ^= hash << 19;
-	    return float( hash ) * ( 1.0 / 2147483648.0 );
+		int hash = hash( seed, x_primed, y_primed );
+		hash *= hash;
+		hash ^= hash << 19;
+		return float( hash ) * ( 1.0 / 2147483648.0 );
 	}
 	float single_value_cubic( int seed, float x, float y )
 	{
-	    int x1 = int( floor( x ));
-	    int y1 = int( floor( y ));
+		int x1 = int( floor( x ));
+		int y1 = int( floor( y ));
 
-	    float xs = x - float( x1 );
-	    float ys = y - float( y1 );
+		float xs = x - float( x1 );
+		float ys = y - float( y1 );
 
-	    x1 *= PRIME_X;
-	    y1 *= PRIME_Y;
-	    int x0 = x1 - PRIME_X;
-	    int y0 = y1 - PRIME_Y;
-	    int x2 = x1 + PRIME_X;
-	    int y2 = y1 + PRIME_Y;
-	    int x3 = x1 + ( PRIME_X << 1 );
-	    int y3 = y1 + ( PRIME_Y << 1 );
+		x1 *= PRIME_X;
+		y1 *= PRIME_Y;
+		int x0 = x1 - PRIME_X;
+		int y0 = y1 - PRIME_Y;
+		int x2 = x1 + PRIME_X;
+		int y2 = y1 + PRIME_Y;
+		int x3 = x1 + ( PRIME_X << 1 );
+		int y3 = y1 + ( PRIME_Y << 1 );
 
-	    return cubic_lerp(
-	        cubic_lerp( val_coord( seed, x0, y0 ), val_coord( seed, x1, y0 ), val_coord( seed, x2, y0 ), val_coord( seed, x3, y0 ), xs ),
-	        cubic_lerp( val_coord( seed, x0, y1 ), val_coord( seed, x1, y1 ), val_coord( seed, x2, y1 ), val_coord( seed, x3, y1 ), xs ),
-	        cubic_lerp( val_coord( seed, x0, y2 ), val_coord( seed, x1, y2 ), val_coord( seed, x2, y2 ), val_coord( seed, x3, y2 ), xs ),
-	        cubic_lerp( val_coord( seed, x0, y3 ), val_coord( seed, x1, y3 ), val_coord( seed, x2, y3 ), val_coord( seed, x3, y3 ), xs ),
-	    ys ) * ( 1.0 / ( 1.5 * 1.5 ));
+		return cubic_lerp(
+			cubic_lerp( val_coord( seed, x0, y0 ), val_coord( seed, x1, y0 ), val_coord( seed, x2, y0 ), val_coord( seed, x3, y0 ), xs ),
+			cubic_lerp( val_coord( seed, x0, y1 ), val_coord( seed, x1, y1 ), val_coord( seed, x2, y1 ), val_coord( seed, x3, y1 ), xs ),
+			cubic_lerp( val_coord( seed, x0, y2 ), val_coord( seed, x1, y2 ), val_coord( seed, x2, y2 ), val_coord( seed, x3, y2 ), xs ),
+			cubic_lerp( val_coord( seed, x0, y3 ), val_coord( seed, x1, y3 ), val_coord( seed, x2, y3 ), val_coord( seed, x3, y3 ), xs ),
+		ys ) * ( 1.0 / ( 1.5 * 1.5 ));
 	}
 	// Params can be change in the same way as in noise settings in Godot
 	const float FRACTAL_BOUNDING = 1.0 / 1.75;
@@ -118,18 +118,18 @@ group_uniforms settings;
 	{
 		float x = pos.x * frequency;
 		float y = pos.y * frequency;
-	    float sum = 0.0;
+		float sum = 0.0;
 		float amp = FRACTAL_BOUNDING;
-	    for( int i = 0; i < OCTAVES; i++ )
-	    {
-	        float noise = ping_pong(( single_value_cubic( seed++, x, y ) + 1.0 ) * PING_PONG_STRENGTH );
-	        sum += ( noise - 0.5 ) * 2.0 * amp;
-	        amp *= lerp( 1.0, noise, WEIGHTED_STRENGTH );
-	        x *= LACUNARITY;
-	        y *= LACUNARITY;
-	        amp *= GAIN;
-	    }
-	    return sum * 0.5 + 0.5;
+		for( int i = 0; i < OCTAVES; i++ )
+		{
+			float noise = ping_pong(( single_value_cubic( seed++, x, y ) + 1.0 ) * PING_PONG_STRENGTH );
+			sum += ( noise - 0.5 ) * 2.0 * amp;
+			amp *= lerp( 1.0, noise, WEIGHTED_STRENGTH );
+			x *= LACUNARITY;
+			y *= LACUNARITY;
+			amp *= GAIN;
+		}
+		return sum * 0.5 + 0.5;
 	}
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -137,10 +137,10 @@ group_uniforms settings;
 // Source: https://kelvinvanhoorn.com/2022/03/17/skybox-tutorial-part-1/
 float sphere_intersect( vec3 view_dir, vec3 sphere_pos, float radius )
 {
-    float b = dot( -sphere_pos, view_dir );
-    float c = dot( -sphere_pos, -sphere_pos ) - pow( radius, 2 );
-    float h = pow( b, 2 ) - c;
-    return h < 0.0 ? -1.0 : -b - sqrt( h );
+	float b = dot( -sphere_pos, view_dir );
+	float c = dot( -sphere_pos, -sphere_pos ) - pow( radius, 2 );
+	float h = pow( b, 2 ) - c;
+	return h < 0.0 ? -1.0 : -b - sqrt( h );
 }
 
 void sky()

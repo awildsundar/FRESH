@@ -1,7 +1,7 @@
 extends Control
 class_name InventoryDisplay
 
-@onready var shards_cash_display: Label = $Panel/MarginContainer/VBoxContainer/ShardsCashDisplay
+@onready var cash_display: Label = $Panel/MarginContainer/VBoxContainer/CashDisplay
 @onready var inventory_display: VBoxContainer = $Panel/MarginContainer/VBoxContainer/ScrollContainer/InventoryDisplay
 @onready var character_display: HBoxContainer = $Panel/MarginContainer/VBoxContainer/CharacterDisplay
 
@@ -10,12 +10,12 @@ var active_character: CharacterResource
 func _ready() -> void:
 	active_character = DataManager.unlocked_characters.front()
 	DataManager.connect("inventory_updated", inventory_updated)
-	DataManager.connect("shards_updated", shards_cash_updated)
-	DataManager.connect("cash_updated", shards_cash_updated)
+	DataManager.connect("cash_updated", _cash_updated)
 	
+	inventory_updated()
 	populate_character_list()
 	
-	shards_cash_display.text = "SHARDS: %d CASH: %d" % [DataManager.shards, DataManager.cash]
+	_cash_updated(DataManager.cash)
 
 func populate_character_list() -> void:
 	for child in character_display.get_children():
@@ -71,5 +71,5 @@ func item_pressed(item: Item) -> void:
 	
 	DataManager.inventory_updated.emit()
 
-func shards_cash_updated(_value: int) -> void:
-	shards_cash_display.text = "SHARDS: %d CASH: %d" % [DataManager.shards, DataManager.cash]
+func _cash_updated(value: int) -> void:
+	cash_display.text = "CASH: %d" % value

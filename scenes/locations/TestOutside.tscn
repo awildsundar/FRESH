@@ -676,49 +676,40 @@ libraries/ = SubResource("AnimationLibrary_ij08b")
 [node name="Cube" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door" unique_id=1771265748]
 transform = Transform3D(0.002396544, 0, 0, 0, 0.09601572, 0, 0, 0, 0.07555901, 0.40969393, 1.0156261, 0.03887888)
 mesh = SubResource("ArrayMesh_qf7qf")
-skeleton = NodePath("")
 
 [node name="Door" type="Node3D" parent="StaticBody3D3/upload/Animated Interior Door" unique_id=759636642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40699312, 1.0539544, 0.06056018)
 
 [node name="Door_001" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door/Door" unique_id=1009405780]
 mesh = SubResource("ArrayMesh_cx5uy")
-skeleton = NodePath("")
 
 [node name="Handle" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door/Door" unique_id=1569056276]
 transform = Transform3D(0.1043247, 0, 0, 0, -4.5601776e-09, -0.1043247, 0, 0.1043247, -4.5601776e-09, 0.7676649, -0.03795445, -0.021681301)
 mesh = SubResource("ArrayMesh_e31c4")
-skeleton = NodePath("")
 
 [node name="Handle Base" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door/Door" unique_id=595539008]
 transform = Transform3D(0.1043247, 0, 0, 0, 0, -0.1043247, 0, 0.1043247, 0, 0, 0, 0)
 mesh = SubResource("ArrayMesh_hea21")
-skeleton = NodePath("")
 
 [node name="Hinge Door Side_002" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door/Door" unique_id=1249750959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.86758816, 0)
 mesh = SubResource("ArrayMesh_ljfup")
-skeleton = NodePath("")
 
 [node name="Latch" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door/Door" unique_id=543115659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40699312, -0.03795445, -0.021681301)
 mesh = SubResource("ArrayMesh_hacxp")
-skeleton = NodePath("")
 
 [node name="Latch_001" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door/Door" unique_id=1609249665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40699312, -0.03795445, -0.021681301)
 mesh = SubResource("ArrayMesh_7o3vd")
-skeleton = NodePath("")
 
 [node name="Door Frame" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door" unique_id=978714665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0159999, 0.03887888)
 mesh = SubResource("ArrayMesh_085g4")
-skeleton = NodePath("")
 
 [node name="Hinge Pin_002" type="MeshInstance3D" parent="StaticBody3D3/upload/Animated Interior Door" unique_id=132393896]
 transform = Transform3D(0.010052907, 0, 0, 0, 0.010052907, 0, 0, 0, 0.010052907, -0.40699312, 0.189565, 0.06056018)
 mesh = SubResource("ArrayMesh_b3fyc")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=525224622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
