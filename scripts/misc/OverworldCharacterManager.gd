@@ -17,6 +17,7 @@ class_name OverworldCharacter
 @onready var camera_rig: SpringArm3D = $SpringArm3D
 @onready var main_menu: MainMenuManager = $"Main Menu"
 @onready var minimap_camera: Camera3D = $"Base GUI/Control/MarginContainer/SubViewport/MinimapCamera"
+@onready var minimap_shader: MeshInstance3D = $"Base GUI/Control/MarginContainer/SubViewport/MinimapCamera/MinimapShader"
 @onready var base_gui: CanvasLayer = $"Base GUI"
 
 var speed: float
@@ -35,6 +36,7 @@ func _ready() -> void:
 	state.enter(self)
 	overworld_manager = self.get_tree().current_scene
 	scan_shader.hide()
+	minimap_shader.show()
 	
 	speed = character.base_speed
 	

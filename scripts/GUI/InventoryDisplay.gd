@@ -8,7 +8,7 @@ class_name InventoryDisplay
 var active_character: CharacterResource
 
 func _ready() -> void:
-	active_character = DataManager.unlocked_characters.front()
+	active_character = DataManager.unlocked_characters.values().front()
 	DataManager.connect("inventory_updated", inventory_updated)
 	DataManager.connect("cash_updated", _cash_updated)
 	
@@ -21,7 +21,7 @@ func populate_character_list() -> void:
 	for child in character_display.get_children():
 		child.queue_free()
 	
-	for character in DataManager.unlocked_characters:
+	for character in DataManager.unlocked_characters.values():
 		var button: Button = Button.new()
 		button.text = character.character_name
 		button.add_theme_font_size_override("font_size", 60)

@@ -126,7 +126,24 @@ horizontal_scroll_mode = 0
 
 [node name="Stock" type="GridContainer" parent="Control/MarginContainer/HBoxContainer/StockDisplay/MarginContainer/ScrollContainer" unique_id=1812617555]
 layout_mode = 2
+size_flags_vertical = 3
 columns = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/StockDisplay/MarginContainer" unique_id=1149055438]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 50
+
+[node name="Buy" type="Button" parent="Control/MarginContainer/HBoxContainer/StockDisplay/MarginContainer/HBoxContainer" unique_id=1289731733]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "BUY"
+
+[node name="Sell" type="Button" parent="Control/MarginContainer/HBoxContainer/StockDisplay/MarginContainer/HBoxContainer" unique_id=411297108]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SELL"
 
 [node name="DetailDisplay" type="Panel" parent="Control/MarginContainer/HBoxContainer" unique_id=204235544]
 layout_mode = 2
@@ -156,6 +173,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="ItemDescription" type="Label" parent="Control/MarginContainer/HBoxContainer/DetailDisplay/VBoxContainer/ScrollContainer" unique_id=2057105216]
+custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 30

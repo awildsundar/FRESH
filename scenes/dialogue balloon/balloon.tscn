@@ -129,7 +129,8 @@ grow_vertical = 2
 mouse_filter = 1
 theme = SubResource("Theme_qq3yp")
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1302081376]
+[node name="DialogueContainer" type="HBoxContainer" parent="Balloon" unique_id=1382725235]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -138,50 +139,58 @@ anchor_bottom = 1.0
 offset_top = -219.0
 grow_horizontal = 2
 grow_vertical = 0
+size_flags_horizontal = 17
+theme_override_constants/separation = -50
 
-[node name="PanelContainer" type="PanelContainer" parent="Balloon/MarginContainer" unique_id=2145270309]
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/DialogueContainer" unique_id=187344481]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Balloon/DialogueContainer/MarginContainer" unique_id=228264248]
 clip_children = 2
 layout_mode = 2
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer" unique_id=903640783]
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer" unique_id=793420571]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer" unique_id=1685890612]
+[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer" unique_id=489835179]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1890134056]
+[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1894898114]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1567782692]
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1717549648]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
+size_flags_vertical = 0
 mouse_filter = 1
 bbcode_enabled = true
 text = "Character"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
 
-[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1301798052 instance=ExtResource("2_a8ve6")]
+[node name="DialogueLabel" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1840273907 instance=ExtResource("2_a8ve6")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Dialogue..."
+horizontal_alignment = 1
 seconds_per_step = 0.04
 
-[node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=418507161]
+[node name="Control" type="Control" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=2110559242]
 custom_minimum_size = Vector2(20, 10)
 layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 1
 
-[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=2091292889]
+[node name="Progress" type="Polygon2D" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1765080901]
 unique_name_in_owner = true
 polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1602634471]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=669501593]
 libraries/ = SubResource("AnimationLibrary_1337t")
 autoplay = &"progress"
 

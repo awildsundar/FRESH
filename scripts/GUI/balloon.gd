@@ -23,6 +23,9 @@ class_name DialogueDisplay
 ## A sound player for voice lines (if they exist).
 @onready var voiceline_player: AudioStreamPlayer = %VoicelinePlayer
 
+## Concurrent Dialogue Container scene
+var concurrent_dialogue_container_scene: PackedScene = preload("uid://btj3ur0d7x32x")
+
 ## Check if dialogue is used for a cutscene
 var cutscene: bool = false
 
@@ -48,6 +51,7 @@ var dialogue_line: DialogueLine:
 		if value:
 			dialogue_line = value
 			apply_dialogue_line()
+			apply_concurrent_dialogue()
 		else:
 			# The dialogue has finished so close the balloon
 			if owner == null:
@@ -63,6 +67,9 @@ var mutation_cooldown: Timer = Timer.new()
 
 ## The base balloon anchor
 @onready var balloon: Control = %Balloon
+
+## The HBox Container displaying the dialogue panels.
+@onready var dialogue_container: HBoxContainer = %DialogueContainer
 
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = %CharacterLabel
@@ -142,7 +149,14 @@ func apply_dialogue_line() -> void:
 	balloon.grab_focus()
 
 	character_label.visible = not dialogue_line.character.is_empty()
-	character_label.text = tr(dialogue_line.character, "dialogue")
+	
+	var character_color: Color
+	if DataManager.unlocked_characters.has(dialogue_line.character):
+		character_color = DataManager.unlocked_characters.get(dialogue_line.character).albedo_color
+	else:
+		character_color = Color.DARK_GRAY
+
+	character_label.text = "[color=" + character_color.to_html() + "]" + tr(dialogue_line.character, "dialogue")
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
@@ -178,6 +192,15 @@ func apply_dialogue_line() -> void:
 		balloon.focus_mode = Control.FOCUS_ALL
 		balloon.grab_focus()
 
+func apply_concurrent_dialogue() -> void:
+	for child in dialogue_container.get_children():
+		if child is ConcurrentDialogueContainer:
+			child.queue_free()
+	
+	for line in dialogue_line.concurrent_lines:
+		var concurrent_dialogue_container: ConcurrentDialogueContainer = concurrent_dialogue_container_scene.instantiate()
+		dialogue_container.add_child(concurrent_dialogue_container)
+		concurrent_dialogue_container.apply_concurrent_dialogue_line(line)
 
 ## Go to the next line
 func next(next_id: String) -> void:

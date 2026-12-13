@@ -20,12 +20,13 @@ Danny: Do you like apples or bananas?[$> Archita.emote("confused")]
 - I like apples.
 	Archita: Uh... apples I guess?
 	Danny: okay jason
+	| Archita: okay lucia
 - I like bananas.
 	Archita: I like bananas!
 	Danny: onkey
 - i like apples and bananas
 	Archita: i like apples and bananas!! :))
-	Danny: me too bro me too[$> Archita.emote("shocked")]
+	Danny: [$> Archita.emote("shocked")]me too bro me too
 => END
 
 ~ quest_completed

@@ -5,6 +5,7 @@ class_name Arena
 @onready var detection_collision: CollisionShape3D = $DetectionArea/CollisionShape3D
 @onready var icon: Sprite3D = $Sprite3D
 @onready var overworld_manager: OverWorldManager = self.get_tree().current_scene
+@onready var minimap_icon: MinimapIcon = $MinimapIcon
 
 var icon_textures: Dictionary = {
 	EnemyResource.ENEMY_CLASS.DEFAULT: preload("uid://bboyibqn8w5ka"),
@@ -24,6 +25,8 @@ func _ready() -> void:
 	detection_area.body_entered.connect(on_player_detected)
 	detection_area.body_exited.connect(on_player_exited)
 	body_entered.connect(on_player_entered)
+	
+	minimap_icon.icon.texture = minimap_icon.ICON_TEXTURES[minimap_icon.ICON_TYPE.ARENA]
 	
 	populate_enemy_array("res://resources/entities/enemies/%s/" % str(EnemyResource.ENEMY_CLASS.find_key(overworld_manager.enemy_class)).to_lower())
 
@@ -56,6 +59,7 @@ func enable_interaction(toggle: bool) -> void:
 	else:
 		get_collision_shape().disabled = true
 		detection_collision.disabled = true
+		minimap_icon.hide()
 		var tween: Tween = get_tree().create_tween()
 		tween.tween_property(icon, "modulate:a", 0.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		await tween.finished

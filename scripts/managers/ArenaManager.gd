@@ -74,7 +74,7 @@ func _ready() -> void:
 	synergy_attack = DataManager.synergy_attack
 	synergy_attack.arena_manager = self
 	
-	for character in DataManager.unlocked_characters:
+	for character: CharacterResource in DataManager.unlocked_characters.values():
 		var ch: ArenaCharacter = character_scene.instantiate()
 		ch.character = character
 		score_manager.character_attacks_count.set(character, 0)

@@ -9,6 +9,8 @@ class_name ShopManager
 
 #Stock Display nodes
 @onready var stock: GridContainer = $Control/MarginContainer/HBoxContainer/StockDisplay/MarginContainer/ScrollContainer/Stock
+@onready var buy: Button = $Control/MarginContainer/HBoxContainer/StockDisplay/MarginContainer/HBoxContainer/Buy
+@onready var sell: Button = $Control/MarginContainer/HBoxContainer/StockDisplay/MarginContainer/HBoxContainer/Sell
 
 #Detail Display nodes
 @onready var item_icon: TextureRect = $Control/MarginContainer/HBoxContainer/DetailDisplay/VBoxContainer/ItemIcon
@@ -34,6 +36,8 @@ func _ready() -> void:
 	item_description.text = ""
 	item_stats.text = ""
 	
+	buy.pressed.connect(stock_up)
+	sell.pressed.connect(show_inventory)
 	shop.progressed.connect(on_progress_changed, shop.level_progression)
 	DataManager.cash_updated.connect(cash_changed)
 	stock_up()
@@ -49,6 +53,18 @@ func stock_up() -> void:
 		var stock_item: ShopStockButton = stock_button.instantiate()
 		stock_item.item = item
 		stock_item.shop_manager = self
+		stock_item.is_stock = true
+		stock.add_child(stock_item)
+
+func show_inventory() -> void:
+	for item in stock.get_children():
+		item.queue_free()
+	
+	for item: Item in DataManager.inventory.keys():
+		var stock_item: ShopStockButton = stock_button.instantiate()
+		stock_item.item = item
+		stock_item.shop_manager = self
+		stock_item.is_stock = false
 		stock.add_child(stock_item)
 
 func cash_changed(cash: int) -> void:

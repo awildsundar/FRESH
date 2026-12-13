@@ -37,8 +37,16 @@ func _start_setup(_resource: DialogueResource) -> void:
 	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 1.0, 0.25)
 	
-	overworld_manager.current_menu.dialogue_label.spoke.connect(_talk)
+	overworld_manager.current_menu.dialogue_label.spoke.connect(_talk.bind(overworld_manager.current_menu.dialogue_label))
 	overworld_manager.current_menu.dialogue_label.is_typing_changed.connect(_is_typing_changed)
+	overworld_manager.current_menu.dialogue_container.child_order_changed.connect(_connect_concurrent_dialogue_signals)
+
+func _connect_concurrent_dialogue_signals() -> void:
+	if overworld_manager.current_menu is DialogueDisplay:
+		for container: MarginContainer in overworld_manager.current_menu.dialogue_container.get_children():
+			if container is ConcurrentDialogueContainer:
+				container.dialogue_label.spoke.connect(_talk.bind(container.dialogue_label))
+				container.dialogue_label.is_typing_changed.connect(_is_typing_changed)
 
 func _end_setup(_resource: DialogueResource) -> void:
 	anim_tree.set("parameters/emote/transition_request", "idle")
@@ -48,6 +56,7 @@ func _end_setup(_resource: DialogueResource) -> void:
 	
 	overworld_manager.current_menu.dialogue_label.spoke.disconnect(_talk)
 	overworld_manager.current_menu.dialogue_label.is_typing_changed.disconnect(_is_typing_changed)
+	overworld_manager.current_menu.dialogue_container.child_order_changed.disconnect(_connect_concurrent_dialogue_signals)
 
 func emote(emotion: String) -> void:
 	anim_tree.set("parameters/emote/transition_request", emotion)
@@ -65,8 +74,7 @@ func reset_look() -> void:
 	for mod in look_modifiers:
 		mod.target_node = NodePath("")
 
-func _talk(letter: String, letter_index: int, speed: float) -> void:
-	var dialogue_label: DialogueLabel = overworld_manager.current_menu.dialogue_label
+func _talk(letter: String, letter_index: int, speed: float, dialogue_label: DialogueLabel) -> void:
 	var talk_blend: float = 0.0
 	
 	if dialogue_label.dialogue_line.character == npc_name:

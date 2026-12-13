@@ -97,7 +97,6 @@ func _update_text() -> void:
 	else:
 		text = ""
 
-
 ## Start typing out the text
 func type_out() -> void:
 	_update_text()

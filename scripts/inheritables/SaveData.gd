@@ -11,7 +11,7 @@ class_name SaveData
 @export var main_story_flags: Dictionary[String, bool] = {}
 @export var side_story_flags: Dictionary[String, bool] = {}
 
-@export var unlocked_characters: Array[CharacterResource]
+@export var unlocked_characters: Dictionary[String, CharacterResource]
 @export var synergy_attack: SynergyAttack
 @export var starting_buff: StatusEffect
 @export var chain_limit: int = 4

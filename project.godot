@@ -42,7 +42,6 @@ gdscript/warnings/untyped_declaration=1
 [dialogue_manager]
 
 runtime/balloon_path="res://scenes/dialogue balloon/balloon.tscn"
-runtime/state_autoload_shortcuts=["DataManager"]
 editor/advanced/insert_macros="Mouth Size||||[#mouth_size=1.0]
 Emote||||[$> Character.emote(\"emotion\")]
 Look At Object||||[$> Character.look_at_object(object: Node3D)]
@@ -770,3 +769,9 @@ look_right={
 [internationalization]
 
 locale/translations_pot_files=PackedStringArray("res://resources/dialogues/test_quest.dialogue", "res://resources/dialogues/item_blurbs.dialogue")
+
+[layer_names]
+
+3d_render/layer_2="interaction icons"
+3d_render/layer_3="map layout"
+3d_render/layer_19="edge detection"

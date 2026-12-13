@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://cx2u8o6txigjw" path="res://resources/entities/characters/Archita.tres" id="2_brlib"]
 [ext_resource type="PackedScene" uid="uid://qu54y2revsmk" path="res://scenes/UI/MenuScreen.tscn" id="3_fdjfy"]
 [ext_resource type="Script" uid="uid://c35xeiqhimogk" path="res://scripts/GUI/QuestDisplay.gd" id="4_8w516"]
+[ext_resource type="Shader" uid="uid://c5y80j24riufi" path="res://scripts/shaders/minimap_shader.gdshader" id="5_3ncsu"]
 [ext_resource type="Texture2D" uid="uid://df0r2vc3tpknc" path="res://assets/models/main characters/archita_casual_summer_belt_albedo.png" id="7_jr6jx"]
 [ext_resource type="Shader" uid="uid://bbwd56amyl35p" path="res://assets/shaders/character_shader.gdshader" id="9_jr6jx"]
 [ext_resource type="Texture2D" uid="uid://b3nysoxe0asmr" path="res://assets/models/main characters/ARCHITA_eyes Color.png" id="9_suv17"]
@@ -25,6 +26,18 @@
 [ext_resource type="Script" uid="uid://csx0gg56jykap" path="res://scripts/misc/CameraRig.gd" id="22_ppmkd"]
 [ext_resource type="Shader" uid="uid://b7iw8yf13x6ba" path="res://scripts/shaders/scan_shader.gdshader" id="23_b46d3"]
 [ext_resource type="Script" uid="uid://oeysidl5f8tu" path="res://scripts/misc/NPCComponent.gd" id="23_hryrv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pwq78"]
+render_priority = -2
+shader = ExtResource("5_3ncsu")
+shader_parameter/edge_threshold = 0.1
+shader_parameter/line_color = Color(0.5822549, 0.7355697, 0.72718674, 1)
+shader_parameter/background_color = Color(0.28359097, 0.31717673, 0.38904244, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_sjpd6"]
+material = SubResource("ShaderMaterial_pwq78")
+flip_faces = true
+size = Vector2(2, 2)
 
 [sub_resource type="Gradient" id="Gradient_fdjfy"]
 interpolation_mode = 1
@@ -748,7 +761,7 @@ shader_parameter/albedo_texture = ExtResource("10_nap2o")
 shader_parameter/use_stepped = true
 shader_parameter/steps = 1.0
 shader_parameter/step_smoothness = 0.3
-shader_parameter/shadow_tint = Color(0.8484327, 0.64498365, 0.5926621, 1)
+shader_parameter/shadow_tint = Color(0.8581185, 0.49893063, 0.4426053, 1)
 shader_parameter/shadow_tint_amount = 0.4
 shader_parameter/specular = 0.0
 shader_parameter/normal_strength = 0.0
@@ -2559,7 +2572,7 @@ animation = &"talk"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ppmkd"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gvnpp"]
-graph_offset = Vector2(-583.9655, 55.52712)
+graph_offset = Vector2(-702.5959, -87.85984)
 nodes/output/position = Vector2(773.3333, 146.66667)
 nodes/locomotion/node = SubResource("AnimationNodeBlendSpace1D_nap2o")
 nodes/locomotion/position = Vector2(-946.6667, -13.333333)
@@ -2679,9 +2692,16 @@ size = Vector2i(300, 300)
 
 [node name="MinimapCamera" type="Camera3D" parent="Base GUI/Control/MarginContainer/SubViewport" unique_id=188927785]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 50, 0)
-cull_mask = 524285
+cull_mask = 262148
 projection = 1
 size = 10.0
+
+[node name="MinimapShader" type="MeshInstance3D" parent="Base GUI/Control/MarginContainer/SubViewport/MinimapCamera" unique_id=1830920593]
+visible = false
+layers = 262144
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_sjpd6")
 
 [node name="CircleMask" type="TextureRect" parent="Base GUI/Control/MarginContainer" unique_id=1704451555]
 clip_children = 2
@@ -5043,9 +5063,9 @@ parameters/talking_speed/scale = 1.0
 "parameters/locomotion speed/scale" = 1.0
 "parameters/locomotion to emote/blend_amount" = 0.0
 parameters/talking_corrective_speed/scale = 2.0
-parameters/emote/current_state = "idle"
+parameters/emote/current_state = "confused"
 parameters/emote/transition_request = ""
-parameters/emote/current_index = 0
+parameters/emote/current_index = 1
 parameters/emote/observer = null
 parameters/talking/add_amount = 0.0
 
@@ -5074,6 +5094,7 @@ script = ExtResource("22_ppmkd")
 spring_distance = 2.0
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1196335787]
+cull_mask = 786431
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpringArm3D/Camera3D" unique_id=1772696789]
 mesh = SubResource("QuadMesh_i1w3v")

@@ -50,7 +50,6 @@ var tags: PackedStringArray = []
 ## The mutation details if this is a mutation line (where [code]type == TYPE_MUTATION[/code]).
 var mutation: Dictionary = {}
 
-
 func _init(data: Dictionary = {}) -> void:
 	if data.size() > 0:
 		id = data.id

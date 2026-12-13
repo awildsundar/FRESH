@@ -24,11 +24,11 @@ var story_act: int = 0
 var main_story_flags: Dictionary[String, bool] = {}
 var side_story_flags: Dictionary[String, bool] = {}
 
-var unlocked_characters: Array[CharacterResource] = [
-	preload("res://resources/entities/characters/Archita.tres"),
-	preload("res://resources/entities/characters/Minnie.tres"),
-	preload("res://resources/entities/characters/Theo.tres")
-]
+var unlocked_characters: Dictionary[String, CharacterResource] = {
+	"Archita": preload("res://resources/entities/characters/Archita.tres"),
+	"Minnie": preload("res://resources/entities/characters/Minnie.tres"),
+	"Theo": preload("res://resources/entities/characters/Theo.tres")
+}
 var synergy_attack: SynergyAttack = preload("res://resources/synergy attacks/TestSynergyAttack.tres")
 var starting_buff: StatusEffect = preload("res://resources/status effects/IncreaseAttack.tres")
 var chain_limit: int = 4
