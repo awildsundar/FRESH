@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df0r2vc3tpknc"
-path.s3tc="res://.godot/imported/archita_casual_summer_belt_albedo.png-64b5154a7eb9493041238b09973bca49.s3tc.ctex"
+uid="uid://bdvg0t16q5jxs"
+path.s3tc="res://.godot/imported/ARCHITA_shorts Color.png-be19aca51dfb82e0617251702a1080a0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "a31f5839bd7edbbe0c566c900d926e4d"
+}
 
 [deps]
 
-source_file="res://assets/models/main characters/archita_casual_summer_belt_albedo.png"
-dest_files=["res://.godot/imported/archita_casual_summer_belt_albedo.png-64b5154a7eb9493041238b09973bca49.s3tc.ctex"]
+source_file="res://assets/models/main characters/archita/ARCHITA_shorts Color.png"
+dest_files=["res://.godot/imported/ARCHITA_shorts Color.png-be19aca51dfb82e0617251702a1080a0.s3tc.ctex"]
 
 [params]
 

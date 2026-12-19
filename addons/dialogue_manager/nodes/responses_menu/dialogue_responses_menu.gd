@@ -10,7 +10,6 @@ signal response_focused(response: Variant)
 ## Emitted when a response is selected.
 signal response_selected(response: Variant)
 
-
 ## Optionally specify a control to duplicate for each response
 @export var response_template: Control
 
@@ -37,6 +36,8 @@ var responses: Array = []:
 # The previously focused item in this menu.
 var _previously_focused_item: Control = null
 
+var _normal_stylebox: StyleBoxTexture = preload("uid://crku4tr4aq6")
+var _focused_stylebox: StyleBoxTexture = preload("uid://dbn2mmdvcb0lm")
 
 func _ready() -> void:
 	if is_instance_valid(response_template):
@@ -98,6 +99,8 @@ func configure_focus() -> void:
 			item.focus_next = items[i + 1].get_path()
 
 		item.mouse_entered.connect(_on_response_mouse_entered.bind(item))
+		item.focus_entered.connect(_on_response_focus_entered.bind(item))
+		item.focus_exited.connect(_on_response_focus_exited.bind(item))
 		item.gui_input.connect(_on_response_gui_input.bind(item, item.get_meta("response")))
 
 	_previously_focused_item = items[0]
@@ -176,12 +179,20 @@ func _on_focus_changed(control: Control) -> void:
 		_previously_focused_item = control
 		response_focused.emit(control)
 
-
 func _on_response_mouse_entered(item: Control) -> void:
 	if "Disallowed" in item.name: return
 
 	item.grab_focus()
 
+func _on_response_focus_entered(item: Control) -> void:
+	if "Disallowed" in item.name: return
+	
+	item.add_theme_stylebox_override("normal", _focused_stylebox)
+
+func _on_response_focus_exited(item: Control) -> void:
+	if "Disallowed" in item.name: return
+	
+	item.add_theme_stylebox_override("normal", _normal_stylebox)
 
 func _on_response_gui_input(event: InputEvent, item: Control, response: Variant) -> void:
 	if "Disallowed" in item.name: return

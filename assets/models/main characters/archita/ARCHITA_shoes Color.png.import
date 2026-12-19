@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://besvsvgsj161p"
-path.s3tc="res://.godot/imported/ARCHITA_body Color.png-81b7955827e99582b8f0caec3d6179af.s3tc.ctex"
+uid="uid://cjebkb3xcfacm"
+path.s3tc="res://.godot/imported/ARCHITA_shoes Color.png-64cdb9501d629cdeb562ee017d470100.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "de8e913dab82bfd19a9087ded5c0c78a"
+"md5": "6a4f4f532003f8a4a76bb2b404f550e3"
 }
 
 [deps]
 
-source_file="res://assets/models/main characters/ARCHITA_body Color.png"
-dest_files=["res://.godot/imported/ARCHITA_body Color.png-81b7955827e99582b8f0caec3d6179af.s3tc.ctex"]
+source_file="res://assets/models/main characters/archita/ARCHITA_shoes Color.png"
+dest_files=["res://.godot/imported/ARCHITA_shoes Color.png-64cdb9501d629cdeb562ee017d470100.s3tc.ctex"]
 
 [params]
 

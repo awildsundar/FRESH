@@ -72,7 +72,7 @@ var mutation_cooldown: Timer = Timer.new()
 @onready var dialogue_container: HBoxContainer = %DialogueContainer
 
 ## The label showing the name of the currently speaking character
-@onready var character_label: RichTextLabel = %CharacterLabel
+@onready var character_label: Label = %CharacterLabel
 
 ## The label showing the currently spoken dialogue
 @onready var dialogue_label: DialogueLabel = %DialogueLabel
@@ -155,8 +155,10 @@ func apply_dialogue_line() -> void:
 		character_color = DataManager.unlocked_characters.get(dialogue_line.character).albedo_color
 	else:
 		character_color = Color.DARK_GRAY
+		
+	character_label.get_theme_stylebox("normal").modulate_color = character_color
 
-	character_label.text = "[color=" + character_color.to_html() + "]" + tr(dialogue_line.character, "dialogue")
+	character_label.text = tr(dialogue_line.character, "dialogue")
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line

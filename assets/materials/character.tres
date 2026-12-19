@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bat8updf7xcm7"]
+
+[ext_resource type="Shader" uid="uid://bbwd56amyl35p" path="res://assets/shaders/character_shader.gdshader" id="1_gjjv6"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vqd64"]
+load_path = "res://.godot/imported/clothing.png-5ea5c40f69da2e2e4d33ac3eb8882a9f.s3tc.ctex"
+
+[resource]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_gjjv6")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = SubResource("CompressedTexture2D_vqd64")
+shader_parameter/use_stepped = true
+shader_parameter/steps = 1.0
+shader_parameter/step_smoothness = 0.3
+shader_parameter/shadow_tint = Color(0.730508, 0.5886834, 0.32949483, 1)
+shader_parameter/shadow_tint_amount = 0.4
+shader_parameter/specular = 0.0
+shader_parameter/normal_strength = 0.0
+shader_parameter/use_rim = true
+shader_parameter/rim_color = Color(1, 0.7426737, 0.57790846, 1)
+shader_parameter/rim_amount = 1.0
+shader_parameter/rim_smoothness = 0.2
+shader_parameter/rim_mask_shadow = 1.0
+shader_parameter/rim_blend = 1.0
+shader_parameter/use_pattern = false
+shader_parameter/pattern_uv_mode = 2
+shader_parameter/pattern_tiling = 32.0
+shader_parameter/pattern_amount = 0.5
+shader_parameter/pattern_smoothness = 0.5
+shader_parameter/pattern_blend = 0.2

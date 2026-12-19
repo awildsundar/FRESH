@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_hvdlw")
 character_name = "Archita"
-albedo_color = Color(0.66154027, 0.51632595, 0.18527311, 1)
+albedo_color = Color(0.8666667, 0.73333335, 0, 1)
 special_attack = ExtResource("2_35ayg")
 metadata/_custom_type_script = "uid://cgaa70cpqwf2s"

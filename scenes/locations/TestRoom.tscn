@@ -676,6 +676,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1, 0)
 script = ExtResource("6_njygy")
 dialogue = ExtResource("7_v7juw")
+cue = "quest_got"
 npc_name = "Danny"
 quest = ExtResource("2_to1ki")
 

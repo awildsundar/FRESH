@@ -29,6 +29,8 @@ var unlocked_characters: Dictionary[String, CharacterResource] = {
 	"Minnie": preload("res://resources/entities/characters/Minnie.tres"),
 	"Theo": preload("res://resources/entities/characters/Theo.tres")
 }
+var current_character: CharacterResource = unlocked_characters.get("Archita")
+
 var synergy_attack: SynergyAttack = preload("res://resources/synergy attacks/TestSynergyAttack.tres")
 var starting_buff: StatusEffect = preload("res://resources/status effects/IncreaseAttack.tres")
 var chain_limit: int = 4
@@ -69,6 +71,7 @@ func store_data_to_resource() -> SaveData:
 	save_data.side_story_flags = side_story_flags
 	save_data.story_act = story_act
 	save_data.unlocked_characters = unlocked_characters
+	save_data.current_character = current_character
 	save_data.seen_enemies = seen_enemies
 	save_data.synergy_attack = synergy_attack
 	save_data.starting_buff = starting_buff
@@ -85,6 +88,7 @@ func load_data_from_resource(data: SaveData) -> void:
 	side_story_flags = data.side_story_flags
 	story_act = data.story_act
 	unlocked_characters = data.unlocked_characters
+	current_character = data.current_character
 	synergy_attack = data.synergy_attack
 	starting_buff = data.starting_buff
 	chain_limit = data.chain_limit

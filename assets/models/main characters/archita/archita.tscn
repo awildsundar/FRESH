@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://bd8644p0potgg"]
 
-[ext_resource type="PackedScene" uid="uid://cxn0qfyaxabps" path="res://assets/models/main characters/ARCHITA.glb" id="1_2omrd"]
-[ext_resource type="Texture2D" uid="uid://df0r2vc3tpknc" path="res://assets/models/main characters/archita_casual_summer_belt_albedo.png" id="2_uk06j"]
-[ext_resource type="Texture2D" uid="uid://dfql5hmft4gu" path="res://assets/models/main characters/ARCHITA_belt Normal.png" id="3_forst"]
+[ext_resource type="PackedScene" uid="uid://cxn0qfyaxabps" path="res://assets/models/main characters/archita/ARCHITA.glb" id="1_2omrd"]
+[ext_resource type="Texture2D" uid="uid://df0r2vc3tpknc" path="res://assets/models/main characters/archita/archita_casual_summer_belt_albedo.png" id="2_uk06j"]
+[ext_resource type="Texture2D" uid="uid://dfql5hmft4gu" path="res://assets/models/main characters/archita/ARCHITA_belt Normal.png" id="3_forst"]
 [ext_resource type="Texture2D" uid="uid://b88qr4qaiwrvr" path="res://assets/models/archita_hair_albedo.png" id="4_fyfnp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_forst"]

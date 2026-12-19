@@ -1,0 +1,81 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://c1yxhyqljmxmf"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_jddpk"]
+filter_enabled = true
+filters = ["%GeneralSkeleton:Leftc_eyelid_top_01", "%GeneralSkeleton:Leftc_eyelid_top_02", "%GeneralSkeleton:Leftc_eyelid_top_03", "%GeneralSkeleton:Rightc_eyelid_top_01", "%GeneralSkeleton:Rightc_eyelid_top_02", "%GeneralSkeleton:Rightc_eyelid_top_03"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jr6jx"]
+animation = &"blink"
+
+[sub_resource type="Curve" id="Curve_ei8ak"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 3.1893911, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_1s5p0"]
+xfade_time = 0.5
+xfade_curve = SubResource("Curve_ei8ak")
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "confused"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = false
+input_2/name = "shocked"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = false
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hryrv"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_3ncsu"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jddpk"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_suv17"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_nap2o"]
+min_space = 0.0
+blend_point_0/node = SubResource("AnimationNodeAnimation_jddpk")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_suv17")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hryrv"]
+animation = &"talk"
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_ei8ak"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ei8ak"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ppmkd"]
+
+[resource]
+graph_offset = Vector2(-829.27246, 60.566284)
+nodes/output/position = Vector2(773.3333, 146.66667)
+nodes/emote/node = SubResource("AnimationNodeTransition_1s5p0")
+nodes/emote/position = Vector2(-1133.3334, 266.66666)
+nodes/blinking/node = SubResource("AnimationNodeAnimation_jr6jx")
+nodes/blinking/position = Vector2(-560, 346.66666)
+"nodes/locomotion to dialogue/node" = SubResource("AnimationNodeBlend2_3ncsu")
+"nodes/locomotion to dialogue/position" = Vector2(-493.33334, 80)
+nodes/talk/node = SubResource("AnimationNodeAnimation_hryrv")
+nodes/talk/position = Vector2(-373.33334, 506.66666)
+nodes/locomotion/node = SubResource("AnimationNodeBlendSpace1D_nap2o")
+nodes/locomotion/position = Vector2(-1226.6666, 0)
+nodes/talking/node = SubResource("AnimationNodeAdd2_ei8ak")
+nodes/talking/position = Vector2(440, 160)
+nodes/talking_speed/node = SubResource("AnimationNodeTimeScale_ppmkd")
+nodes/talking_speed/position = Vector2(133.33333, 493.33334)
+nodes/talking_corrective_speed/node = SubResource("AnimationNodeTimeScale_ei8ak")
+nodes/talking_corrective_speed/position = Vector2(-173.33333, 506.66666)
+"nodes/blink + motion/node" = SubResource("AnimationNodeBlend2_jddpk")
+"nodes/blink + motion/position" = Vector2(-26.666666, 146.66667)
+"nodes/locomotion speed/node" = SubResource("AnimationNodeTimeScale_hryrv")
+"nodes/locomotion speed/position" = Vector2(-960, 0)
+node_connections = [&"output", 0, &"talking", &"locomotion to dialogue", 0, &"locomotion speed", &"locomotion to dialogue", 1, &"emote", &"talking", 0, &"blink + motion", &"talking", 1, &"talking_speed", &"talking_speed", 0, &"talking_corrective_speed", &"talking_corrective_speed", 0, &"talk", &"blink + motion", 0, &"locomotion to dialogue", &"blink + motion", 1, &"blinking", &"locomotion speed", 0, &"locomotion"]

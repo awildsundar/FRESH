@@ -5,8 +5,8 @@ uniform sampler2D SCREEN_TEXTURE: hint_screen_texture, filter_linear_mipmap;
 uniform sampler2D DEPTH_TEXTURE: hint_depth_texture, filter_linear_mipmap;
 
 uniform float edge_threshold = 0.1;
-uniform vec3 line_color: source_color = vec3(1.0);
-uniform vec3 background_color: source_color = vec3(0.0);
+uniform vec4 line_color: source_color = vec4(1.0);
+uniform vec4 background_color: source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
 const mat3 sobel_y = mat3(
 	vec3(1.0, 0.0, -1.0),
@@ -62,8 +62,9 @@ void fragment() {
 	float edge = sqrt(pow(edge_x, 2.0)+pow(edge_y, 2.0));
 
 	if (edge > edge_threshold) {
-		ALBEDO = line_color;
+		ALBEDO = line_color.rgb;
 	} else {
-		ALBEDO = background_color;
+		ALBEDO = background_color.rgb;
+		ALPHA = background_color.a;
 	}
 }

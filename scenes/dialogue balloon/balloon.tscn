@@ -2,78 +2,63 @@
 
 [ext_resource type="Script" uid="uid://c5w1f0t71b4g8" path="res://scripts/GUI/balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
+[ext_resource type="FontFile" uid="uid://btikkflu5abl7" path="res://assets/fonts/Montserrat/Montserrat-ExtraBold.ttf" id="3_3bmyn"]
+[ext_resource type="StyleBox" uid="uid://crku4tr4aq6" path="res://assets/images/Dialogue Box Normal.tres" id="3_6itl6"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="FontVariation" uid="uid://b6ffjd2je31ru" path="res://assets/fonts/Road_Rage/RoadRage_Spaced.tres" id="3_sjpd6"]
+[ext_resource type="Texture2D" uid="uid://kmetgy00eruh" path="res://assets/images/Character Name Box.png" id="4_7qlda"]
+[ext_resource type="Texture2D" uid="uid://8n5ix6ri7tj" path="res://assets/images/Dialogue Response Selected.png" id="4_mvg7f"]
+[ext_resource type="FontFile" uid="uid://kag4vim3rann" path="res://assets/fonts/Montserrat/Montserrat-ExtraBoldItalic.ttf" id="4_n18wa"]
+[ext_resource type="FontFile" uid="uid://baj5sfh7yiaqy" path="res://assets/fonts/Montserrat/Montserrat-SemiBoldItalic.ttf" id="5_7qlda"]
+[ext_resource type="StyleBox" uid="uid://dbn2mmdvcb0lm" path="res://assets/images/Dialogue Box Focused.tres" id="5_decm2"]
+[ext_resource type="Texture2D" uid="uid://dq0wir0e5xb6s" path="res://assets/images/Dialogue Box.png" id="5_p640r"]
+[ext_resource type="FontFile" uid="uid://bujq85tk4hid6" path="res://assets/fonts/Montserrat/Montserrat-SemiBold.ttf" id="6_p640r"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.329412, 0.329412, 0.329412, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ckj4"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ri4m3"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
-bg_color = Color(0.121569, 0.121569, 0.121569, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mvg7f"]
+texture = ExtResource("4_mvg7f")
+expand_margin_left = 30.0
+expand_margin_top = 15.0
+expand_margin_right = 30.0
+expand_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0njw"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.6, 0.6, 0.6, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3bmyn"]
+texture = ExtResource("4_7qlda")
+expand_margin_left = 50.0
+expand_margin_top = 5.0
+expand_margin_right = 50.0
+modulate_color = Color(0.30200383, 0.30200383, 0.30200383, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkmqt"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n18wa"]
+texture = ExtResource("5_p640r")
+expand_margin_bottom = 20.0
 
 [sub_resource type="Theme" id="Theme_qq3yp"]
 default_font_size = 20
-Button/styles/disabled = SubResource("StyleBoxFlat_spyqn")
-Button/styles/focus = SubResource("StyleBoxFlat_ri4m3")
-Button/styles/hover = SubResource("StyleBoxFlat_e0njw")
-Button/styles/normal = SubResource("StyleBoxFlat_e0njw")
+Button/font_sizes/font_size = 30
+Button/fonts/font = ExtResource("6_p640r")
+Button/styles/disabled = ExtResource("3_6itl6")
+Button/styles/focus = SubResource("StyleBoxEmpty_3ckj4")
+Button/styles/hover = SubResource("StyleBoxTexture_mvg7f")
+Button/styles/normal = ExtResource("3_6itl6")
+Button/styles/pressed = ExtResource("5_decm2")
+Label/font_sizes/font_size = 80
+Label/fonts/font = ExtResource("3_sjpd6")
+Label/styles/normal = SubResource("StyleBoxTexture_3bmyn")
 MarginContainer/constants/margin_bottom = 15
 MarginContainer/constants/margin_left = 30
 MarginContainer/constants/margin_right = 30
 MarginContainer/constants/margin_top = 15
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_n18wa")
+RichTextLabel/font_sizes/bold_font_size = 30
+RichTextLabel/font_sizes/bold_italics_font_size = 30
+RichTextLabel/font_sizes/italics_font_size = 30
+RichTextLabel/font_sizes/normal_font_size = 30
+RichTextLabel/fonts/bold_font = ExtResource("3_3bmyn")
+RichTextLabel/fonts/bold_italics_font = ExtResource("4_n18wa")
+RichTextLabel/fonts/italics_font = ExtResource("5_7qlda")
+RichTextLabel/fonts/normal_font = ExtResource("6_p640r")
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -124,6 +109,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -145,6 +132,10 @@ theme_override_constants/separation = -50
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/DialogueContainer" unique_id=187344481]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = -50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
 
 [node name="PanelContainer" type="PanelContainer" parent="Balloon/DialogueContainer/MarginContainer" unique_id=228264248]
 clip_children = 2
@@ -153,32 +144,28 @@ mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer" unique_id=793420571]
 layout_mode = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_right = 200
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer" unique_id=489835179]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1894898114]
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=2089353470]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 4
+theme_override_constants/margin_left = 60
+
+[node name="DialogueLabel" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/MarginContainer" unique_id=1840273907 instance=ExtResource("2_a8ve6")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1717549648]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 1
-bbcode_enabled = true
-text = "Character"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="DialogueLabel" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1840273907 instance=ExtResource("2_a8ve6")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 text = "Dialogue..."
 horizontal_alignment = 1
+vertical_alignment = 1
 seconds_per_step = 0.04
+thought_outline_size = 5
 
 [node name="Control" type="Control" parent="Balloon/DialogueContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=2110559242]
 custom_minimum_size = Vector2(20, 10)
@@ -194,30 +181,45 @@ polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
 libraries/ = SubResource("AnimationLibrary_1337t")
 autoplay = &"progress"
 
-[node name="CenterContainer" type="CenterContainer" parent="Balloon" unique_id=1087901387]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/CenterContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
+[node name="CharacterLabel" type="Label" parent="Balloon/DialogueContainer/MarginContainer" unique_id=924524593]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+offset_transform_rotation = -0.05235988
+mouse_filter = 1
+text = "Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResponsesMenu" type="HBoxContainer" parent="Balloon" unique_id=573269913 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.748
+anchor_right = 0.5
+anchor_bottom = 0.748
+offset_left = -960.0
+offset_top = -145.34003
+offset_right = 960.0
+offset_bottom = -87.34003
 size_flags_vertical = 8
-theme_override_constants/separation = 2
+theme_override_constants/separation = 150
 alignment = 1
 script = ExtResource("3_72ixx")
 response_template = NodePath("ResponseExample")
 
-[node name="ResponseExample" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1446810977]
+[node name="ResponseExample" type="Button" parent="Balloon/ResponsesMenu" unique_id=1446810977]
 layout_mode = 2
 mouse_filter = 1
+theme_override_constants/align_to_largest_stylebox = 0
 text = "Response example"
 
 [node name="VoicelinePlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
 unique_name_in_owner = true
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
-[connection signal="response_selected" from="Balloon/CenterContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]
+[connection signal="response_selected" from="Balloon/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

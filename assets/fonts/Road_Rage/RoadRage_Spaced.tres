@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3 uid="uid://b6ffjd2je31ru"]
+
+[ext_resource type="FontFile" uid="uid://p3wo72a5o176" path="res://assets/fonts/Road_Rage/RoadRage-Regular.ttf" id="1_ytmq7"]
+
+[resource]
+base_font = ExtResource("1_ytmq7")
+spacing_glyph = 2

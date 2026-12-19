@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bsm4x5ui4yvxc"
+path="res://.godot/imported/minnie_test.dialogue-0b89dc0b34cc97e5f62319c60a2ed2ee.tres"
+
+[deps]
+
+source_file="res://resources/dialogues/minnie_test.dialogue"
+dest_files=["res://.godot/imported/minnie_test.dialogue-0b89dc0b34cc97e5f62319c60a2ed2ee.tres"]
+
+[params]
+
+defaults=true

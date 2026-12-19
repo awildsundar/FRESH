@@ -41,6 +41,10 @@ signal is_typing_changed(value: bool)
 ## The amount of time to pause when exposing a character present in `pause_at_characters`.
 @export var seconds_per_pause_step: float = 0.3
 
+@export var thought_color: Color = Color("4ea1c8")
+@export var thought_outline_color: Color = Color("263f94")
+@export var thought_outline_size: int = 10
+
 var _already_mutated_indices: PackedInt32Array = []
 
 var cutscene_enabled: bool
@@ -94,6 +98,14 @@ func _process(delta: float) -> void:
 func _update_text() -> void:
 	if is_instance_valid(dialogue_line):
 		text = dialogue_line.text
+		if dialogue_line.has_tag("thought"):
+			self.add_theme_color_override("default_color", thought_color)
+			self.add_theme_color_override("font_outline_color", thought_outline_color)
+			self.add_theme_constant_override("outline_size", thought_outline_size)
+		else:
+			self.remove_theme_color_override("default_color")
+			self.remove_theme_color_override("font_outline_color")
+			self.remove_theme_constant_override("outline_size")
 	else:
 		text = ""
 

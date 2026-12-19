@@ -33,7 +33,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.5, 0.6, 1)
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_1337t"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d5aef"]
 _data = {
 &"RESET": SubResource("Animation_nlsx6"),
 &"progress": SubResource("Animation_qkmqt")
@@ -41,49 +41,63 @@ _data = {
 
 [node name="ConcurrentDialogueContainer" type="MarginContainer" unique_id=1764491642]
 size_flags_horizontal = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = -50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
 script = ExtResource("1_d5aef")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1149954940]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1576380392]
 clip_children = 2
 layout_mode = 2
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=775732175]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=828344795]
+layout_mode = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_right = 200
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1806940884]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1994018287]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1440401983]
 layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 4
+theme_override_constants/margin_left = 60
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1156485333]
+[node name="DialogueLabel" parent="PanelContainer/MarginContainer/HBoxContainer/MarginContainer" unique_id=1840273907 instance=ExtResource("2_vr8ib")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="CharacterLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1617973478]
-layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 1
-bbcode_enabled = true
-text = "Character"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="DialogueLabel" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1840273907 instance=ExtResource("2_vr8ib")]
-layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 text = "Dialogue..."
 horizontal_alignment = 1
+vertical_alignment = 1
 seconds_per_step = 0.04
 
-[node name="Control" type="Control" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=548529896]
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1256352575]
 custom_minimum_size = Vector2(20, 10)
 layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 1
 
-[node name="Progress" type="Polygon2D" parent="PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1579224183]
+[node name="Progress" type="Polygon2D" parent="PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1323693050]
+unique_name_in_owner = true
 polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1880542816]
-libraries/ = SubResource("AnimationLibrary_1337t")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=612008162]
+libraries/ = SubResource("AnimationLibrary_d5aef")
 autoplay = &"progress"
+
+[node name="CharacterLabel" type="Label" parent="." unique_id=186323735]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+mouse_filter = 1
+text = "Character"
+horizontal_alignment = 1
+vertical_alignment = 1

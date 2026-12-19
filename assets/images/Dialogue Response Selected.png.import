@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdvg0t16q5jxs"
-path.s3tc="res://.godot/imported/ARCHITA_shorts Color.png-49bb520a10c56ccc48a7e4c0a4f5ab57.s3tc.ctex"
+uid="uid://8n5ix6ri7tj"
+path="res://.godot/imported/Dialogue Response Selected.png-4997d477e5a4d09736d58e30b8452d51.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "a31f5839bd7edbbe0c566c900d926e4d"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/models/main characters/ARCHITA_shorts Color.png"
-dest_files=["res://.godot/imported/ARCHITA_shorts Color.png-49bb520a10c56ccc48a7e4c0a4f5ab57.s3tc.ctex"]
+source_file="res://assets/images/Dialogue Response Selected.png"
+dest_files=["res://.godot/imported/Dialogue Response Selected.png-4997d477e5a4d09736d58e30b8452d51.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -44,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dbn2mmdvcb0lm"]
+
+[ext_resource type="Texture2D" uid="uid://8n5ix6ri7tj" path="res://assets/images/Dialogue Response Selected.png" id="1_d8lsr"]
+
+[resource]
+texture = ExtResource("1_d8lsr")
+expand_margin_left = 30.0
+expand_margin_top = 15.0
+expand_margin_right = 30.0
+expand_margin_bottom = 10.0

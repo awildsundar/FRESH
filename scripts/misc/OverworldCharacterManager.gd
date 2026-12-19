@@ -92,6 +92,11 @@ func _physics_process(delta: float) -> void:
 			if last_target != null:
 				last_target.toggle_icon_visibility(false)
 				last_target = null
+	else:
+		if interact_ray.is_colliding():
+			var current_target: Object = interact_ray.get_collider()
+			if current_target is BaseInteractable:
+				current_target.toggle_icon_visibility(false)
 	
 	
 	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")

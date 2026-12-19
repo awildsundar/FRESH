@@ -34,8 +34,9 @@ func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_end_setup)
 
 func _start_setup(_resource: DialogueResource) -> void:
-	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 1.0, 0.25)
+	if self.get_parent() is OverworldCharacter:
+		var tween: Tween = get_tree().create_tween()
+		tween.tween_property(anim_tree, "parameters/locomotion to dialogue/blend_amount", 1.0, 0.25)
 	
 	overworld_manager.current_menu.dialogue_label.spoke.connect(_talk.bind(overworld_manager.current_menu.dialogue_label))
 	overworld_manager.current_menu.dialogue_label.is_typing_changed.connect(_is_typing_changed)
@@ -49,10 +50,10 @@ func _connect_concurrent_dialogue_signals() -> void:
 				container.dialogue_label.is_typing_changed.connect(_is_typing_changed)
 
 func _end_setup(_resource: DialogueResource) -> void:
-	anim_tree.set("parameters/emote/transition_request", "idle")
-	
-	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(anim_tree, "parameters/locomotion to emote/blend_amount", 0.0, 0.25)
+	if self.get_parent() is OverworldCharacter:
+		anim_tree.set("parameters/emote/transition_request", "idle")
+		var tween: Tween = get_tree().create_tween()
+		tween.tween_property(anim_tree, "parameters/locomotion to dialogue/blend_amount", 0.0, 0.25)
 	
 	overworld_manager.current_menu.dialogue_label.spoke.disconnect(_talk)
 	overworld_manager.current_menu.dialogue_label.is_typing_changed.disconnect(_is_typing_changed)
@@ -62,28 +63,34 @@ func emote(emotion: String) -> void:
 	anim_tree.set("parameters/emote/transition_request", emotion)
 
 func look_at_object(object: Node3D) -> void:
-	for mod in look_modifiers:
-		mod.target_node = object.get_path()
+	if look_modifiers != []:
+		for mod in look_modifiers:
+			mod.target_node = object.get_path()
 
 func look_at_position(look_position: Vector3) -> void:
-	look_marker.global_position = look_position
-	for mod in look_modifiers:
-		mod.target_node = look_marker.get_path()
+	if look_modifiers != []:
+		look_marker.global_position = look_position
+		for mod in look_modifiers:
+			mod.target_node = look_marker.get_path()
 
 func reset_look() -> void:
-	for mod in look_modifiers:
-		mod.target_node = NodePath("")
+	if look_modifiers != []:
+		for mod in look_modifiers:
+			mod.target_node = NodePath("")
 
 func _talk(letter: String, letter_index: int, speed: float, dialogue_label: DialogueLabel) -> void:
+	var line: DialogueLine = dialogue_label.dialogue_line
 	var talk_blend: float = 0.0
 	
-	if dialogue_label.dialogue_line.character == npc_name:
-		if letter in dialogue_label.pause_at_characters + " ():~[]/":
+	if line.character == npc_name:
+		if line.has_tag("thought"):
+			talk_blend = 0.0
+		elif letter in dialogue_label.pause_at_characters + " ():~[]/":
 			talk_blend = 0.0
 		else:
 			anim_tree.set("parameters/talking_speed/scale", speed)
-			if dialogue_label.dialogue_line.has_tag("mouth_size"):
-				talk_blend = float(dialogue_label.dialogue_line.get_tag_value("mouth_size"))
+			if line.has_tag("mouth_size"):
+				talk_blend = float(line.get_tag_value("mouth_size"))
 			else:
 				talk_blend = 1.0
 	else:

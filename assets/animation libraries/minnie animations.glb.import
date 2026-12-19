@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
-uid="uid://cxn0qfyaxabps"
-path="res://.godot/imported/ARCHITA.glb-f696868eee6d72e4060625ca9567b1c0.scn"
+type="AnimationLibrary"
+uid="uid://bkciy1qi7haud"
+path="res://.godot/imported/minnie animations.glb-36f411523d22ccb4680f161134df5a89.res"
 
 [deps]
 
-source_file="res://assets/models/main characters/ARCHITA.glb"
-dest_files=["res://.godot/imported/ARCHITA.glb-f696868eee6d72e4060625ca9567b1c0.scn"]
+source_file="res://assets/animation libraries/minnie animations.glb"
+dest_files=["res://.godot/imported/minnie animations.glb-36f411523d22ccb4680f161134df5a89.res"]
 
 [params]
 
@@ -44,9 +44,9 @@ _subresources={
 "animations": {
 "blink": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/archita/blink.anim",
+"save_to_file/fallback_path": "res://assets/animations/minnie/blink.anim",
 "save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://cel3leikkxda3",
+"save_to_file/path": "uid://h50ahjbcnl1j",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
@@ -2098,12 +2098,12 @@ _subresources={
 "slice_99/start_frame": 0,
 "slices/amount": 0
 },
-"idle": {
+"happy": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/archita/idle.anim",
+"save_to_file/fallback_path": "res://assets/animations/minnie/happy.anim",
 "save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://c1xvnmjokc8oy",
-"settings/loop_mode": 1,
+"save_to_file/path": "uid://i81x54nty3ps",
+"settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
 "slice_1/name": "",
@@ -4154,12 +4154,12 @@ _subresources={
 "slice_99/start_frame": 0,
 "slices/amount": 0
 },
-"walk": {
+"thinking": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animations/archita/walk.anim",
+"save_to_file/fallback_path": "res://assets/animations/minnie/thinking.anim",
 "save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://boyfjhov6anes",
-"settings/loop_mode": 1,
+"save_to_file/path": "uid://c1xn8uh4j7jrf",
+"settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
 "slice_1/name": "",
@@ -6212,78 +6212,11 @@ _subresources={
 }
 },
 "nodes": {
+"PATH:AnimationPlayer": {
+"optimizer/enabled": false
+},
 "PATH:root/Skeleton3D": {
-"retarget/bone_map": Object(BoneMap,
-"resource_local_to_scene": false,
-"resource_name": "",
-"profile": Object(SkeletonProfileHumanoid,
-"resource_local_to_scene": false,
-"resource_name": "",
-"root_bone": &"Root",
-"scale_base_bone": &"Hips",
-"group_size": 4,
-"bone_size": 56,
-"script": null
-),
-"bonemap": null,
-"bone_map/Root": &"Root",
-"bone_map/Hips": &"Hips",
-"bone_map/Spine": &"Spine",
-"bone_map/Chest": &"Chest",
-"bone_map/UpperChest": &"",
-"bone_map/Neck": &"Neck",
-"bone_map/Head": &"Head",
-"bone_map/LeftEye": &"Leftc_eye",
-"bone_map/RightEye": &"Rightc_eye",
-"bone_map/Jaw": &"c_jawbone",
-"bone_map/LeftShoulder": &"LeftShoulder",
-"bone_map/LeftUpperArm": &"LeftUpperArm",
-"bone_map/LeftLowerArm": &"LeftLowerArm",
-"bone_map/LeftHand": &"LeftHand",
-"bone_map/LeftThumbMetacarpal": &"LeftThumbMetacarpal",
-"bone_map/LeftThumbProximal": &"LeftThumbProximal",
-"bone_map/LeftThumbDistal": &"LeftThumbDistal",
-"bone_map/LeftIndexProximal": &"LeftIndexProximal",
-"bone_map/LeftIndexIntermediate": &"LeftIndexIntermediate",
-"bone_map/LeftIndexDistal": &"LeftIndexDistal",
-"bone_map/LeftMiddleProximal": &"LeftMiddleProximal",
-"bone_map/LeftMiddleIntermediate": &"LeftMiddleIntermediate",
-"bone_map/LeftMiddleDistal": &"LeftMiddleDistal",
-"bone_map/LeftRingProximal": &"LeftRingProximal",
-"bone_map/LeftRingIntermediate": &"LeftRingIntermediate",
-"bone_map/LeftRingDistal": &"LeftRingDistal",
-"bone_map/LeftLittleProximal": &"LeftLittleProximal",
-"bone_map/LeftLittleIntermediate": &"LeftLittleIntermediate",
-"bone_map/LeftLittleDistal": &"LeftLittleDistal",
-"bone_map/RightShoulder": &"RightShoulder",
-"bone_map/RightUpperArm": &"RightUpperArm",
-"bone_map/RightLowerArm": &"RightLowerArm",
-"bone_map/RightHand": &"RightHand",
-"bone_map/RightThumbMetacarpal": &"RightThumbMetacarpal",
-"bone_map/RightThumbProximal": &"RightThumbProximal",
-"bone_map/RightThumbDistal": &"RightThumbDistal",
-"bone_map/RightIndexProximal": &"RightIndexProximal",
-"bone_map/RightIndexIntermediate": &"RightIndexIntermediate",
-"bone_map/RightIndexDistal": &"RightIndexDistal",
-"bone_map/RightMiddleProximal": &"RightMiddleProximal",
-"bone_map/RightMiddleIntermediate": &"RightMiddleIntermediate",
-"bone_map/RightMiddleDistal": &"RightMiddleDistal",
-"bone_map/RightRingProximal": &"RightRingProximal",
-"bone_map/RightRingIntermediate": &"RightRingIntermediate",
-"bone_map/RightRingDistal": &"RightRingDistal",
-"bone_map/RightLittleProximal": &"RightLittleProximal",
-"bone_map/RightLittleIntermediate": &"RightLittleIntermediate",
-"bone_map/RightLittleDistal": &"RightLittleDistal",
-"bone_map/LeftUpperLeg": &"LeftUpperLeg",
-"bone_map/LeftLowerLeg": &"LeftLowerLeg",
-"bone_map/LeftFoot": &"LeftFoot",
-"bone_map/LeftToes": &"LeftToes",
-"bone_map/RightUpperLeg": &"RightUpperLeg",
-"bone_map/RightLowerLeg": &"RightLowerLeg",
-"bone_map/RightFoot": &"RightFoot",
-"bone_map/RightToes": &"RightToes",
-"script": null
-)
+"retarget/bone_map": Resource("uid://fme73jdd7sr8", "res://assets/animations/default_bonemap.tres")
 }
 }
 }

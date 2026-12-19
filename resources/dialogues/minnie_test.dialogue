@@ -1,0 +1,6 @@
+~ start
+Minnie: [$> Minnie.emote("happy")]Archita, hi!
+Archita: Hey Minnie! What'cha thinking about?
+Minnie: [$> Minnie.emote("thinking")]Just about how we're trapped in a desolate void with no one but ourselves and the weird blob in the other room.
+Archita: [$> Archita.emote("shocked")]...Cool.
+=> END

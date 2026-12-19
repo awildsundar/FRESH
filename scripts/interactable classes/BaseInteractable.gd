@@ -31,7 +31,7 @@ func get_icon_display() -> Sprite3D:
 	for child in get_children():
 		if child is Sprite3D:
 			child.texture = icon
-			child.pixel_size = 0.005
+			child.pixel_size = 0.001
 			child.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			return child
 	return null

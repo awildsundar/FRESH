@@ -1,8 +1,10 @@
 extends MarginContainer
 class_name QuestDisplay
 
-@onready var quest_name: Label = $VBoxContainer/QuestName
+@onready var quest_name: Label = $VBoxContainer/VBoxContainer/QuestName
 @onready var quest_step: Label = $VBoxContainer/QuestStep
+@onready var line_separator: HSeparator = $VBoxContainer/VBoxContainer/HSeparator
+@onready var container: VBoxContainer = $VBoxContainer
 
 
 func _ready() -> void:
@@ -17,6 +19,12 @@ func _ready() -> void:
 	else:
 		quest_name.text = ""
 		quest_step.text = ""
+	
+	var sb: StyleBoxLine = StyleBoxLine.new()
+	sb.color = DataManager.current_character.albedo_color
+	sb.thickness = 6
+	sb.grow_end = 10
+	line_separator.add_theme_stylebox_override("separator", sb)
 
 func quest_started(quest: Quest) -> void:
 	quest_name.text = quest.quest_title

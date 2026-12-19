@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3nysoxe0asmr"
-path.s3tc="res://.godot/imported/ARCHITA_eyes Color.png-0000d99019f2f7fa850acfce79175706.s3tc.ctex"
+uid="uid://navex76sv0de"
+path.s3tc="res://.godot/imported/ARCHITA_top Color.png-08ec338b78a2acaf77622c8ff6215dfe.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "b2f5b8b01d8e4f2827aa5b51e75a3de0"
+"md5": "0574738fa2e7ffdb16ddc9fd28f5cf92"
 }
 
 [deps]
 
-source_file="res://assets/models/main characters/ARCHITA_eyes Color.png"
-dest_files=["res://.godot/imported/ARCHITA_eyes Color.png-0000d99019f2f7fa850acfce79175706.s3tc.ctex"]
+source_file="res://assets/models/main characters/archita/ARCHITA_top Color.png"
+dest_files=["res://.godot/imported/ARCHITA_top Color.png-08ec338b78a2acaf77622c8ff6215dfe.s3tc.ctex"]
 
 [params]
 

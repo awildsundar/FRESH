@@ -53,6 +53,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
 		get_tree().quit()
 	
+	if event.is_action_pressed("unlock_mouse"):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 	if event.is_action_pressed("lock_on") && player is ArenaCharacter:
 		locked_on = !locked_on
 		var enemy: Node3D = find_nearest_candidate()
@@ -72,15 +78,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				enemy.lock_on_indicator.hide()
 		
 	if event is InputEventMouseMotion:
-		if player is OverworldCharacter:
-			if player.overworld_manager.current_menu is DialogueDisplay:
-				if player.overworld_manager.current_menu.responses_menu.visible == false:
+		if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+			if player is OverworldCharacter:
+				if player.overworld_manager.current_menu is DialogueDisplay:
+					if player.overworld_manager.current_menu.responses_menu.visible == false:
+						_free_cam(event)
+				else:
 					_free_cam(event)
 			else:
-				_free_cam(event)
-		else:
-			if locked_on == false:
-				_free_cam(event)
+				if locked_on == false:
+					_free_cam(event)
 
 func find_nearest_candidate() -> Node3D:
 	var candidates: Array = player.arena_manager.enemies

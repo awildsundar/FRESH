@@ -624,7 +624,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.38268343, 0.92387944, 0, -0.92387
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=432533020 instance=ExtResource("2_ij08b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.010576822, -3.8599586)
 
 [node name="floor" type="CSGBox3D" parent="." unique_id=134894397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
@@ -632,7 +632,7 @@ layers = 5
 size = Vector3(10, 0.25, 10)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1485346529]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -8.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2361727, -8.614025)
 layers = 5
 use_collision = true
 size = Vector3(8, 3.5, 8)
