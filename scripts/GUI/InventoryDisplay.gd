@@ -5,7 +5,7 @@ class_name InventoryDisplay
 @onready var inventory_display: VBoxContainer = $Panel/MarginContainer/VBoxContainer/ScrollContainer/InventoryDisplay
 @onready var character_display: HBoxContainer = $Panel/MarginContainer/VBoxContainer/CharacterDisplay
 
-var active_character: CharacterResource
+var active_character: MainCharacterResource
 
 func _ready() -> void:
 	active_character = DataManager.unlocked_characters.values().front()
@@ -29,7 +29,7 @@ func populate_character_list() -> void:
 		
 		character_display.add_child(button)
 
-func active_character_changed(character: CharacterResource) -> void:
+func active_character_changed(character: MainCharacterResource) -> void:
 	active_character = character
 	print(active_character)
 

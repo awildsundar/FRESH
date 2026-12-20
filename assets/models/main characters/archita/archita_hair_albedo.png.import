@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b88qr4qaiwrvr"
-path.s3tc="res://.godot/imported/archita_hair_albedo.png-9b3ab3cd527361f0772a07653ba4e073.s3tc.ctex"
+path.s3tc="res://.godot/imported/archita_hair_albedo.png-badc03c50caee426caceb479fbc1d49d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/models/archita_hair_albedo.png"
-dest_files=["res://.godot/imported/archita_hair_albedo.png-9b3ab3cd527361f0772a07653ba4e073.s3tc.ctex"]
+source_file="res://assets/models/main characters/archita/archita_hair_albedo.png"
+dest_files=["res://.godot/imported/archita_hair_albedo.png-badc03c50caee426caceb479fbc1d49d.s3tc.ctex"]
 
 [params]
 

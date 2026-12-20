@@ -4,7 +4,7 @@ class_name ArenaCharacter
 signal animation_cancelled
 signal invincible_toggled(value: bool)
 
-@export var character: CharacterResource
+@export var character: MainCharacterResource
 #config vars
 @export_category("Nodes")
 @export var mesh_main: Node3D

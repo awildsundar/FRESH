@@ -24,12 +24,12 @@ var story_act: int = 0
 var main_story_flags: Dictionary[String, bool] = {}
 var side_story_flags: Dictionary[String, bool] = {}
 
-var unlocked_characters: Dictionary[String, CharacterResource] = {
+var unlocked_characters: Dictionary[String, MainCharacterResource] = {
 	"Archita": preload("res://resources/entities/characters/Archita.tres"),
 	"Minnie": preload("res://resources/entities/characters/Minnie.tres"),
 	"Theo": preload("res://resources/entities/characters/Theo.tres")
 }
-var current_character: CharacterResource = unlocked_characters.get("Archita")
+var current_character: MainCharacterResource = unlocked_characters.get("Archita")
 
 var synergy_attack: SynergyAttack = preload("res://resources/synergy attacks/TestSynergyAttack.tres")
 var starting_buff: StatusEffect = preload("res://resources/status effects/IncreaseAttack.tres")

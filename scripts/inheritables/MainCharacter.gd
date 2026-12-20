@@ -1,11 +1,13 @@
 extends Resource
-class_name CharacterResource
+class_name MainCharacterResource
 
 signal food_eaten(food: Item)
 
-#gameplay vars
+@export_category("Setup")
 @export var character_name: String = ""
 @export_color_no_alpha var albedo_color: Color
+@export_file("*.tscn") var model_scene_path: String = "res://assets/models/main characters/"
+@export_category("Gameplay")
 @export var current_food: Item = null
 @export var enemy_kill_counter: int = 0:
 	set(value):
@@ -15,7 +17,6 @@ signal food_eaten(food: Item)
 				enemy_kill_counter = 0
 		else:
 			enemy_kill_counter = value
-@export_category("Player")
 @export_group("Stats")
 @export var base_speed: float = 10.0
 @export var dash_time: float = 0.25

@@ -7,7 +7,7 @@ enum UPGRADE_TYPE {
 }
 
 @export var upgrade_type: UPGRADE_TYPE = UPGRADE_TYPE.SPECIAL
-@export var character: CharacterResource
+@export var character: MainCharacterResource
 @export var recipe: Dictionary[Item, int]
 @export var special_attack: SpecialAttack
 @export var synergy_attack: SynergyAttack

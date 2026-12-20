@@ -17,7 +17,7 @@ var synergy_activations: int = 0
 var synergy_combos: int = 0
 var synergy_multipler_activations: int = 0
 
-var character_attacks_count: Dictionary[CharacterResource, int]
+var character_attacks_count: Dictionary[MainCharacterResource, int]
 
 func _ready() -> void:
 	score_display.hide()
@@ -30,7 +30,7 @@ func battle_ended() -> void:
 	score_display.show()
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	
-	var mvp: CharacterResource = character_attacks_count.find_key(character_attacks_count.values().max())
+	var mvp: MainCharacterResource = character_attacks_count.find_key(character_attacks_count.values().max())
 	
 	var ms: int = int(elapsed_time) % 1000
 	var total_seconds: int = int(elapsed_time / 1000.0)

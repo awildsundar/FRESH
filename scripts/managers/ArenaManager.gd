@@ -14,7 +14,7 @@ enum ENEMY_TYPE {
 
 @export var enemy_count: Dictionary[int, Array] = {}
 @export var wave_number: int = 1
-@export var starting_character: CharacterResource
+@export var starting_character: MainCharacterResource
 @export var character_spawn: Node3D
 @export var enemy_spawn: NavigationRegion3D
 @export var enemy_type: ENEMY_TYPE = ENEMY_TYPE.BASIC
@@ -74,7 +74,7 @@ func _ready() -> void:
 	synergy_attack = DataManager.synergy_attack
 	synergy_attack.arena_manager = self
 	
-	for character: CharacterResource in DataManager.unlocked_characters.values():
+	for character: MainCharacterResource in DataManager.unlocked_characters.values():
 		var ch: ArenaCharacter = character_scene.instantiate()
 		ch.character = character
 		score_manager.character_attacks_count.set(character, 0)

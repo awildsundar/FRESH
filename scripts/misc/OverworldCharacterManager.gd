@@ -3,7 +3,7 @@ class_name OverworldCharacter
 
 #config vars
 @export_category("Config")
-@export var character: CharacterResource
+@export var character: MainCharacterResource
 @export var minimap_camera_distance: float = 50.0
 @export var mesh_main: Node3D
 @export var interact_ray: RayCast3D
