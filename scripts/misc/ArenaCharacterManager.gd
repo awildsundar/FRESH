@@ -23,8 +23,9 @@ signal invincible_toggled(value: bool)
 @export var in_control: bool = false
 @export var control_distance: float = 100.0
 
-@onready var camera: Camera3D = $SpringArm3D/Camera3D
-@onready var rig: CameraRigManager = $SpringArm3D
+@onready var camera_rig: ArenaCameraRigManager = $CameraRigComponent
+@onready var pcam: PhantomCamera3D = $PhantomCamera3D
+@onready var camera: Camera3D = $Camera3D
 @onready var limit_area: Area3D = $LimitArea
 @onready var ranged_limit_area: Area3D = $RangedLimitArea
 @onready var special_attack_timer: Timer = Timer.new()
@@ -132,7 +133,7 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if can_move == true && in_control == true:
-		move_dir = (camera.global_basis * Vector3(input_dir.x, 0, input_dir.y))
+		move_dir = (pcam.global_basis * Vector3(input_dir.x, 0, input_dir.y))
 		move_dir = Vector3(move_dir.x, 0, move_dir.z).normalized()
 	
 	state.transition(self)

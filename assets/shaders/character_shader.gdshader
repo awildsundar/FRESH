@@ -71,6 +71,7 @@ void fragment() {
 	NORMAL_MAP = mix(vec3(0.5,0.5,1.0), normal_map.rgb, normal_strength);
 
 	SPECULAR = specular;
+
 }
 
 void light () {

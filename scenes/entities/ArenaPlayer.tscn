@@ -1,12 +1,15 @@
 [gd_scene format=4 uid="uid://cy7q15dradsep"]
 
 [ext_resource type="Script" uid="uid://raxwijuok62h" path="res://scripts/misc/ArenaCharacterManager.gd" id="1_bhco5"]
-[ext_resource type="Script" uid="uid://csx0gg56jykap" path="res://scripts/misc/CameraRig.gd" id="2_v6fml"]
 [ext_resource type="Resource" uid="uid://cx2u8o6txigjw" path="res://resources/entities/characters/Archita.tres" id="2_xyrf6"]
+[ext_resource type="Script" uid="uid://cav1rsakd65c6" path="res://scripts/misc/ArenaCameraRig.gd" id="3_caeh2"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_jxh3i"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_aw1qt"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_6eb7t"]
+[ext_resource type="Shader" uid="uid://b7iw8yf13x6ba" path="res://scripts/shaders/scan_shader.gdshader" id="7_kl4gy"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="8_5dvm1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_5q5h1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dw4tr"]
 resource_name = "Beta_Joints_MAT1"
@@ -7815,6 +7818,29 @@ radius = 0.75
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_i1w3v"]
 radius = 7.0
 
+[sub_resource type="Resource" id="Resource_6wrq5"]
+script = ExtResource("5_aw1qt")
+duration = 0.5
+transition = 7
+ease = 1
+
+[sub_resource type="Resource" id="Resource_0vyh8"]
+script = ExtResource("6_6eb7t")
+cull_mask = 786431
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dd01e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwfe4"]
+render_priority = -2
+shader = ExtResource("7_kl4gy")
+shader_parameter/tint_color = Color(0.3336934, 0.5247767, 0.7833776, 1)
+shader_parameter/tint_strength = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_tvxm6"]
+material = SubResource("ShaderMaterial_uwfe4")
+flip_faces = true
+size = Vector2(2, 2)
+
 [node name="Player" type="CharacterBody3D" unique_id=432533020 node_paths=PackedStringArray("mesh_main", "anim_player", "nav_agent", "hitbox")]
 collision_mask = 3
 script = ExtResource("1_bhco5")
@@ -7828,17 +7854,6 @@ max_buffer_size = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1251224684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_3vyb7")
-
-[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=759930845]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-top_level = true
-shape = SubResource("SphereShape3D_5q5h1")
-spring_length = 4.0
-script = ExtResource("2_v6fml")
-min_angle = -80.0
-lock_on_distance = 50.0
-
-[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1214149717]
 
 [node name="CameraPos" type="Node3D" parent="." unique_id=506595259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -8413,3 +8428,40 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RangedLimitArea" unique_id=997601361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
 shape = SubResource("CylinderShape3D_i1w3v")
+
+[node name="CameraRigComponent" type="Node3D" parent="." unique_id=446421762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("3_caeh2")
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1863792580 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(0.99999815, 0, 0, 0, 0.9999839, 0, 0, 0, 0.9999829, 0, 1.5, 4)
+script = ExtResource("4_jxh3i")
+follow_mode = 6
+follow_target = NodePath("../CameraRigComponent")
+tween_resource = SubResource("Resource_6wrq5")
+camera_3d_resource = SubResource("Resource_0vyh8")
+follow_damping = true
+follow_distance = 4.0
+spring_length = 4.0
+shape = SubResource("SphereShape3D_dd01e")
+look_at_damping = true
+look_at_damping_value = 0.1
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1294819115]
+physics_interpolation_mode = 2
+transform = Transform3D(0.99999815, 0, 0, 0, 0.9999839, 0, 0, 0, 0.9999829, 0, 1.5, 4)
+top_level = true
+cull_mask = 786431
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D" unique_id=1722362397]
+mesh = SubResource("QuadMesh_tvxm6")
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1203619571]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("8_5dvm1")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"

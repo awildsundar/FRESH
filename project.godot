@@ -29,6 +29,7 @@ QuestManager="*uid://d1gxgqy6tfl4x"
 SaveManager="*uid://duesn4o7n7fc3"
 SettingsManager="*uid://crqp6o4g6wmbc"
 AudioManager="*uid://dqj0vn07dhbkm"
+PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 
 [blendkit]
 
@@ -64,7 +65,7 @@ movie_writer/movie_file="C:/Users/Kenisha Roy/OneDrive - Melbourne Girls Grammar
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/blendkit/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/blendkit/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [input]
 
@@ -797,3 +798,7 @@ locale/translations_pot_files=PackedStringArray("res://resources/dialogues/test_
 3d_render/layer_2="interaction icons"
 3d_render/layer_3="map layout"
 3d_render/layer_19="edge detection"
+
+[physics]
+
+common/physics_interpolation=true

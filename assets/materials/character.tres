@@ -6,6 +6,8 @@
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_gjjv6")
+shader_parameter/closest_distance = 10.0
+shader_parameter/furthest_distance = 2.0
 shader_parameter/albedo_color = Color(1, 1, 1, 1)
 shader_parameter/use_stepped = true
 shader_parameter/steps = 1.0

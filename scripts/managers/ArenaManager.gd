@@ -45,7 +45,7 @@ var player_hp: float = 0.0
 var enemy_drops: Dictionary[Item, int]
 var enemy_cash: int = 0
 
-var active_camera: Camera3D
+var active_camera: PhantomCamera3D
 
 var max_synergy: float = -100.0
 var synergy: float = 0.0: 
@@ -134,13 +134,13 @@ func change_control_to(character: ArenaCharacter) -> void:
 	for ch in characters:
 		if ch == character:
 			ch.in_control = true
-			ch.rig.camera.make_current()
+			ch.pcam.priority = 1
 			active_character = ch
-			active_camera = ch.rig.camera
+			active_camera = ch.pcam
 			ch.change_state_to(States.player_states["idle_arena"])
 		else:
 			ch.in_control = false
-			ch.rig.camera.clear_current()
+			ch.pcam.priority = 0
 			ch.change_state_to(States.cpu_states["idle"])
 		ch.velocity.y = 0.0
 		ch.global_position.y = 0.0

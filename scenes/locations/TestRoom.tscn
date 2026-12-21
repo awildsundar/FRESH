@@ -616,7 +616,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_pednb")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i1w3v"]
-size = Vector3(1, 2, 0.5)
+size = Vector3(1, 2, 0.06591797)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i1w3v"]
 albedo_color = Color(0, 0, 0, 1)
@@ -796,7 +796,7 @@ transform = Transform3D(0.010052907, 0, 0, 0, 0.010052907, 0, 0, 0, 0.010052907,
 mesh = SubResource("ArrayMesh_y5g4n")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=672238991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0927906e-08, 1, 0.032958984)
 shape = SubResource("BoxShape3D_i1w3v")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=398517780]

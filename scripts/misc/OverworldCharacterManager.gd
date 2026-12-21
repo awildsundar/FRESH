@@ -12,9 +12,8 @@ class_name OverworldCharacter
 @export var scan_shader: MeshInstance3D
 @export var look_modifiers: Array[LookAtModifier3D]
 
-@onready var camera: Camera3D = $SpringArm3D/Camera3D
-@onready var camera_pos: Node3D = $CameraPos
-@onready var camera_rig: SpringArm3D = $SpringArm3D
+@onready var camera_pos: Node3D = $CameraRigComponent
+@onready var pcam: PhantomCamera3D = $PhantomCamera3D
 @onready var main_menu: MainMenuManager = $"Main Menu"
 @onready var minimap_camera: Camera3D = $"Base GUI/Control/MarginContainer/SubViewport/MinimapCamera"
 @onready var minimap_shader: MeshInstance3D = $"Base GUI/Control/MarginContainer/SubViewport/MinimapCamera/MinimapShader"
@@ -69,10 +68,10 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	minimap_camera.global_position = Vector3(global_position.x, minimap_camera_distance, global_position.z)
-	minimap_camera.rotation.y = camera_rig.rotation.y
+	minimap_camera.rotation.y = pcam.rotation.y
 	
 	interact_ray.global_position = camera_pos.global_position
-	interact_ray.rotation_degrees = camera_rig.rotation_degrees
+	interact_ray.rotation_degrees = pcam.rotation_degrees
 	
 	if can_move == true:
 		if interact_ray.is_colliding():
@@ -100,7 +99,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	move_dir = (camera.global_basis * Vector3(input_dir.x, 0, input_dir.y))
+	move_dir = (pcam.global_basis * Vector3(input_dir.x, 0, input_dir.y))
 	move_dir = Vector3(move_dir.x, 0, move_dir.z).normalized()
 	
 	state.transition(self)
