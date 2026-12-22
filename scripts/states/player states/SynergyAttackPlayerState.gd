@@ -5,6 +5,7 @@ class_name SynergyAttackPlayerState
 func enter(player: ArenaCharacter) -> void:
 	player.anim_player.play(player.arena_manager.synergy_attack.animation_name)
 	player.arena_manager.synergy_attack.execute_attack()
+	player.is_invincible = true
 	player.arena_manager.score_manager.statuses_inflicted += 1
 	player.arena_manager.score_manager.synergy_activations += 1
 	
@@ -19,4 +20,4 @@ func update(player: ArenaCharacter, delta: float) -> void:
 
 ##Runs when state is exited
 func exit(player: ArenaCharacter) -> void:
-	pass
+	player.is_invincible = false

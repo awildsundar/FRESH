@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://pfllfc246ru4"]
+
+[ext_resource type="Shader" uid="uid://b34dncgb0ti2w" path="res://scripts/shaders/highlighted_character.gdshader" id="1_jx0fi"]
+[ext_resource type="Shader" uid="uid://gkkpf3w8i363" path="res://scripts/shaders/highlighted_character_outline.gdshader" id="1_yq10w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jxh3i"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("1_yq10w")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+
+[resource]
+resource_local_to_scene = true
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_jxh3i")
+shader = ExtResource("1_jx0fi")
+shader_parameter/base_color = Color(1, 1, 1, 1)

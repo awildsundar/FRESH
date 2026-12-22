@@ -134,13 +134,13 @@ func change_control_to(character: ArenaCharacter) -> void:
 	for ch in characters:
 		if ch == character:
 			ch.in_control = true
-			ch.pcam.priority = 1
+			ch.pcam.set_priority(1)
 			active_character = ch
 			active_camera = ch.pcam
 			ch.change_state_to(States.player_states["idle_arena"])
 		else:
 			ch.in_control = false
-			ch.pcam.priority = 0
+			ch.pcam.set_priority(0)
 			ch.change_state_to(States.cpu_states["idle"])
 		ch.velocity.y = 0.0
 		ch.global_position.y = 0.0

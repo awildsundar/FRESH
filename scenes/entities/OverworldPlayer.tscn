@@ -8,7 +8,7 @@
 [ext_resource type="Shader" uid="uid://c5y80j24riufi" path="res://scripts/shaders/minimap_shader.gdshader" id="5_3ncsu"]
 [ext_resource type="FontFile" uid="uid://bujq85tk4hid6" path="res://assets/fonts/Montserrat/Montserrat-SemiBold.ttf" id="6_1s5p0"]
 [ext_resource type="Texture2D" uid="uid://df0r2vc3tpknc" path="res://assets/models/main characters/archita/archita_casual_summer_belt_albedo.png" id="7_jr6jx"]
-[ext_resource type="Shader" uid="uid://bbwd56amyl35p" path="res://assets/shaders/character_shader.gdshader" id="9_jr6jx"]
+[ext_resource type="Shader" uid="uid://bbwd56amyl35p" path="res://scripts/shaders/character_shader.gdshader" id="9_jr6jx"]
 [ext_resource type="Texture2D" uid="uid://b3nysoxe0asmr" path="res://assets/models/main characters/archita/ARCHITA_eyes Color.png" id="9_suv17"]
 [ext_resource type="Texture2D" uid="uid://besvsvgsj161p" path="res://assets/models/main characters/archita/ARCHITA_body Color.png" id="10_nap2o"]
 [ext_resource type="Texture2D" uid="uid://b88qr4qaiwrvr" path="res://assets/models/main characters/archita/archita_hair_albedo.png" id="11_ppmkd"]

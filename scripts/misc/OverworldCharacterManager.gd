@@ -120,6 +120,7 @@ func turn_to(dir: Vector3) -> void:
 
 func enable_movement(_resource: DialogueResource, allowed: bool) -> void:
 	can_move = allowed
+	interact_ray.enabled = allowed
 
 func look_at_interactable(object: BaseInteractable) -> void:
 	for mod in look_modifiers:

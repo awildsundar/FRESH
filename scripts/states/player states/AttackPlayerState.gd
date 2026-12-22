@@ -34,7 +34,7 @@ func update(player: ArenaCharacter, delta: float) -> void:
 	consume_timer += delta
 	buffer_timer += delta
 	
-	if player.rig.locked_on == true:
+	if player.camera_rig.locked_on == true:
 		snap_player(player)
 	
 	if player.character.ranged_character == false:
@@ -93,7 +93,7 @@ func snap_player(player: ArenaCharacter) -> void:
 		enemy = player.find_nearest_candidate(0, player.character.attack_distance)
 	
 	if enemy != null:
-		if player.pcam.is_position_in_frustum(enemy.global_position):
+		if player.camera.is_position_in_frustum(enemy.global_position):
 			if enemy.ranged_snap_area.overlaps_body(player):
 				if player.character.ranged_character == true:
 					player.look_at(enemy.global_position, Vector3.UP, true)

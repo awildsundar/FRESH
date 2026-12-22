@@ -20,19 +20,8 @@ func _ready() -> void:
 	DialogueManager.dialogue_started.connect(_dialogue_started_or_stopped.bind(true))
 	DialogueManager.dialogue_ended.connect(_dialogue_started_or_stopped.bind(false))
 
-func _process(delta: float) -> void:
-	var pcam_rotation_degrees: Vector3
-
-	var h_look: float = Input.get_axis("look_left", "look_right")
-	var v_look: float = Input.get_axis("look_up", "look_down")
-	pcam_rotation_degrees = pcam.get_third_person_rotation_degrees()
-	pcam_rotation_degrees.y -= h_look * SettingsManager.joypad_sensitivity
-	pcam_rotation_degrees.x -= v_look * SettingsManager.joypad_sensitivity
-	pcam_rotation_degrees.x = clampf(pcam_rotation_degrees.x, min_angle, max_angle)
-	pcam.set_third_person_rotation_degrees(pcam_rotation_degrees)
-
-func _physics_process(delta: float) -> void:
-	self.global_position = lerp(global_position, self.global_position, 0.25)
+func _process(_delta: float) -> void:
+	_joypad_free_cam()
 
 func _dialogue_started_or_stopped(_resource: DialogueResource, value: bool) -> void:
 	if value == true:
@@ -65,18 +54,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
 			if player.overworld_manager.current_menu is DialogueDisplay:
 				if player.overworld_manager.current_menu.responses_menu.visible == false:
-					_free_cam(event)
+					_mouse_free_cam(event)
 			else:
-				_free_cam(event)
+				_mouse_free_cam(event)
 
-func _free_cam(event: InputEvent) -> void:
-	if pcam.look_at_mode != pcam.LookAtMode.NONE:
-		pcam.look_at_mode = pcam.LookAtMode.NONE
-	
+func _mouse_free_cam(event: InputEvent) -> void:
 	var pcam_rotation_degrees: Vector3
 	
 	pcam_rotation_degrees = pcam.get_third_person_rotation_degrees()
 	pcam_rotation_degrees.x -= event.relative.y * SettingsManager.mouse_sensitivity
 	pcam_rotation_degrees.x = clampf(pcam_rotation_degrees.x, min_angle, max_angle)
 	pcam_rotation_degrees.y -= event.relative.x * SettingsManager.mouse_sensitivity
+	pcam.set_third_person_rotation_degrees(pcam_rotation_degrees)
+
+func _joypad_free_cam() -> void:
+	var pcam_rotation_degrees: Vector3
+	
+	var h_look: float = Input.get_axis("look_left", "look_right")
+	var v_look: float = Input.get_axis("look_up", "look_down")
+	pcam_rotation_degrees = pcam.get_third_person_rotation_degrees()
+	pcam_rotation_degrees.y -= h_look * SettingsManager.joypad_sensitivity
+	pcam_rotation_degrees.x -= v_look * SettingsManager.joypad_sensitivity
+	pcam_rotation_degrees.x = clampf(pcam_rotation_degrees.x, min_angle, max_angle)
 	pcam.set_third_person_rotation_degrees(pcam_rotation_degrees)

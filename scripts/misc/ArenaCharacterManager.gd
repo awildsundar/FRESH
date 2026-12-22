@@ -34,6 +34,8 @@ signal invincible_toggled(value: bool)
 @onready var beta_surface: MeshInstance3D = $female_body/Armature_001/Skeleton3D/Beta_Surface
 @onready var projectile_pos: Node3D = $female_body/ProjectilePos
 
+@onready var meshes: Array[Node] = self.find_children("*", "MeshInstance3D")
+
 var projectile: PackedScene = preload("res://scenes/projectile.tscn")
 var instanced_projectile: ProjectileManager
 

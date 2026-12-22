@@ -32,7 +32,7 @@ focus_mode = 1
 focus_behavior_recursive = 2
 theme_override_font_sizes/font_size = 40
 tab_alignment = 1
-current_tab = 2
+current_tab = 5
 switch_on_drag_hover = false
 tab_focus_mode = 1
 tab_4/title = "Save/Load"
@@ -135,6 +135,7 @@ theme_override_font_sizes/font_size = 50
 title = "Completed Quests"
 
 [node name="Echo Log" type="Control" parent="Control/TabContainer" unique_id=610238392]
+visible = false
 layout_mode = 2
 script = ExtResource("4_wthc8")
 metadata/_tab_index = 2
@@ -293,7 +294,6 @@ focus_behavior_recursive = 2
 slot_number = 3
 
 [node name="Settings" type="Control" parent="Control/TabContainer" unique_id=2001099947]
-visible = false
 layout_mode = 2
 script = ExtResource("6_md7gb")
 metadata/_tab_index = 5
@@ -322,8 +322,8 @@ setting_name = &"mouse_sensitivity"
 layout_mode = 2
 setting_name = &"joypad_sensitivity"
 min_value = 2.0
-max_value = 4.0
-step = 0.2
+max_value = 10.0
+step = 0.6
 
 [node name="SettingsSlider3" parent="Control/TabContainer/Settings/MarginContainer/SettingsList" unique_id=1617199516 instance=ExtResource("7_hh4u3")]
 layout_mode = 2

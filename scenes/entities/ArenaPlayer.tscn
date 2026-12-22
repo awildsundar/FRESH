@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_jxh3i"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_aw1qt"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_6eb7t"]
-[ext_resource type="Shader" uid="uid://b7iw8yf13x6ba" path="res://scripts/shaders/scan_shader.gdshader" id="7_kl4gy"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="8_5dvm1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
@@ -19,6 +18,7 @@ metallic = 0.5
 roughness = 0.5527864
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_rcche"]
+resource_local_to_scene = true
 resource_name = "female_body_Beta_Joints"
 _surfaces = [{
 "aabb": AABB(-0.88346696, -0.00035108492, -0.12990506, 1.7669342, 1.5967937, 0.25492448),
@@ -7830,14 +7830,34 @@ cull_mask = 786431
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dd01e"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwfe4"]
+[sub_resource type="Shader" id="Shader_d8nt6"]
+code = "shader_type spatial;
+render_mode unshaded, depth_draw_never, depth_test_disabled, fog_disabled;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+uniform vec3 tint_color : source_color = vec3(1.0, 0.85, 0.7);
+uniform float tint_strength : hint_range(0.0, 1.0) = 0.5;
+
+void vertex() {
+	// Lock the quad in clip space so it always covers the full screen
+	POSITION = vec4(VERTEX.xy * 2.0, 1.0, 1.0);
+}
+
+void fragment() {
+	vec3 screen_col = texture(screen_texture, SCREEN_UV).rgb;
+	vec3 tinted = screen_col * tint_color;
+	ALBEDO = mix(screen_col, tinted, tint_strength);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ri8cl"]
 render_priority = -2
-shader = ExtResource("7_kl4gy")
-shader_parameter/tint_color = Color(0.3336934, 0.5247767, 0.7833776, 1)
+shader = SubResource("Shader_d8nt6")
+shader_parameter/tint_color = Color(0.31790775, 0.34149718, 0.3755332, 1)
 shader_parameter/tint_strength = 0.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_tvxm6"]
-material = SubResource("ShaderMaterial_uwfe4")
+material = SubResource("ShaderMaterial_ri8cl")
 flip_faces = true
 size = Vector2(2, 2)
 
@@ -8444,7 +8464,6 @@ follow_damping = true
 follow_distance = 4.0
 spring_length = 4.0
 shape = SubResource("SphereShape3D_dd01e")
-look_at_damping = true
 look_at_damping_value = 0.1
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
