@@ -2651,16 +2651,13 @@ material = SubResource("ShaderMaterial_ri8cl")
 flip_faces = true
 size = Vector2(2, 2)
 
-[node name="Player" type="CharacterBody3D" unique_id=432533020 node_paths=PackedStringArray("mesh_main", "interact_ray", "anim_player", "anim_tree", "scan_shader", "look_modifiers")]
+[node name="Player" type="CharacterBody3D" unique_id=432533020 node_paths=PackedStringArray("mesh_main", "interact_ray", "scan_shader")]
 collision_mask = 3
 script = ExtResource("1_rvioi")
 character = ExtResource("2_brlib")
 mesh_main = NodePath("ARCHITA")
 interact_ray = NodePath("InteractRay")
-anim_player = NodePath("ARCHITA/AnimationPlayer")
-anim_tree = NodePath("ARCHITA/AnimationTree")
 scan_shader = NodePath("Camera3D/MeshInstance3D")
-look_modifiers = [NodePath("ARCHITA/root/GeneralSkeleton/HeadLookModifier"), NodePath("ARCHITA/root/GeneralSkeleton/RightEyeLookModifier"), NodePath("ARCHITA/root/GeneralSkeleton/LeftEyeLookModifier")]
 
 [node name="Main Menu" parent="." unique_id=1992576013 instance=ExtResource("3_fdjfy")]
 process_mode = 3

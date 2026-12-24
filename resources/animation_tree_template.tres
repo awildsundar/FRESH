@@ -56,7 +56,7 @@ animation = &"talk"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ppmkd"]
 
 [resource]
-graph_offset = Vector2(-829.27246, 60.566284)
+graph_offset = Vector2(-430.09702, -12.96342)
 nodes/output/position = Vector2(773.3333, 146.66667)
 nodes/emote/node = SubResource("AnimationNodeTransition_1s5p0")
 nodes/emote/position = Vector2(-1133.3334, 266.66666)

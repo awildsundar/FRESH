@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="MainCharacterResource" format=3 uid="uid://cx2u8o6txigjw"]
 
 [ext_resource type="Script" uid="uid://cgaa70cpqwf2s" path="res://scripts/inheritables/MainCharacter.gd" id="1_35ayg"]
+[ext_resource type="PackedScene" uid="uid://bd8644p0potgg" path="res://assets/models/main characters/archita/archita.tscn" id="1_uw18t"]
 [ext_resource type="Resource" uid="uid://irhu43bomhk2" path="res://resources/special attacks/Test2.tres" id="2_35ayg"]
 
 [resource]
 script = ExtResource("1_35ayg")
 character_name = "Archita"
 albedo_color = Color(0.8666667, 0.73333335, 0, 1)
-model_scene_path = "uid://bd8644p0potgg"
+model_scene = ExtResource("1_uw18t")
 special_attack = ExtResource("2_35ayg")
 metadata/_custom_type_script = "uid://cgaa70cpqwf2s"

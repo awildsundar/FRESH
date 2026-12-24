@@ -6,7 +6,7 @@ signal food_eaten(food: Item)
 @export_category("Setup")
 @export var character_name: String = ""
 @export_color_no_alpha var albedo_color: Color
-@export_file("*.tscn") var model_scene_path: String = "res://assets/models/main characters/"
+@export var model_scene: PackedScene
 @export_category("Gameplay")
 @export var current_food: Item = null
 @export var enemy_kill_counter: int = 0:

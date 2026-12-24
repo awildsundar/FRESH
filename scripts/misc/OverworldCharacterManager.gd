@@ -7,10 +7,7 @@ class_name OverworldCharacter
 @export var minimap_camera_distance: float = 50.0
 @export var mesh_main: Node3D
 @export var interact_ray: RayCast3D
-@export var anim_player: AnimationPlayer
-@export var anim_tree: AnimationTree
 @export var scan_shader: MeshInstance3D
-@export var look_modifiers: Array[LookAtModifier3D]
 
 @onready var camera_pos: Node3D = $CameraRigComponent
 @onready var pcam: PhantomCamera3D = $PhantomCamera3D
@@ -18,6 +15,10 @@ class_name OverworldCharacter
 @onready var minimap_camera: Camera3D = $"Base GUI/Control/MarginContainer/SubViewport/MinimapCamera"
 @onready var minimap_shader: MeshInstance3D = $"Base GUI/Control/MarginContainer/SubViewport/MinimapCamera/MinimapShader"
 @onready var base_gui: CanvasLayer = $"Base GUI"
+
+var anim_player: AnimationPlayer
+var anim_tree: AnimationTree
+var look_modifiers: Array[LookAtModifier3D]
 
 var speed: float
 
@@ -32,6 +33,13 @@ var state: BaseState = States.player_states["idle_overworld"]
 var overworld_manager: OverWorldManager
 
 func _ready() -> void:
+	var character_tree = character.model_scene.instantiate()
+	self.add_child(character_tree)
+	
+	anim_player = character_tree.find_child("AnimationPlayer")
+	anim_tree = character_tree.find_child("AnimationTree")
+	look_modifiers = character_tree.find_children("*", "LookAtModifier3D") as Array[LookAtModifier3D]
+	
 	state.enter(self)
 	overworld_manager = self.get_tree().current_scene
 	scan_shader.hide()
